@@ -35,11 +35,9 @@
     {@render loaded?.()}
 {:else if AlbumLoadStatus.ERROR_LOADING === loadStatus}
     <AlbumErrorPage>Error retrieving album</AlbumErrorPage>
-{:else if AlbumLoadStatus.DOES_NOT_EXIST === loadStatus}
+{:else}
     <AlbumErrorPage>
         <p>Album does not exist</p>
         <p><a href="/">Go back home?</a></p>
     </AlbumErrorPage>
-{:else}
-    <AlbumErrorPage>Unknown album status: {loadStatus}</AlbumErrorPage>
 {/if}

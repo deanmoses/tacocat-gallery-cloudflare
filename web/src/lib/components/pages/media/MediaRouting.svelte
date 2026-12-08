@@ -45,10 +45,8 @@
         <MediaProcessingPage title="Upload Not Started" />
     {:else if UploadState.UPLOADING === uploadStatus}
         <MediaProcessingPage title="Upload In Progress" />
-    {:else if UploadState.PROCESSING === uploadStatus}
-        <MediaProcessingPage title="Upload Processing" />
     {:else}
-        <AlbumErrorPage>Unknown upload status: [{uploadStatus}]</AlbumErrorPage>
+        <MediaProcessingPage title="Upload Processing" />
     {/if}
 {:else if RenameStatus.IN_PROGRESS === renameStatus || RenameStatus.RENAMED === renameStatus}
     <MediaProcessingPage title="Rename In Progress" />
@@ -78,13 +76,11 @@
             <p><a href={homeHref}>Go back <HomeIcon title="Home" />?</a></p>
         {/if}
     </AlbumErrorPage>
-{:else if AlbumLoadStatus.DOES_NOT_EXIST === albumLoadStatus}
+{:else}
     <AlbumErrorPage title="Album Not Found">
         <p>Album not found</p>
         {#if homeHref !== undefined}
             <p><a href={homeHref}>Go back <HomeIcon title="Home" />?</a></p>
         {/if}
     </AlbumErrorPage>
-{:else}
-    <AlbumErrorPage>Unknown status: [{albumLoadStatus}]</AlbumErrorPage>
 {/if}

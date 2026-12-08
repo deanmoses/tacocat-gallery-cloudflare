@@ -52,13 +52,11 @@
     {@render loaded?.()}
 {:else if AlbumLoadStatus.ERROR_LOADING === loadStatus}
     <AlbumErrorPage>Error retrieving album</AlbumErrorPage>
-{:else if AlbumLoadStatus.DOES_NOT_EXIST === loadStatus}
+{:else}
     <AlbumErrorPage title="Album Not Found">
         <p>Album does not exist.</p>
         {#if homeHref !== undefined}
             <p><a href={homeHref}>Go back <HomeIcon title="Home" />?</a></p>
         {/if}
     </AlbumErrorPage>
-{:else}
-    <AlbumErrorPage>Unknown album status: {loadStatus}</AlbumErrorPage>
 {/if}

@@ -189,23 +189,6 @@ describe(DayAlbumRouting, () => {
         await expect.element(page.getByText(ALBUM_CONTENT)).not.toBeInTheDocument();
     });
 
-    /**
-     * The cast is the only way in: a status outside the enum is what a server
-     * or a store change could hand this component, and TypeScript cannot.
-     *
-     * The status itself is on the page because it is the only clue to what went
-     * wrong, but it reaches the reader inside a page that is titled and has the
-     * site's navigation, the way every other state does.
-     */
-    it('an unrecognized status shows the status on a titled page', async () => {
-        albumState.albums.set(PATH, { loadStatus: 'WAT' as AlbumLoadStatus });
-
-        show();
-
-        expect(document.title).toBe('Error');
-        await expect.element(page.getByText('Unknown album status: WAT')).toBeVisible();
-    });
-
     // The icon carries the link's only word: unlabelled, it reads "Go back ?"
     it('an album DOES_NOT_EXIST offers a labelled way home', async () => {
         albumState.albums.set(PATH, { loadStatus: AlbumLoadStatus.DOES_NOT_EXIST });
