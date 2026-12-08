@@ -41,8 +41,8 @@
 <SearchPage {returnPath} {searchTerms}>
     <section>
         <h2 style:display="none">Search Controls</h2>
-        <label
-            ><input
+        <label>
+            <input
                 id="oldestYear"
                 name="oldestYear"
                 class="year-input"
@@ -52,10 +52,10 @@
                 placeholder="oldest year"
                 type="number"
                 value={oldestYear}
-            /></label
-        >
-        <label
-            ><input
+            />
+        </label>
+        <label>
+            <input
                 id="newestYear"
                 name="newestYear"
                 class="year-input"
@@ -65,8 +65,8 @@
                 placeholder="newest year"
                 type="number"
                 value={newestYear}
-            /></label
-        >
+            />
+        </label>
         <label>Oldest first: <input id="oldestFirst" name="oldestFirst" checked={oldestFirst} type="checkbox" /></label>
         {#if results?.total}
             <span class="result-count">({results.total} results)</span>

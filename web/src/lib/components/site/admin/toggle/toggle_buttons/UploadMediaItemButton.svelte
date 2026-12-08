@@ -32,9 +32,9 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onUploadButtonClick} title="Upload new version of image"
-        ><UploadIcon />Replace</ControlStripButton
-    >
+    <ControlStripButton onclick={onUploadButtonClick} title="Upload new version of image">
+        <UploadIcon />Replace
+    </ControlStripButton>
     <input
         bind:this={fileInput}
         id="fileInput"

@@ -70,8 +70,8 @@
 </script>
 
 <div class="thumbnail" data-testid="thumbnail">
-    <a aria-hidden="true" {href} tabindex="-1"
-        >{#if imgSrc}<img
+    <a aria-hidden="true" {href} tabindex="-1">
+        {#if imgSrc}<img
                 alt=""
                 data-testid="thumbnail-image"
                 decoding="async"
@@ -91,8 +91,8 @@
                 <UnpublishedIcon size="3em" />
             </div>{/if}{#if isVideo && imageLoaded}<div class="play-overlay" data-testid="play-overlay">
                 <PlayButtonIcon size="3em" />
-            </div>{/if}</a
-    ><a {href}>{title}</a>
+            </div>{/if}
+    </a><a {href}>{title}</a>
     {@render selectionControls?.()}
     {#if summary}<div class="summary">{summary}</div>{/if}
 </div>
