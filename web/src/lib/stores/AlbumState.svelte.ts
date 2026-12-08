@@ -6,9 +6,16 @@ import {
     CropStatus,
     DeleteStatus,
     type MediaActivity,
-} from '$lib/models/album';
-import type { CropEntry, DeleteEntry, ReloadStatus, RenameEntry, ReorderEntry, UploadEntry } from '$lib/models/album';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
+} from '#lib/models/album.ts';
+import type {
+    CropEntry,
+    DeleteEntry,
+    ReloadStatus,
+    RenameEntry,
+    ReorderEntry,
+    UploadEntry,
+} from '#lib/models/album.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 import { parentPathOf } from '@tacocat-gallery/shared';
 import { SvelteMap } from 'svelte/reactivity';
 

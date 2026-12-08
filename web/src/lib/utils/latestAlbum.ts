@@ -1,4 +1,4 @@
-import type { Album, Thumbable } from '$lib/models/GalleryItemInterfaces';
+import type { Album, Thumbable } from '#lib/models/GalleryItemInterfaces.ts';
 
 /** The year album the latest album is looked for in */
 export function currentYearAlbumPath(): string {

@@ -4,11 +4,11 @@
   Flip through different statuses of the root album
 -->
 <script lang="ts">
-    import AlbumLoadingPage from '$lib/components/pages/album/AlbumLoadingPage.svelte';
-    import RootAlbumPage from '$lib/components/pages/album/root/RootAlbumPage.svelte';
-    import AlbumErrorPage from '$lib/components/pages/album/AlbumErrorPage.svelte';
-    import { AlbumLoadStatus } from '$lib/models/album';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
+    import AlbumLoadingPage from '#lib/components/pages/album/AlbumLoadingPage.svelte';
+    import RootAlbumPage from '#lib/components/pages/album/root/RootAlbumPage.svelte';
+    import AlbumErrorPage from '#lib/components/pages/album/AlbumErrorPage.svelte';
+    import { AlbumLoadStatus } from '#lib/models/album.ts';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 
     interface Props {
         status: AlbumLoadStatus | undefined;

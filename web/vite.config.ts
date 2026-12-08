@@ -1,3 +1,4 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { playwright } from '@vitest/browser-playwright';
 import path from 'node:path';
@@ -7,7 +8,9 @@ import esx from 'eslint-plugin-es-x';
 import type { Plugin, ProxyOptions, UserConfig } from 'vite';
 import { defaultExclude, defineConfig } from 'vitest/config';
 import { BROWSER_FLOOR_RULES_UNTYPED } from '../browser-floor.ts';
+import { buildVersion } from './build-version.ts';
 import { guestBundle } from './guest-bundle.ts';
+import { REPO, compilerOptions } from './svelte-options.ts';
 
 // The Worker, which `npm run dev --workspace api` serves with the app's build. `vite dev` serves the app itself, with
 // hot reloading, and passes the Worker's own routes through to it: the list is `run_worker_first` in
@@ -97,7 +100,16 @@ export async function browserFloorFindings(code: string, fileName: string): Prom
 }
 
 export default defineConfig({
-    plugins: [workerRoutes(), sveltekit(), browserFloor(), guestBundle()],
+    plugins: [
+        workerRoutes(),
+        sveltekit({
+            compilerOptions,
+            adapter: adapter({ fallback: 'index.html' }),
+            version: { name: buildVersion(REPO) },
+        }),
+        browserFloor(),
+        guestBundle(),
+    ],
     // The browsers in .browserslistrc: Rolldown lowers the syntax they lack and Lightning CSS the CSS, media query
     // ranges included.
     build: { target: browserslistToEsbuild() },

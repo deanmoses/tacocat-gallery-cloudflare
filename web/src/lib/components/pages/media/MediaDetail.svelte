@@ -6,7 +6,7 @@
 <script lang="ts">
     import BigImage from '../image/BigImage.svelte';
     import VideoPlayer from '../video/VideoPlayer.svelte';
-    import type { Media } from '$lib/models/GalleryItemInterfaces';
+    import type { Media } from '#lib/models/GalleryItemInterfaces.ts';
 
     interface Props {
         media: Media;

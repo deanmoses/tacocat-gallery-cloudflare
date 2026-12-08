@@ -4,10 +4,10 @@
   Full screen drag/drop zone for dropping a replacement file onto the media page.
 -->
 <script lang="ts">
-    import FullScreenDropZone from '$lib/components/site/admin/FullScreenDropZone.svelte';
-    import { getDroppedFiles } from '$lib/stores/admin/DragDropUtils';
-    import { uploadMachine } from '$lib/stores/admin/UploadMachine.svelte';
-    import { sessionStore } from '$lib/stores/SessionStore.svelte';
+    import FullScreenDropZone from '#lib/components/site/admin/FullScreenDropZone.svelte';
+    import { getDroppedFiles } from '#lib/stores/admin/DragDropUtils.ts';
+    import { uploadMachine } from '#lib/stores/admin/UploadMachine.svelte.ts';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
     import { toast } from '@zerodevx/svelte-toast';
 
     interface Props {

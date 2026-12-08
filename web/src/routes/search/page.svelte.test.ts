@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { goto } from '$app/navigation';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import { load } from './+page';
 import Page from './+page.svelte';
 

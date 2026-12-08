@@ -9,6 +9,9 @@ const REPO = path.resolve(import.meta.dirname, '../..');
 const CHUNK_PAST_THE_FLOOR = String.raw`var a=RegExp('(?<=x)^\d{4}$','v');var b=[1].toSorted();export{a,b};`;
 const CHUNK_ON_THE_FLOOR = String.raw`var a=/^\d{4}$/u;var b=[1].sort().at(-1);var c=[1].map((n)=>n).find(Boolean);export{a,b,c};`;
 
+/** A serializer choosing a newer method where the browser has one, as SvelteKit's does. */
+const CHUNK_THAT_FEATURE_DETECTS = String.raw`var a=typeof String.prototype.isWellFormed=='function'?(s)=>s.isWellFormed():(s)=>!/[\ud800-\udfff]/.test(s);var b=typeof Uint8Array.fromBase64=='function'?(s)=>Uint8Array.fromBase64(s).toBase64():(s)=>btoa(s);var c=(t,s)=>Temporal[t].from(s);export{a,b,c};`;
+
 /** The same features as source, each one written the way its autofix would. */
 const SOURCE_PAST_THE_FLOOR = [
     'export const a = /^a$/v;',
@@ -39,12 +42,18 @@ describe(browserFloorFindings, () => {
     });
 });
 
+describe('a chunk that feature-detects', () => {
+    it('passes, since the build cannot tell a guarded use from a bare one', async () => {
+        await expect(browserFloorFindings(CHUNK_THAT_FEATURE_DETECTS, 'chunk.js')).resolves.toStrictEqual([]);
+    });
+});
+
 describe('the browser floor lint', () => {
     // The lint loads the repo's whole config and the web app's type information, which takes a few seconds.
     it('reports each feature the floor lacks in a web source file', { timeout: 30_000 }, async () => {
         const eslint = new ESLint({ cwd: REPO });
         const results = await eslint.lintText(SOURCE_PAST_THE_FLOOR, {
-            filePath: path.join(REPO, 'web/src/params/year.ts'),
+            filePath: path.join(REPO, 'web/src/params.ts'),
         });
         const rules = results.flatMap((result) => result.messages.map((message) => message.ruleId));
 

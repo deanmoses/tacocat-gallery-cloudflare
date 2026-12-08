@@ -8,8 +8,8 @@
     import { isMediaPath, parentPathOf } from '@tacocat-gallery/shared';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
     import SetYearThumbnailConfirmDialog from './SetYearThumbnailConfirmDialog.svelte';
-    import StarIcon from '$lib/components/site/icons/StarIcon.svelte';
-    import { albumThumbnailSetMachine } from '$lib/stores/admin/AlbumThumbnailSetMachine.svelte';
+    import StarIcon from '#lib/components/site/icons/StarIcon.svelte';
+    import { albumThumbnailSetMachine } from '#lib/stores/admin/AlbumThumbnailSetMachine.svelte.ts';
 
     let path: string = $derived(page.url.pathname);
     let show: boolean = $derived(isMediaPath(path)); // Show this button only on media pages

@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { load } from './+page';
-import { albumLoadMachine } from '$lib/stores/AlbumLoadMachine.svelte';
-import { onShareHost } from '$lib/test-support/shareHost';
+import { albumLoadMachine } from '#lib/stores/AlbumLoadMachine.svelte.ts';
+import { onShareHost } from '#lib/test-support/shareHost.ts';
 
 type LoadEvent = Parameters<typeof load>[0];
 

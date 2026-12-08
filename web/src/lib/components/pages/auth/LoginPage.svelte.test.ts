@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { startAuthentication, type startRegistration } from '@simplewebauthn/browser';
-import { sessionStore } from '$lib/stores/SessionStore.svelte';
-import { loadDocument } from '$lib/utils/documentLoad';
-import { fakeServer, jsonResponse } from '$lib/test-support/http';
-import { render } from '$lib/test-support/render.svelte';
+import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+import { loadDocument } from '#lib/utils/documentLoad.ts';
+import { fakeServer, jsonResponse } from '#lib/test-support/http.ts';
+import { render } from '#lib/test-support/render.svelte.ts';
 import LoginPage from './LoginPage.svelte';
 
 // A document load would replace the test page itself.
-vi.mock(import('$lib/utils/documentLoad'), () => ({ loadDocument: vi.fn<typeof loadDocument>() }));
+vi.mock(import('#lib/utils/documentLoad.ts'), () => ({ loadDocument: vi.fn<typeof loadDocument>() }));
 // The browser's passkey prompt is the one thing a test cannot answer, so the library that opens it stands in for it.
 vi.mock(import('@simplewebauthn/browser'), () => ({
     startAuthentication: vi.fn<typeof startAuthentication>(),

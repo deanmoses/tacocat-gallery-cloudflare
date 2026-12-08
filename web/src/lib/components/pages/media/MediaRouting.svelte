@@ -4,16 +4,16 @@
   Route to the different loading / error / display statuses of a media item (image or video)
 -->
 <script lang="ts">
-    import { AlbumLoadStatus, DeleteStatus, RenameStatus, UploadState } from '$lib/models/album';
+    import { AlbumLoadStatus, DeleteStatus, RenameStatus, UploadState } from '#lib/models/album.ts';
     import MediaLoadingPage from './MediaLoadingPage.svelte';
-    import HomeIcon from '$lib/components/site/icons/HomeIcon.svelte';
-    import type { Media } from '$lib/models/GalleryItemInterfaces';
+    import HomeIcon from '#lib/components/site/icons/HomeIcon.svelte';
+    import type { Media } from '#lib/models/GalleryItemInterfaces.ts';
     import MediaProcessingPage from './MediaProcessingPage.svelte';
     import AlbumErrorPage from '../album/AlbumErrorPage.svelte';
     import type { Snippet } from 'svelte';
-    import { albumState, getMediaRename, getUpload } from '$lib/stores/AlbumState.svelte';
+    import { albumState, getMediaRename, getUpload } from '#lib/stores/AlbumState.svelte.ts';
     import { goto } from '$app/navigation';
-    import { shareHref } from '$lib/utils/shareLinks';
+    import { shareHref } from '#lib/utils/shareLinks.ts';
 
     interface Props {
         albumPath: string;
@@ -32,7 +32,7 @@
     // Once the server has renamed the item this page's path is the old one, so move to the new, in place of it in history
     $effect(() => {
         if (rename?.status === RenameStatus.RENAMED && rename.oldPath === mediaPath) {
-            void goto(rename.newPath, { replaceState: true });
+            void goto(rename.newPath, { replace: true });
         }
     });
 

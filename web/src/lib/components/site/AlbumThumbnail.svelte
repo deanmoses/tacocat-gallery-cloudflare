@@ -4,8 +4,8 @@
   A thumbnail of an album
 -->
 <script lang="ts">
-    import type { AlbumActivity } from '$lib/models/album';
-    import type { ThumbnailUrlInfo } from '$lib/models/GalleryItemInterfaces';
+    import type { AlbumActivity } from '#lib/models/album.ts';
+    import type { ThumbnailUrlInfo } from '#lib/models/GalleryItemInterfaces.ts';
     import type { Snippet } from 'svelte';
     import Thumbnail from './Thumbnail.svelte';
 

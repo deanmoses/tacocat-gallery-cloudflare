@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fakeServer, jsonResponse } from '$lib/test-support/http';
+import { fakeServer, jsonResponse } from '#lib/test-support/http.ts';
 import { announceUpload, fetchPresignedUrls, uploadToBucket } from './mediaUpload';
 
 const ALBUM = '/2024/06-15/';

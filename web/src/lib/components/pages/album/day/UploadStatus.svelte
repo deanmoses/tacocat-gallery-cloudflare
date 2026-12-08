@@ -4,7 +4,7 @@
   Widget that displays the status of the uploads
 -->
 <script lang="ts">
-    import { type UploadEntry, UploadState } from '$lib/models/album';
+    import { type UploadEntry, UploadState } from '#lib/models/album.ts';
 
     interface Props {
         uploads?: UploadEntry[] | undefined;

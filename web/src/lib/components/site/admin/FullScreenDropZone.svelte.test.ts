@@ -1,6 +1,6 @@
 import { flushSync } from 'svelte';
 import { describe, expect, it, onTestFinished, vi } from 'vitest';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import FullScreenDropZone from './FullScreenDropZone.svelte';
 
 describe(FullScreenDropZone, () => {

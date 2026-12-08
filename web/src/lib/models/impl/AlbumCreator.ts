@@ -1,9 +1,9 @@
 import { hrefOf, parsePath } from '@tacocat-gallery/shared';
 import type { Album, ThumbnailUrlInfo } from '../GalleryItemInterfaces';
-import { isAlbumRecord, isMediaRecord } from './server';
-import type { AlbumGalleryItem } from './server';
+import { isAlbumRecord, isMediaRecord } from './records';
+import type { AlbumGalleryItem } from './records';
 import { toMedia } from './GalleryItemCreator';
-import { albumTitle } from '$lib/utils/date-utils';
+import { albumTitle } from '#lib/utils/date-utils.ts';
 
 /**
  * The album a component reads, from the record the server sent or the disk cache kept

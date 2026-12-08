@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import { page } from '$app/state';
-    import RenameIcon from '$lib/components/site/icons/RenameIcon.svelte';
+    import RenameIcon from '#lib/components/site/icons/RenameIcon.svelte';
     import {
         isMediaName,
         isMediaPath,
@@ -16,9 +16,9 @@
     } from '@tacocat-gallery/shared';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
     import TextDialog from './TextDialog.svelte';
-    import { mediaRenameMachine } from '$lib/stores/admin/MediaRenameMachine.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
-    import { getMedia } from '$lib/utils/albumNavigation';
+    import { mediaRenameMachine } from '#lib/stores/admin/MediaRenameMachine.svelte.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+    import { getMedia } from '#lib/utils/albumNavigation.ts';
 
     let mediaPath: string = $derived(page.url.pathname);
     let show: boolean = $derived(isMediaPath(mediaPath)); // Show this button on media (images and videos)

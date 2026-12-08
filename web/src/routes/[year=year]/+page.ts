@@ -1,6 +1,6 @@
 import type { PageLoad } from './$types';
 import { albumPath } from '@tacocat-gallery/shared';
-import { albumLoadMachine } from '$lib/stores/AlbumLoadMachine.svelte';
+import { albumLoadMachine } from '#lib/stores/AlbumLoadMachine.svelte.ts';
 
 export const load: PageLoad = ({ params }) => {
     const yearPath = albumPath('/', params.year);

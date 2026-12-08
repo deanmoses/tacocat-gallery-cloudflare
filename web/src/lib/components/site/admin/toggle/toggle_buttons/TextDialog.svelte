@@ -5,8 +5,8 @@
 -->
 <script lang="ts">
     import Dialog from '../../Dialog.svelte';
-    import CancelIcon from '$lib/components/site/icons/CancelIcon.svelte';
-    import SaveIcon from '$lib/components/site/icons/SaveIcon.svelte';
+    import CancelIcon from '#lib/components/site/icons/CancelIcon.svelte';
+    import SaveIcon from '#lib/components/site/icons/SaveIcon.svelte';
 
     interface Props {
         label: string;

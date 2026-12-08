@@ -2,10 +2,10 @@
     import type { PageProps } from './$types';
     import { on } from 'svelte/events';
     import { preloadCode } from '$app/navigation';
-    import DayAlbumRouting from '$lib/components/pages/album/day/DayAlbumRouting.svelte';
-    import DayAlbumPage from '$lib/components/pages/album/day/DayAlbumPage.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
-    import { shareHref } from '$lib/utils/shareLinks';
+    import DayAlbumRouting from '#lib/components/pages/album/day/DayAlbumRouting.svelte';
+    import DayAlbumPage from '#lib/components/pages/album/day/DayAlbumPage.svelte';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+    import { shareHref } from '#lib/utils/shareLinks.ts';
 
     let { data }: PageProps = $props();
     let albumPath = $derived(data.albumPath);
@@ -28,7 +28,7 @@
     // The media page's code, which the click would otherwise fetch; a mouse's hover would start it a little sooner, a
     // tap barely.
     $effect(() => {
-        if (pageLoaded && firstMediaHref !== undefined) void preloadCode(firstMediaHref);
+        if (pageLoaded && firstMediaHref !== undefined) void preloadCode('/[year=year]/[day=day]/[media=media]');
     });
 </script>
 
@@ -45,11 +45,11 @@
     {#snippet loaded()}
         {#if album}
             {#if albumState.albumReorders.has(albumPath)}
-                {#await import('$lib/components/pages/album/day/DayAlbumReorderPage.svelte') then { default: DayAlbumReorderPage }}
+                {#await import('#lib/components/pages/album/day/DayAlbumReorderPage.svelte') then { default: DayAlbumReorderPage }}
                     <DayAlbumReorderPage {album} />
                 {/await}
             {:else if albumState.editMode}
-                {#await import('$lib/components/pages/album/day/DayAlbumEditPage.svelte') then { default: DayAlbumEditPage }}
+                {#await import('#lib/components/pages/album/day/DayAlbumEditPage.svelte') then { default: DayAlbumEditPage }}
                     <DayAlbumEditPage {album} />
                 {/await}
             {:else}

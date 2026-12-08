@@ -5,8 +5,8 @@
 -->
 <script lang="ts">
     import Dialog from '../../Dialog.svelte';
-    import CancelIcon from '$lib/components/site/icons/CancelIcon.svelte';
-    import UploadIcon from '$lib/components/site/icons/UploadIcon.svelte';
+    import CancelIcon from '#lib/components/site/icons/CancelIcon.svelte';
+    import UploadIcon from '#lib/components/site/icons/UploadIcon.svelte';
 
     interface Props {
         /** Callback to be called when the user confirms */

@@ -4,8 +4,8 @@
   Site's footer
 -->
 <script lang="ts">
-    import logoWebp from '$lib/assets/tacocat-logo.webp';
-    import logoPng from '$lib/assets/tacocat-logo.png';
+    import logoWebp from '#lib/assets/tacocat-logo.webp';
+    import logoPng from '#lib/assets/tacocat-logo.png';
 </script>
 
 <footer class="hidden-sm">

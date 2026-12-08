@@ -1,16 +1,16 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { goto } from '$app/navigation';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import { createRawSnippet } from 'svelte';
 import DayAlbumRouting from './DayAlbumRouting.svelte';
 
 // The routing component moves the page after a rename lands, which is the one navigation a page makes on its own
 vi.mock(import('$app/navigation'), () => ({ goto: vi.fn<typeof goto>() }));
-import { albumState } from '$lib/stores/AlbumState.svelte';
-import { AlbumLoadStatus, CreateStatus, DeleteStatus, RenameStatus } from '$lib/models/album';
-import { resetAlbumState } from '$lib/test-support/albumState';
-import { renameEntry } from '$lib/test-support/records';
+import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+import { AlbumLoadStatus, CreateStatus, DeleteStatus, RenameStatus } from '#lib/models/album.ts';
+import { resetAlbumState } from '#lib/test-support/albumState.ts';
+import { renameEntry } from '#lib/test-support/records.ts';
 
 /**
  * What a reader of a day album sees for each state the album can be in.
@@ -234,7 +234,7 @@ describe(DayAlbumRouting, () => {
             show();
 
             await vi.waitFor(() => {
-                expect(goto).toHaveBeenCalledExactlyOnceWith(NEW_PATH, { replaceState: true });
+                expect(goto).toHaveBeenCalledExactlyOnceWith(NEW_PATH, { replace: true });
             });
         });
     });

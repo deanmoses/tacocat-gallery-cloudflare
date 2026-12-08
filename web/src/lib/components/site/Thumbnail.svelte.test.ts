@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import type { Locator } from 'vitest/browser';
 import Thumbnail from './Thumbnail.svelte';
 

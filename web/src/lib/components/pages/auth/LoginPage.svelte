@@ -4,13 +4,13 @@
   Logs the admin in with a passkey, or out
 -->
 <script lang="ts">
-    import LinkButton from '$lib/components/site/admin/LinkButton.svelte';
-    import AuthPageLayout from '$lib/components/pages/auth/AuthPageLayout.svelte';
-    import LoginIcon from '$lib/components/site/icons/LoginIcon.svelte';
-    import LogoutIcon from '$lib/components/site/icons/LogoutIcon.svelte';
-    import { sessionStore } from '$lib/stores/SessionStore.svelte';
-    import { loadDocument } from '$lib/utils/documentLoad';
-    import { logIn, logOut } from '$lib/utils/passkeys';
+    import LinkButton from '#lib/components/site/admin/LinkButton.svelte';
+    import AuthPageLayout from '#lib/components/pages/auth/AuthPageLayout.svelte';
+    import LoginIcon from '#lib/components/site/icons/LoginIcon.svelte';
+    import LogoutIcon from '#lib/components/site/icons/LogoutIcon.svelte';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { loadDocument } from '#lib/utils/documentLoad.ts';
+    import { logIn, logOut } from '#lib/utils/passkeys.ts';
 
     interface Props {
         /** Where to go once logged in or out */

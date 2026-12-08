@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import DayAlbumEditPage from './DayAlbumEditPage.svelte';
-import { resetAlbumState } from '$lib/test-support/albumState';
-import { dayAlbum, imageRecord, mediaPath, uploadEntry } from '$lib/test-support/records';
-import { albumState } from '$lib/stores/AlbumState.svelte';
-import { UploadState } from '$lib/models/album';
+import { resetAlbumState } from '#lib/test-support/albumState.ts';
+import { dayAlbum, imageRecord, mediaPath, uploadEntry } from '#lib/test-support/records.ts';
+import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+import { UploadState } from '#lib/models/album.ts';
 
 describe(DayAlbumEditPage, () => {
     beforeEach(() => {

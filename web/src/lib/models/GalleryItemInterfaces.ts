@@ -4,7 +4,7 @@
 //
 
 import type { ItemType, MediaType } from '@tacocat-gallery/shared';
-import type { AlbumGalleryItem, Rectangle } from './impl/server';
+import type { AlbumGalleryItem, Rectangle } from './impl/records';
 
 export type { MediaType };
 

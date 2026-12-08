@@ -20,7 +20,10 @@
                 "scripts/debugbear-journey/journey.js",
             ],
         },
-        "web": {},
+        "web": {
+            // SvelteKit reads the param matchers from this file by its name, which knip's SvelteKit plugin does not know.
+            "entry": ["src/params.ts"],
+        },
         "shared": {},
     },
 

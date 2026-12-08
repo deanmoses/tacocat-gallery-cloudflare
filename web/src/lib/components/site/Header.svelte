@@ -6,8 +6,8 @@
 <script lang="ts">
     import SearchIcon from './icons/SearchIcon.svelte';
     import { page } from '$app/state';
-    import { siteTitle } from '$lib/utils/config';
-    import { shareHost } from '$lib/utils/shareLinks';
+    import { siteTitle } from '#lib/utils/config.ts';
+    import { shareHost } from '#lib/utils/shareLinks.ts';
     import type { Snippet } from 'svelte';
 
     interface Props {

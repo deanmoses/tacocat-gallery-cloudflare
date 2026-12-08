@@ -1,13 +1,13 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { albumLoadMachine } from './AlbumLoadMachine.svelte';
 import { albumState } from './AlbumState.svelte';
-import { AlbumLoadStatus, ReloadStatus } from '$lib/models/album';
+import { AlbumLoadStatus, ReloadStatus } from '#lib/models/album.ts';
 import { clear as clearDisk, keys as diskKeys, get as getFromDisk, set as setOnDisk } from 'idb-keyval';
-import { fakeServer, jsonResponse, notFound, serverError } from '$lib/test-support/http';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord, imageRecord, mediaPath } from '$lib/test-support/records';
-import type { AlbumGalleryItem } from '$lib/models/impl/server';
-import toAlbum from '$lib/models/impl/AlbumCreator';
+import { fakeServer, jsonResponse, notFound, serverError } from '#lib/test-support/http.ts';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord, imageRecord, mediaPath } from '#lib/test-support/records.ts';
+import type { AlbumGalleryItem } from '#lib/models/impl/records.ts';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
 
 /**
  * Covers the album load pipeline end to end: memory, the browser's disk cache

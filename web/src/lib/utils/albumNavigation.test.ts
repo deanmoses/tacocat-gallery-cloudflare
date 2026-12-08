@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { albumNav, mediaNeighbours } from './albumNavigation';
 import { shortDate } from './date-utils';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
-import { albumRecord, dayAlbum, imageRecord, mediaPath } from '$lib/test-support/records';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+import { albumRecord, dayAlbum, imageRecord, mediaPath } from '#lib/test-support/records.ts';
 
 /**
  * A parent's child list as the server sends it: oldest first, already filtered

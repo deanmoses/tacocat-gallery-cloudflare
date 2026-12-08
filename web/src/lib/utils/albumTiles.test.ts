@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { albumTiles } from './albumTiles';
-import { UploadState } from '$lib/models/album';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import { albumRecord, dayAlbum, imageRecord, mediaPath, uploadEntry } from '$lib/test-support/records';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
+import { UploadState } from '#lib/models/album.ts';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import { albumRecord, dayAlbum, imageRecord, mediaPath, uploadEntry } from '#lib/test-support/records.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 
 function media(name: string): ReturnType<typeof imageRecord> {
     return imageRecord({ path: mediaPath(name), itemName: name });

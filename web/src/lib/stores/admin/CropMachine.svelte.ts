@@ -1,9 +1,9 @@
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';
-import { callApi, failureMessage } from '$lib/utils/adminApi';
+import { callApi, failureMessage } from '#lib/utils/adminApi.ts';
 import { toast } from '@zerodevx/svelte-toast';
 import { API, parentPathOf } from '@tacocat-gallery/shared';
 import { albumState } from '../AlbumState.svelte';
-import { type Crop, CropStatus } from '$lib/models/album';
+import { type Crop, CropStatus } from '#lib/models/album.ts';
 
 /**
  * Thumbnail crop state machine

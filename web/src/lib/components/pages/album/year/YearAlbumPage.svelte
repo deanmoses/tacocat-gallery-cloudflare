@@ -5,14 +5,14 @@
 -->
 <script lang="ts">
     import YearAlbumPageLayout from './YearAlbumPageLayout.svelte';
-    import PrevButton from '$lib/components/site/nav/PrevButton.svelte';
-    import UpButton from '$lib/components/site/nav/UpButton.svelte';
-    import NextButton from '$lib/components/site/nav/NextButton.svelte';
+    import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
+    import UpButton from '#lib/components/site/nav/UpButton.svelte';
+    import NextButton from '#lib/components/site/nav/NextButton.svelte';
     import YearAlbumThumbnails from './YearAlbumThumbnails.svelte';
-    import AdminToggle from '$lib/components/site/admin/toggle/AdminToggle.svelte';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
-    import { albumNav } from '$lib/utils/albumNavigation';
-    import { getParentAlbum } from '$lib/stores/AlbumState.svelte';
+    import AdminToggle from '#lib/components/site/admin/toggle/AdminToggle.svelte';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+    import { albumNav } from '#lib/utils/albumNavigation.ts';
+    import { getParentAlbum } from '#lib/stores/AlbumState.svelte.ts';
 
     interface Props {
         album: Album;

@@ -1,8 +1,8 @@
 import { error } from '@sveltejs/kit';
 import type { PageLoad } from './$types';
 import { albumPath, isDayAlbumPath } from '@tacocat-gallery/shared';
-import { albumLoadMachine } from '$lib/stores/AlbumLoadMachine.svelte';
-import { shareHost } from '$lib/utils/shareLinks';
+import { albumLoadMachine } from '#lib/stores/AlbumLoadMachine.svelte.ts';
+import { shareHost } from '#lib/utils/shareLinks.ts';
 
 export const load: PageLoad = ({ params }) => {
     const yearPath = albumPath('/', params.year);

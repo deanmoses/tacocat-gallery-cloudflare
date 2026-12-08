@@ -7,7 +7,7 @@ import type {
     PublicKeyCredentialCreationOptionsJSON,
     PublicKeyCredentialRequestOptionsJSON,
 } from '@simplewebauthn/browser';
-import { callApi, serverMessage } from '$lib/utils/adminApi';
+import { callApi, serverMessage } from '#lib/utils/adminApi.ts';
 import { API } from '@tacocat-gallery/shared';
 
 /** What an invite link can do, asked before offering to create a passkey with it. */

@@ -6,8 +6,8 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
     import { page } from '$app/state';
-    import DeleteIcon from '$lib/components/site/icons/DeleteIcon.svelte';
-    import { mediaDeleteMachine } from '$lib/stores/admin/MediaDeleteMachine.svelte';
+    import DeleteIcon from '#lib/components/site/icons/DeleteIcon.svelte';
+    import { mediaDeleteMachine } from '#lib/stores/admin/MediaDeleteMachine.svelte.ts';
     import { isMediaPath, parentPathOf } from '@tacocat-gallery/shared';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
 

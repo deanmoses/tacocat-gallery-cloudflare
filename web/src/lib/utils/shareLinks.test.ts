@@ -2,8 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import type * as appState from '$app/state';
 import { currentGalleryPath, isShareHost, shareHref, sharePathOf, shareUrl } from './shareLinks';
 import { handleKeyboardNavigation } from './keyboard-navigation';
-import { onShareHost } from '$lib/test-support/shareHost';
-import { dayAlbum, imageRecord, mediaPath } from '$lib/test-support/records';
+import { onShareHost } from '#lib/test-support/shareHost.ts';
+import { dayAlbum, imageRecord, mediaPath } from '#lib/test-support/records.ts';
 
 const SHARE_ID = '0123abcd';
 const ALBUM_PATH = '/2001/12-31/';
@@ -12,7 +12,7 @@ const shown = vi.hoisted((): { url: URL; params: Record<string, string> } => ({
     url: new URL('https://pix.example/'),
     params: {},
 }));
-vi.mock(import('$app/state'), () => ({ page: shown as typeof appState.page }));
+vi.mock(import('$app/state'), () => ({ page: shown as Partial<typeof appState.page> as typeof appState.page }));
 
 /** Shows the page at `pathname`, routed with `params`, as the router leaves them on either host. */
 function show(pathname: string, params: Record<string, string>): void {

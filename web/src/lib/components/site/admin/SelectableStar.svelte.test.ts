@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import SelectableStar from './SelectableStar.svelte';
 
 const PATH = '/2001/12-31/a.jpg';

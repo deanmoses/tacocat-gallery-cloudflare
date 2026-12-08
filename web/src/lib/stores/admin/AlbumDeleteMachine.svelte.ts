@@ -1,5 +1,5 @@
-import { DeleteStatus } from '$lib/models/album';
-import { callApi, failureMessage } from '$lib/utils/adminApi';
+import { DeleteStatus } from '#lib/models/album.ts';
+import { callApi, failureMessage } from '#lib/utils/adminApi.ts';
 import { API, isAlbumPath, parentPathOf } from '@tacocat-gallery/shared';
 import { toast } from '@zerodevx/svelte-toast';
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';

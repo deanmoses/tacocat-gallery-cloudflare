@@ -5,17 +5,17 @@
 -->
 <script lang="ts">
     import MediaPageLayout from './layouts/MediaPageLayout.svelte';
-    import PrevButton from '$lib/components/site/nav/PrevButton.svelte';
-    import UpButton from '$lib/components/site/nav/UpButton.svelte';
-    import NextButton from '$lib/components/site/nav/NextButton.svelte';
+    import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
+    import UpButton from '#lib/components/site/nav/UpButton.svelte';
+    import NextButton from '#lib/components/site/nav/NextButton.svelte';
     import MediaDetail from './MediaDetail.svelte';
-    import BaseEditControls from '$lib/components/site/admin/edit_controls/BaseEditControls.svelte';
-    import EditableText from '$lib/components/site/admin/EditableText.svelte';
-    import EditableHtml from '$lib/components/site/admin/EditableHtml.svelte';
-    import type { Album, Media } from '$lib/models/GalleryItemInterfaces';
+    import BaseEditControls from '#lib/components/site/admin/edit_controls/BaseEditControls.svelte';
+    import EditableText from '#lib/components/site/admin/EditableText.svelte';
+    import EditableHtml from '#lib/components/site/admin/EditableHtml.svelte';
+    import type { Album, Media } from '#lib/models/GalleryItemInterfaces.ts';
     import FullScreenDropZone from './MediaPageFullScreenDropZone.svelte';
-    import { draftMachine } from '$lib/stores/admin/DraftMachine.svelte';
-    import { mediaNeighbours } from '$lib/utils/albumNavigation';
+    import { draftMachine } from '#lib/stores/admin/DraftMachine.svelte.ts';
+    import { mediaNeighbours } from '#lib/utils/albumNavigation.ts';
 
     interface Props {
         album: Album;

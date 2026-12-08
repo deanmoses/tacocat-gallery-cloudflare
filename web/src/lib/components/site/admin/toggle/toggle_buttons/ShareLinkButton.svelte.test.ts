@@ -2,14 +2,14 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { toast } from '@zerodevx/svelte-toast';
 import type * as appState from '$app/state';
-import { render } from '$lib/test-support/render.svelte';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord } from '$lib/test-support/records';
-import { fakeServer, jsonResponse, serverError } from '$lib/test-support/http';
+import { render } from '#lib/test-support/render.svelte.ts';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord } from '#lib/test-support/records.ts';
+import { fakeServer, jsonResponse, serverError } from '#lib/test-support/http.ts';
 import ShareLinkButton from './ShareLinkButton.svelte';
 
 const shown = vi.hoisted((): { url: URL } => ({ url: new URL('https://pix.example/') }));
-vi.mock(import('$app/state'), () => ({ page: shown as typeof appState.page }));
+vi.mock(import('$app/state'), () => ({ page: shown as Partial<typeof appState.page> as typeof appState.page }));
 
 const ALBUM_PATH = '/2001/12-31/';
 // The test's own page is on localhost, whose share host is album.localhost on the same port.

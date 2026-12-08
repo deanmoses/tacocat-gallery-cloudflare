@@ -4,7 +4,7 @@
   A cancel button
 -->
 <script lang="ts">
-    import CancelIcon from '$lib/components/site/icons/CancelIcon.svelte';
+    import CancelIcon from '#lib/components/site/icons/CancelIcon.svelte';
     import ControlStripButton from './ControlStripButton.svelte';
 
     interface Props {

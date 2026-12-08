@@ -5,8 +5,8 @@
 -->
 <script lang="ts">
     import { page } from '$app/state';
-    import EditIcon from '$lib/components/site/icons/EditIcon.svelte';
-    import { editModeMachine } from '$lib/stores/admin/EditModeMachine.svelte';
+    import EditIcon from '#lib/components/site/icons/EditIcon.svelte';
+    import { editModeMachine } from '#lib/stores/admin/EditModeMachine.svelte.ts';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
 
     let path: string = $derived(page.url.pathname);

@@ -1,8 +1,8 @@
 import { toast } from '@zerodevx/svelte-toast';
 import { API, isAlbumPath, parentPathOf } from '@tacocat-gallery/shared';
-import { callApi, failureMessage } from '$lib/utils/adminApi';
+import { callApi, failureMessage } from '#lib/utils/adminApi.ts';
 import { albumState } from '../AlbumState.svelte';
-import { CreateStatus } from '$lib/models/album';
+import { CreateStatus } from '#lib/models/album.ts';
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';
 
 /**

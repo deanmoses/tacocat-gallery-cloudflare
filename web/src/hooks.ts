@@ -1,6 +1,6 @@
-import type { Reroute } from '@sveltejs/kit';
+import type { Reroute } from '@sveltejs/kit/hooks';
 import { API, apiUrl, hrefOf, isDayAlbumPath, isShareId, parseSharedAlbum } from '@tacocat-gallery/shared';
-import { shareHost } from '$lib/utils/shareLinks';
+import { shareHost } from '#lib/utils/shareLinks.ts';
 
 /** A path no route matches, so the page it names is Page not found. */
 const NO_ROUTE = '/no-such-page';

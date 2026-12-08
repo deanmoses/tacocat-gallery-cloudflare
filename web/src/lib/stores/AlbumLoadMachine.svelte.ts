@@ -1,8 +1,8 @@
 import { del as delFromIdb, get as getFromIdb, set as setToIdb } from 'idb-keyval';
-import { type AlbumEntry, AlbumLoadStatus, ReloadStatus } from '$lib/models/album';
-import toAlbum from '$lib/models/impl/AlbumCreator';
+import { type AlbumEntry, AlbumLoadStatus, ReloadStatus } from '#lib/models/album.ts';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
 import { API, apiUrl, isAlbumPath } from '@tacocat-gallery/shared';
-import type { AlbumRecord } from '$lib/models/impl/server';
+import type { AlbumRecord } from '#lib/models/impl/records.ts';
 import { parseAlbum } from '@tacocat-gallery/shared';
 import { albumState } from './AlbumState.svelte';
 

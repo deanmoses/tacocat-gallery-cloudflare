@@ -1,15 +1,15 @@
 <script lang="ts">
-    import '$lib/styles/reset.css';
-    import '$lib/styles/global.css';
-    import '$lib/styles/years.css';
+    import '#lib/styles/reset.css';
+    import '#lib/styles/global.css';
+    import '#lib/styles/years.css';
     import type { LayoutProps } from './$types';
-    import { handleKeyboardNavigation } from '$lib/utils/keyboard-navigation';
+    import { handleKeyboardNavigation } from '#lib/utils/keyboard-navigation.ts';
     import { goto } from '$app/navigation';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
-    import { sessionStore } from '$lib/stores/SessionStore.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import { onMount } from 'svelte';
-    import { currentGalleryPath, shareHref } from '$lib/utils/shareLinks';
+    import { currentGalleryPath, shareHref } from '#lib/utils/shareLinks.ts';
 
     let { children }: LayoutProps = $props();
 

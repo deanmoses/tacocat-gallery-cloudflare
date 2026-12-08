@@ -4,8 +4,8 @@
   A thumbnail of an uploading image
 -->
 <script lang="ts">
-    import type { UploadEntry } from '$lib/models/album';
-    import { createPreviewUrl } from '$lib/utils/mediaValidation';
+    import type { UploadEntry } from '#lib/models/album.ts';
+    import { createPreviewUrl } from '#lib/utils/mediaValidation.ts';
     import Thumbnail from '../Thumbnail.svelte';
     import WaitingIcon from '../icons/WaitingIcon.svelte';
 

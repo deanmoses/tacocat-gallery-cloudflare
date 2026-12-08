@@ -10,8 +10,8 @@
     import PlayButtonIcon from './icons/PlayButtonIcon.svelte';
     import RenameIcon from './icons/RenameIcon.svelte';
     import UnpublishedIcon from './icons/UnpublishedIcon.svelte';
-    import { thumbnailSrcset, thumbnailUrl } from '$lib/utils/config';
-    import type { ThumbnailUrlInfo } from '$lib/models/GalleryItemInterfaces';
+    import { thumbnailSrcset, thumbnailUrl } from '#lib/utils/config.ts';
+    import type { ThumbnailUrlInfo } from '#lib/models/GalleryItemInterfaces.ts';
     import type { Snippet } from 'svelte';
 
     interface Props {

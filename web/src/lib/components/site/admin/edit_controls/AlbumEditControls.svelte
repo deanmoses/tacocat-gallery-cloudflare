@@ -4,7 +4,7 @@
   Controls for editing albums
 -->
 <script lang="ts">
-    import { draftMachine } from '$lib/stores/admin/DraftMachine.svelte';
+    import { draftMachine } from '#lib/stores/admin/DraftMachine.svelte.ts';
     import BaseEditControls from './BaseEditControls.svelte';
 
     interface Props {

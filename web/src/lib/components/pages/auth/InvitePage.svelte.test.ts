@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { type startAuthentication, startRegistration } from '@simplewebauthn/browser';
-import { fakeServer, jsonResponse } from '$lib/test-support/http';
-import { render } from '$lib/test-support/render.svelte';
+import { fakeServer, jsonResponse } from '#lib/test-support/http.ts';
+import { render } from '#lib/test-support/render.svelte.ts';
 import InvitePage from './InvitePage.svelte';
 
 // The browser's passkey prompt is the one thing a test cannot answer, so the library that opens it stands in for it.

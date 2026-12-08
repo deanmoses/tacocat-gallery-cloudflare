@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { currentYearAlbumPath, latestAlbum } from './latestAlbum';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
-import { albumRecord } from '$lib/test-support/records';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+import { albumRecord } from '#lib/test-support/records.ts';
 
 /**
  * A year's child list as the server sends it: oldest first. A guest's copy

@@ -4,12 +4,12 @@
   Flip through different statuses of a year album
 -->
 <script lang="ts">
-    import YearAlbumLoadingPage from '$lib/components/pages/album/year/YearAlbumLoadingPage.svelte';
-    import AlbumErrorPage from '$lib/components/pages/album/AlbumErrorPage.svelte';
-    import { AlbumLoadStatus, CreateStatus, DeleteStatus } from '$lib/models/album';
+    import YearAlbumLoadingPage from '#lib/components/pages/album/year/YearAlbumLoadingPage.svelte';
+    import AlbumErrorPage from '#lib/components/pages/album/AlbumErrorPage.svelte';
+    import { AlbumLoadStatus, CreateStatus, DeleteStatus } from '#lib/models/album.ts';
     import AlbumProcessingPage from '../AlbumProcessingPage.svelte';
     import type { Snippet } from 'svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
 
     interface Props {
         albumPath: string;

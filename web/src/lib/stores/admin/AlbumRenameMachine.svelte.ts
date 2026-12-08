@@ -1,5 +1,5 @@
-import { RenameStatus } from '$lib/models/album';
-import { callApi, failureMessage } from '$lib/utils/adminApi';
+import { RenameStatus } from '#lib/models/album.ts';
+import { callApi, failureMessage } from '#lib/utils/adminApi.ts';
 import { API, isDayAlbumPath, parentPathOf, parsePath } from '@tacocat-gallery/shared';
 import { toast } from '@zerodevx/svelte-toast';
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';

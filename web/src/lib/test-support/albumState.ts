@@ -1,8 +1,8 @@
-import { albumState } from '$lib/stores/AlbumState.svelte';
-import { type AlbumEntry, AlbumLoadStatus } from '$lib/models/album';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import type { AlbumGalleryItem } from '$lib/models/impl/server';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
+import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+import { type AlbumEntry, AlbumLoadStatus } from '#lib/models/album.ts';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import type { AlbumGalleryItem } from '#lib/models/impl/records.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 
 /**
  * Every store writes to the one AlbumState singleton, and specs run in a

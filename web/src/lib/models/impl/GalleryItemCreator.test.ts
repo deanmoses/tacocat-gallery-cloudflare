@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { toMedia } from './GalleryItemCreator';
-import { imageRecord, videoRecord } from '$lib/test-support/records';
+import { imageRecord, videoRecord } from '#lib/test-support/records.ts';
 
 describe(toMedia, () => {
     it.each([

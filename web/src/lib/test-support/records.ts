@@ -10,10 +10,10 @@
  * A builder takes only the fields a test is about. What varies between rows is
  * what the test is saying; everything else comes from the constants here.
  */
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
-import type { RenameEntry, RenameStatus, UploadEntry } from '$lib/models/album';
-import type { AlbumGalleryItem, ImageRecord, MediaRecord, VideoRecord } from '$lib/models/impl/server';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+import type { RenameEntry, RenameStatus, UploadEntry } from '#lib/models/album.ts';
+import type { AlbumGalleryItem, ImageRecord, MediaRecord, VideoRecord } from '#lib/models/impl/records.ts';
 import { mediaPath as mediaPathIn, parentPathOf } from '@tacocat-gallery/shared';
 
 /** The album every fixture sits in, unless a spec is about paths themselves */
