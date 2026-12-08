@@ -22,7 +22,7 @@
         "svelte-easy-crop": "^5.0.1"
     },
     "devDependencies": {
-        "@sveltejs/adapter-static": "^3.0.10",
+        "@sveltejs/adapter-static": "^3.0.11",
         "@sveltejs/kit": "^2.70.3",
         "@sveltejs/vite-plugin-svelte": "^7.3.1",
         "@vitest/browser-playwright": "^5.1.2",
