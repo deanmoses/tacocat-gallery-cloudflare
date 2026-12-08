@@ -14,7 +14,7 @@
 </script>
 
 <div style:width={size} style:height={size} class="play-button">
-    <PlayIcon bottom="0" height="50%" width="50%" />
+    <PlayIcon size="47%" />
 </div>
 
 <style>
@@ -25,5 +25,10 @@
         border-radius: 50%;
         background: rgb(0 0 0 / 40%);
         color: #ffffff;
+    }
+
+    /* A triangle centred by its bounds looks off-centre to the left, its weight being at its base */
+    .play-button :global(svg) {
+        margin-left: 7%;
     }
 </style>

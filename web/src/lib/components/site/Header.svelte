@@ -7,6 +7,7 @@
     import SearchIcon from './icons/SearchIcon.svelte';
     import { page } from '$app/state';
     import { siteTitle } from '$lib/utils/config';
+    import { shareHost } from '$lib/utils/shareLinks';
     import type { Snippet } from 'svelte';
 
     interface Props {
@@ -38,10 +39,10 @@
     <h1>{@render children?.()}</h1>
 
     <div>
-        {#if !hideSiteTitle}
+        {#if !hideSiteTitle && !shareHost.isolated}
             <span class="hidden-xs">{siteTitle()}</span>
         {/if}
-        {#if !hideSearch}
+        {#if !hideSearch && !shareHost.isolated}
             <a class="hidden-xxs" href="/search?returnPath={encodeURIComponent(page.url.pathname)}" title="Search">
                 <SearchIcon />
             </a>

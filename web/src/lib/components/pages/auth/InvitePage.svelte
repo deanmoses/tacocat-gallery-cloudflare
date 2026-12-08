@@ -52,9 +52,8 @@
             <p><a data-sveltekit-reload href="/"><HomeIcon /> Go to the home page</a></p>
         {:else if check.live}
             <p>
-                <LinkButton disabled={working} onclick={onCreate}
-                    ><LoginIcon height="1.3em" width="1.3em" /> Create passkey</LinkButton
-                > to login as <b>{check.username}</b>.
+                <LinkButton disabled={working} onclick={onCreate}><LoginIcon size="1.3em" /> Create passkey</LinkButton> to
+                login as <b>{check.username}</b>.
             </p>
             {#if message !== ''}
                 <p role="alert">{message}</p>

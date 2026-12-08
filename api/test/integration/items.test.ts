@@ -15,7 +15,8 @@ describe('saving an item', () => {
         expect(response.status).toBe(400);
     });
 
-    const UNCOMPARED = new Set(['id', 'parentPath', 'createdAt', 'updatedAt']);
+    // What a save keeps of the row it replaces, or sets itself.
+    const UNCOMPARED = new Set(['id', 'parentPath', 'createdAt', 'updatedAt', 'shareId']);
     // A value for every column an item of each type may hold, so a column the upsert fails to overwrite shows up. A
     // column the constraints forbid for the type is left null, since the row could not be saved otherwise.
     const STALE_ALBUM: Record<string, unknown> = {

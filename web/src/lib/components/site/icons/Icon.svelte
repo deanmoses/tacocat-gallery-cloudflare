@@ -5,29 +5,40 @@
 -->
 <script lang="ts">
     interface Props {
-        /** Width of the icon (default: '1em') */
-        width?: string | undefined;
-        /** Height of the icon (default: '1em') */
-        height?: string | undefined;
+        /** The length of the glyph's longer side */
+        size?: string | undefined;
         /** Accessible title for screen readers */
         title?: string | undefined;
         /** SVG path data */
         d: string;
-        /** SVG viewBox attribute */
+        /** The bounds of the glyph `d` draws, with no space around it */
         viewBox: string;
-        /**
-         * Bottom offset for text baseline alignment.  Use the default '0.125em'
-         * to display inline with text, use '0' for when displaying standalone.
-         */
-        bottom?: string | undefined;
     }
 
-    let { width = '1em', height = '1em', title, d, viewBox, bottom = '0.125em' }: Props = $props();
+    let { size = '1em', title, d, viewBox }: Props = $props();
 
     let hasTitle: boolean = $derived(title !== undefined && title !== '');
+
+    let [glyphWidth = 1, glyphHeight = 1] = $derived(viewBox.split(' ').slice(2).map(Number));
+    let width: string = $derived(
+        glyphWidth >= glyphHeight ? size : `${size} * ${glyphHeight === 0 ? 1 : glyphWidth / glyphHeight}`,
+    );
+    let height: string = $derived(
+        glyphHeight >= glyphWidth ? size : `${size} * ${glyphWidth === 0 ? 1 : glyphHeight / glyphWidth}`,
+    );
 </script>
 
-<svg style:bottom aria-hidden={!hasTitle || undefined} {height} {viewBox} {width}>
+<!--
+  In a line of text the glyph's middle sits at the middle of a capital letter, about 0.35em above the baseline, whatever
+  its height. A flex row ignores vertical-align and centres the box itself, which puts it at the same place.
+-->
+<svg
+    style:width="calc({width})"
+    style:height="calc({height})"
+    style:vertical-align="calc(0.35em - ({height}) / 2)"
+    aria-hidden={!hasTitle || undefined}
+    {viewBox}
+>
     {#if hasTitle}<title>{title}</title>{/if}
     <path {d} />
 </svg>
@@ -35,8 +46,7 @@
 <style>
     svg {
         display: inline;
-        position: relative;
-        vertical-align: middle;
+        flex-shrink: 0;
     }
 
     path {

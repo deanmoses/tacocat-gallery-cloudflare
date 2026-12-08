@@ -56,15 +56,11 @@
     {:else if sessionStore.isAdmin}
         <p>You're logged in</p>
         <p>
-            <LinkButton disabled={working} onclick={onLogOut}
-                ><LogoutIcon height="1.3em" width="1.4em" /> Logout</LinkButton
-            >
+            <LinkButton disabled={working} onclick={onLogOut}><LogoutIcon size="1.3em" /> Logout</LinkButton>
         </p>
     {:else}
         <p>
-            <LinkButton disabled={working} onclick={onLogIn}
-                ><LoginIcon height="1.3em" width="1.3em" /> Login with passkey</LinkButton
-            >
+            <LinkButton disabled={working} onclick={onLogIn}><LoginIcon size="1.3em" /> Login with passkey</LinkButton>
         </p>
     {/if}
     {#if message !== ''}

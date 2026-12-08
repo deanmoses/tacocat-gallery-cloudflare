@@ -92,7 +92,7 @@ How both environments were made, and how a third would be, in order. The Worker'
 
 ## The zone
 
-`infra/tacocat.tf` declares the `tacocat.com` zone, whose nameservers `scripts/tofu.sh output tacocat_name_servers` prints and GoDaddy points at. Its records are DNS-only, except `pix.tacocat.com` and `staging-pix.tacocat.com`, which are the Workers' custom domains and so have no record in the config.
+`infra/tacocat.tf` declares the `tacocat.com` zone, whose nameservers `scripts/tofu.sh output tacocat_name_servers` prints and GoDaddy points at. Its records are DNS-only, except `pix.tacocat.com`, `staging-pix.tacocat.com` and the share hosts `album.tacocat.com` and `staging-album.tacocat.com`, which are the Workers' custom domains and so have no record in the config.
 
 ## Github
 

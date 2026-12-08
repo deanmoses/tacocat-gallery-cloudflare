@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { load } from './+page';
 import { albumLoadMachine } from '$lib/stores/AlbumLoadMachine.svelte';
+import { onShareHost } from '$lib/test-support/shareHost';
 
 type LoadEvent = Parameters<typeof load>[0];
 
@@ -12,6 +13,16 @@ describe('day album page load', () => {
 
         expect(data).toStrictEqual({ albumPath: '/2001/12-31/' });
         expect(fetch.mock.calls).toStrictEqual([['/2001/12-31/'], ['/2001/']]);
+    });
+
+    it('fetches the album alone for a reader shown nothing else of the gallery', () => {
+        onShareHost();
+        const fetch = vi.spyOn(albumLoadMachine, 'fetch').mockReturnValue(undefined);
+
+        const data = load({ params: { year: '2001', day: '12-31' } } as LoadEvent);
+
+        expect(data).toStrictEqual({ albumPath: '/2001/12-31/' });
+        expect(fetch.mock.calls).toStrictEqual([['/2001/12-31/']]);
     });
 
     // The route matches the shape of a day; a day the calendar does not have is not found rather than fetched

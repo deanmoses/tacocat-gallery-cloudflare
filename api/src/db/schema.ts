@@ -123,6 +123,8 @@ export const item = sqliteTable(
          * added after that has none and follows the placed media, in name order.
          */
         position: integer('position'),
+        /** Names a day album in the URL sent to a reader who is shown that album alone; made the first time one is asked for. */
+        shareId: text('share_id'),
         ...timestamps,
     },
     (table) => [
@@ -131,6 +133,7 @@ export const item = sqliteTable(
         uniqueIndex('item_version_id').on(table.versionId),
         // Clearing a deleted thumbnail from the albums that show it is a seek.
         index('item_thumbnail_id').on(table.thumbnailId),
+        uniqueIndex('item_share_id').on(table.shareId),
         // No two media items of an album in one place.
         uniqueIndex('item_album_position')
             .on(table.parentPath, table.position)

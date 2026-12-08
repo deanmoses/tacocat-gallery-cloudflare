@@ -35,6 +35,7 @@ import { localUploadRoute } from './upload';
 import { presignRoute } from './presigned';
 import { uploadedRoute } from './uploaded';
 import { search } from './search';
+import { shareAlbumRoute, sharedAlbumRoute } from './share';
 import { media } from './video';
 
 /** The bindings, and the site a passkey request comes from, which the origin check below leaves for its handlers. */
@@ -125,6 +126,7 @@ export function createApp(): Hono<App> {
     answer(API.mediaExists, async (context) => headMedia(context.req.raw, context.env));
     answer(API.search, async (context) => search(context.req.raw, context.env));
     answer(API.health, async (context) => health(context.env));
+    answer(API.sharedAlbum, async (context) => sharedAlbumRoute(context.req.raw, context.env));
     app.get('/raw/*', async (context) => raw(context.req.raw, context.env));
     app.get('/v/*', async (context) => media(context.req.raw, context.env));
     app.get('/i/*', async (context) => derivedViaCacheApi(context.req.raw, context.env, context.executionCtx));
@@ -163,6 +165,7 @@ export function createApp(): Hono<App> {
     answer(API.updateMedia, async (context) => updateMediaRoute(context.req.raw, context.env));
     answer(API.deleteMedia, async (context) => deleteMediaRoute(context.req.raw, context.env));
     answer(API.renameMedia, async (context) => renameMediaRoute(context.req.raw, context.env));
+    answer(API.shareAlbum, async (context) => shareAlbumRoute(context.req.raw, context.env));
     answer(API.recutThumbnail, async (context) => recutThumbnailRoute(context.req.raw, context.env));
     return app;
 }

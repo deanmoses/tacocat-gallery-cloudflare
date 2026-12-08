@@ -35,7 +35,11 @@
     "secrets": {
         "required": ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "SESSION_SECRET"],
     },
-    "routes": [{ "pattern": "staging-pix.tacocat.com", "custom_domain": true }],
+    // The gallery's host, and the share host, where the same app shows one album to a reader sent its link.
+    "routes": [
+        { "pattern": "staging-pix.tacocat.com", "custom_domain": true },
+        { "pattern": "staging-album.tacocat.com", "custom_domain": true },
+    ],
     "vars": {
         // The site's own origin, the only one besides LOCAL_ORIGINS that may create or use a passkey, or write.
         "SITE_ORIGIN": "https://staging-pix.tacocat.com",
@@ -140,7 +144,10 @@
             "secrets": {
                 "required": ["R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "SESSION_SECRET"],
             },
-            "routes": [{ "pattern": "pix.tacocat.com", "custom_domain": true }],
+            "routes": [
+                { "pattern": "pix.tacocat.com", "custom_domain": true },
+                { "pattern": "album.tacocat.com", "custom_domain": true },
+            ],
             "vars": {
                 "SITE_ORIGIN": "https://pix.tacocat.com",
                 "LOCAL_ORIGINS": [],

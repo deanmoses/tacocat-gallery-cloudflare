@@ -17,6 +17,7 @@
     import { sessionStore } from '$lib/stores/SessionStore.svelte';
     import { albumTiles } from '$lib/utils/albumTiles';
     import { getParentAlbum, getUploadsForAlbum, mediaActivity } from '$lib/stores/AlbumState.svelte';
+    import { descriptionHtml, shareHref } from '$lib/utils/shareLinks';
 
     interface Props {
         album: Album;
@@ -44,7 +45,7 @@
                 <UploadStatus {uploads} />
             {/await}
         {:else}
-            {@html album.description}
+            {@html descriptionHtml(album.description)}
         {/if}
     {/snippet}
 
@@ -65,7 +66,7 @@
             {:else if tile.kind === 'media'}
                 <MediaThumbnail
                     activity={mediaActivity(tile.path)}
-                    href={tile.media.href}
+                    href={shareHref(tile.media.href)}
                     mediaType={tile.media.mediaType}
                     summary={tile.media.summary}
                     thumbnailUrlInfo={tile.media.thumbnailUrlInfo}

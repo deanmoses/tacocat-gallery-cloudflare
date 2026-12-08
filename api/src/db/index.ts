@@ -59,8 +59,9 @@ export function upsertItem(database: Orm, values: schema.NewItem): ItemUpsert {
 }
 
 // Built from the table so a column added to `item` is overwritten by an upsert without anyone remembering to list it.
-// The id and path identify the row, so they stay, as does when it was made.
-const KEPT_ON_UPSERT = new Set(['id', 'parentPath', 'itemName', 'createdAt', 'updatedAt']);
+// The id and path identify the row, so they stay, as does when it was made, and the share ID, which links already sent
+// out name the album by.
+const KEPT_ON_UPSERT = new Set(['id', 'parentPath', 'itemName', 'createdAt', 'updatedAt', 'shareId']);
 const ITEM_UPSERT_SET = {
     ...Object.fromEntries(
         Object.entries(getTableColumns(schema.item))

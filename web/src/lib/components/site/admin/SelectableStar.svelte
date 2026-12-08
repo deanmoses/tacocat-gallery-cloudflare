@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import EmptyStarIcon from '../icons/EmptyStarIcon.svelte';
-    import FilledStarIcon from '../icons/FilledStarIcon.svelte';
+    import StarIcon from '../icons/StarIcon.svelte';
     import TransitionStarIcon from '../icons/TransitionStarIcon.svelte';
 
     interface Props {
@@ -36,7 +36,7 @@
 </script>
 
 {#if selected}
-    <div class="selected"><FilledStarIcon height="2em" width="2em" /></div>
+    <div class="selected"><StarIcon size="2em" /></div>
 {:else}
     <button
         class={selecting ? 'selecting' : 'not-selected'}
@@ -51,6 +51,7 @@
 <style>
     div,
     button {
+        display: flex;
         position: absolute;
         top: 10px;
         left: 10px;

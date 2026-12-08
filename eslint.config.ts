@@ -757,6 +757,10 @@ export default defineConfig(
         ignores: ['web/*.ts', 'web/*.js', 'shared/*.ts', '**/*.test.ts', 'web/src/lib/test-support/**'],
         extends: asErrors(compat.configs['flat/recommended']),
         plugins: { 'es-x': esx },
+        // What the compat rule lets through, under the setting's own name: nothing is polyfilled. The floor is the
+        // readers'; the few admins use current browsers, so a Web API only admin code touches is listed here.
+        // ClipboardItem, which the floor's Firefox lacks, is how an admin's click copies a share link.
+        settings: { polyfills: ['ClipboardItem'] },
         rules: {
             ...BROWSER_FLOOR_RULES,
             // The v flag (Safari 17), toSorted and toReversed (16), the iterator helpers (18.4) and lookbehind (16.4).

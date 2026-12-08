@@ -12,6 +12,7 @@
     import Thumbnails from '$lib/components/site/Thumbnails.svelte';
     import UnpublishedIcon from '$lib/components/site/icons/UnpublishedIcon.svelte';
     import type { Snippet } from 'svelte';
+    import { shareHost } from '$lib/utils/shareLinks';
 
     interface Props {
         title: string;
@@ -25,6 +26,8 @@
     let { title, published, editControls, nav, caption, thumbnails }: Props = $props();
 
     let unpublished = $derived(!published);
+    // Every nav button of an album leads out of it, so a reader shown this album alone gets no row of them.
+    const showNav = !shareHost.isolated;
 </script>
 
 <svelte:head>
@@ -33,12 +36,14 @@
 
 {@render editControls?.()}
 <SiteLayout>
-    <Header hideBottomBorder>
+    <Header hideBottomBorder={showNav}>
         {title}
     </Header>
-    <Nav>
-        {@render nav?.()}
-    </Nav>
+    {#if showNav}
+        <Nav>
+            {@render nav?.()}
+        </Nav>
+    {/if}
     <PageContent>
         <MainContent>
             <section class="caption" aria-label="Album description">
@@ -51,7 +56,7 @@
             </section>
             {#if unpublished}
                 <div class="unpublished">
-                    <UnpublishedIcon height="3em" width="3em" />
+                    <UnpublishedIcon size="3em" />
                 </div>
             {/if}
         </MainContent>

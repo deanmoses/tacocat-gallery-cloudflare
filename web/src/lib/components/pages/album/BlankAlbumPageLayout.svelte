@@ -13,6 +13,7 @@
     import NextButton from '$lib/components/site/nav/NextButton.svelte';
     import FullPageMessage from '$lib/components/site/FullPageMessage.svelte';
     import type { Snippet } from 'svelte';
+    import { shareHost } from '$lib/utils/shareLinks';
 
     interface Props {
         title: string;
@@ -21,6 +22,8 @@
     }
 
     let { title, hideFooter = false, children }: Props = $props();
+    // As the day album's page, which this stands in for, has none for a reader shown one album alone.
+    const showNav = !shareHost.isolated;
 </script>
 
 <svelte:head>
@@ -28,12 +31,14 @@
 </svelte:head>
 
 <SiteLayout {hideFooter}>
-    <Header hideBottomBorder />
-    <Nav>
-        <PrevButton />
-        <UpButton />
-        <NextButton />
-    </Nav>
+    <Header hideBottomBorder={showNav} />
+    {#if showNav}
+        <Nav>
+            <PrevButton />
+            <UpButton />
+            <NextButton />
+        </Nav>
+    {/if}
     <FullPageMessage>
         {@render children?.()}
     </FullPageMessage>
