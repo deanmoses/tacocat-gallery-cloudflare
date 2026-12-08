@@ -56,7 +56,7 @@
             </section>
             {#if unpublished}
                 <div class="unpublished">
-                    <UnpublishedIcon height="3em" width="3em" />
+                    <UnpublishedIcon size="3em" />
                 </div>
             {/if}
         </MainContent>

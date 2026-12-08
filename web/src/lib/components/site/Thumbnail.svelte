@@ -80,15 +80,15 @@
                 src={imgSrc}
                 srcset={imgSrcset}
             />{:else}<div class="no-image"></div>{/if}{#if creating}<div class="icon-overlay">
-                <CreateIcon height="10em" width="10em" />
+                <CreateIcon size="7.6em" />
             </div>{:else if deleting}<div class="icon-overlay">
-                <DeleteIcon height="10em" width="10em" />
+                <DeleteIcon size="10em" />
             </div>{:else if renaming}<div class="icon-overlay">
-                <RenameIcon height="7em" width="7em" />
+                <RenameIcon size="6.3em" />
             </div>{:else if cropping}<div class="icon-overlay">
-                <CropIcon height="10em" width="10em" />
+                <CropIcon size="8.6em" />
             </div>{:else if unpublished}<div class="icon-overlay">
-                <UnpublishedIcon height="3em" width="3em" />
+                <UnpublishedIcon size="3em" />
             </div>{/if}{#if isVideo && imageLoaded}<div class="play-overlay" data-testid="play-overlay">
                 <PlayButtonIcon size="3em" />
             </div>{/if}</a

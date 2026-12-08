@@ -46,7 +46,7 @@
 
 <Thumbnail src={urlForTemplate} title={upload.file.name}>
     {#snippet selectionControls()}
-        <div><WaitingIcon height="100px" width="100px" /></div>
+        <div><WaitingIcon size="100px" /></div>
     {/snippet}
 </Thumbnail>
 

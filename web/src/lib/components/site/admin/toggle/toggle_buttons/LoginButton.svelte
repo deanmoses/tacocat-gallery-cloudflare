@@ -14,4 +14,4 @@
     }
 </script>
 
-<ControlStripButton {onclick}><LoginIcon height=".9em" width=".9em" />Login</ControlStripButton>
+<ControlStripButton {onclick}><LoginIcon size="0.9em" />Login</ControlStripButton>

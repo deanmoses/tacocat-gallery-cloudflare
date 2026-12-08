@@ -38,7 +38,8 @@ describe('the invite page', () => {
         liveInvite();
         render(InvitePage, { token: TOKEN });
 
-        await expect.element(page.getByText(/Create passkey to login as moses\./v)).toBeVisible();
+        // By its text content, which reads a line break in the markup as the space the browser draws it as.
+        await expect.element(page.getByRole('paragraph')).toHaveTextContent('Create passkey to login as moses.');
         await expect.element(page.getByRole('button', { name: 'Create passkey' })).toBeEnabled();
     });
 
