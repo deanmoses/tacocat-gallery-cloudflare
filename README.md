@@ -1,8 +1,8 @@
 # tacocat-gallery-cloudflare
 
-This repo is the code for the pix.tacocat.com photo gallery.
+This repo is the code for the Tacocat photo gallery.
 
-This is how to get it running on your localhost. What it is built on is [`docs/Architecture.md`](docs/Architecture.md), and the rest is indexed in [`docs/README.md`](docs/README.md).
+Below is how to get it running on your localhost. For the rest, see [`docs/README.md`](docs/README.md).
 
 ## Prerequisites
 

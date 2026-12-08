@@ -72,7 +72,7 @@ Each doc below is the one home of its subject; no other doc repeats it. Before c
 
 - **Never print, commit or paste secrets** from `api/.dev.vars` or the Worker's secrets.
 - **Tests.** Never change production behavior without a test that fails without the change.
-- **The web app runs on iOS 15.6.** `.browserslistrc` is the floor, for Lucie's mom's phone that will not be replaced; The browser floor in `docs/Development.md` says how lint and the build hold it. Nothing in this repo runs the app in a browser that old, so Chromium passing says nothing about the floor.
+- **The web app runs on iOS 15.6.** `.browserslistrc` is the floor, for Lucie's mom's phone that will not be replaced; The browser floor in `docs/Development.md` says how lint and the build hold it, and how an admin-only feature may use a newer Web API, since the few admins use current browsers. Nothing in this repo runs the app in a browser that old, so Chromium passing says nothing about the floor.
 - **No `eslint-disable` comments.** Fix the code, or ask the user if you can turn the rule off in `eslint.config.ts` with the reason.
 - `npm run lint:fix` fixers can change what code means; review the diff.
 - **New checks go in `scripts/lint.sh` or `scripts/test.sh`**, never only in the pre-commit hook.

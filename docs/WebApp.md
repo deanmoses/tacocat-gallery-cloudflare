@@ -26,6 +26,16 @@ A route's `+page.svelte` reads the album from the store and hands it to a routin
 
 Validate a path with the predicates and builders `shared/` exports, such as `isAlbumPath` and `albumPath`, never a regex of your own.
 
+### The share host
+
+`album.tacocat.com`, `staging-album.tacocat.com` and `album.localhost` serve the same app in isolated mode, `shareHost.isolated` in `web/src/lib/utils/shareLinks.ts`: one day album at `/<share ID>` and its photos at `/<share ID>/<photo>`, for a reader an admin sent the link to, with nothing on the page that leads anywhere else in the gallery. Privacy there is against a curious reader, not a determined one: the API answers on that host as on any other.
+
+- **The `reroute` hook** in `web/src/hooks.ts` asks `GET /api/share/<id>` which album an ID names and answers the album's or the photo's gallery path, so the day album and photo routes above render it. Every other path on the share host, the root and `/search` included, it answers as a path no route matches, which is `+error.svelte`'s Page not found. On the gallery it answers nothing.
+- **A route's params there are the gallery's while `page.url` is the share URL.** Code that needs the gallery path of the page takes it from `currentGalleryPath()`, not from `page.url`.
+- **Every gallery link a page draws goes through `shareHref()`**, which answers the path unchanged on the gallery, and on the share host its share URL, or nothing for a path outside the album, whose link is then left out. A link that misses it leads to Page not found there.
+- The day album's page draws no nav row there and its route does not fetch the year; the header draws neither the family's names nor search; a description is shown without its links into the gallery (`descriptionHtml()`).
+- An admin gets a day album's link from Link in the admin controls that float over its page, offered once the album is published, which calls `POST /api/share/<album path>`; the ID is made on the first call and kept in `item.share_id`.
+
 ## Stores
 
 State lives in classes in `*.svelte.ts` files under `web/src/lib/stores/`, using runes, `$state` and `$derived`, never Svelte's older stores. Each is exported as a singleton. There is no state machine library: the ones evaluated weighed more than the pattern below.

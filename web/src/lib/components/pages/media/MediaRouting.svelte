@@ -13,6 +13,7 @@
     import type { Snippet } from 'svelte';
     import { albumState, getMediaRename, getUpload } from '$lib/stores/AlbumState.svelte';
     import { goto } from '$app/navigation';
+    import { shareHref } from '$lib/utils/shareLinks';
 
     interface Props {
         albumPath: string;
@@ -34,6 +35,9 @@
             void goto(rename.newPath, { replaceState: true });
         }
     });
+
+    // The gallery's home, which a reader shown one album alone is given no way to.
+    let homeHref = $derived(shareHref('/'));
 </script>
 
 {#if uploadStatus}
@@ -62,18 +66,24 @@
     {:else}
         <AlbumErrorPage title="Media Not Found">
             <p>Media not found</p>
-            <p><a href="/">Go back <HomeIcon title="Home" />?</a></p>
+            {#if homeHref !== undefined}
+                <p><a href={homeHref}>Go back <HomeIcon title="Home" />?</a></p>
+            {/if}
         </AlbumErrorPage>
     {/if}
 {:else if AlbumLoadStatus.ERROR_LOADING === albumLoadStatus}
     <AlbumErrorPage>
         <p>Error retrieving album</p>
-        <p><a href="/">Go back <HomeIcon title="Home" />?</a></p>
+        {#if homeHref !== undefined}
+            <p><a href={homeHref}>Go back <HomeIcon title="Home" />?</a></p>
+        {/if}
     </AlbumErrorPage>
 {:else if AlbumLoadStatus.DOES_NOT_EXIST === albumLoadStatus}
     <AlbumErrorPage title="Album Not Found">
         <p>Album not found</p>
-        <p><a href="/">Go back <HomeIcon title="Home" />?</a></p>
+        {#if homeHref !== undefined}
+            <p><a href={homeHref}>Go back <HomeIcon title="Home" />?</a></p>
+        {/if}
     </AlbumErrorPage>
 {:else}
     <AlbumErrorPage>Unknown status: [{albumLoadStatus}]</AlbumErrorPage>

@@ -14,6 +14,7 @@ The gallery is a tree, and a path is a URL:
 ```
 
 - **An album** has a description, a one-line summary, a published flag, and the media item it shows as its thumbnail, from anywhere in its subtree. A day album can be published only while its year is. A day album's media is in name order, since files are usually named in the order they should show before they are uploaded, until an admin drags it into an order of their own; media added after that goes at the end, in name order, until the next reorder.
+  A day album may also have a share ID, eight characters of lowercase Crockford base32 in `share_id`, made the first time an admin asks for the album's share link and kept from then on, through a rename too; `GET /api/share/<id>` answers the album's path, published or not, and the album's own read decides who sees it.
 - **A media item** is an image or a video. It has the version id of its current file, its size, a video's duration, a title, a description, a set of tags, and the rectangle its thumbnail is cut from. It shows whenever its album does.
 
 An `item` row is identified by `(parent_path, item_name)`, so `felix` in `/2001/06-15/`, and referenced by its integer `id`. A media name is lowercase letters and digits with single underscores between them, and carries no extension: what kind of file the item is, `media_type` and the original's content type say.

@@ -59,6 +59,7 @@ export const API = {
     mediaExists: { method: 'GET', prefix: '/api/media' },
     search: { method: 'GET', prefix: '/api/search' },
     health: { method: 'GET', path: '/api/health' },
+    sharedAlbum: { method: 'GET', prefix: '/api/share' },
 
     putItem: takes<typeof itemWriteSchema>()({ method: 'PUT', path: '/api/item', admin: true }),
     presign: takes<typeof presignRequestSchema>()({ method: 'POST', prefix: '/api/presigned', admin: true }),
@@ -78,6 +79,7 @@ export const API = {
     updateMedia: takes<typeof mediaWriteSchema>()({ method: 'PATCH', prefix: '/api/media', admin: true }),
     deleteMedia: { method: 'DELETE', prefix: '/api/media', admin: true },
     renameMedia: takes<typeof renameSchema>()({ method: 'POST', prefix: '/api/media-rename', admin: true }),
+    shareAlbum: { method: 'POST', prefix: '/api/share', admin: true },
     recutThumbnail: takes<typeof cropPercentSchema>()({ method: 'PATCH', prefix: '/api/thumb', admin: true }),
 } as const satisfies Record<string, Endpoint>;
 

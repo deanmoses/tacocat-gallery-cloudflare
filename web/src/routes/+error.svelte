@@ -1,6 +1,10 @@
 <script lang="ts">
     import { page } from '$app/state';
     import AlbumErrorPage from '$lib/components/pages/album/AlbumErrorPage.svelte';
+    import { shareHref } from '$lib/utils/shareLinks';
+
+    // The gallery's home, which a reader shown one album alone is given no way to.
+    let homeHref = $derived(shareHref('/'));
 </script>
 
 <AlbumErrorPage>
@@ -9,5 +13,7 @@
     {:else}
         <p>{page.error?.message}</p>
     {/if}
-    <p><a href="/">Go back home?</a></p>
+    {#if homeHref !== undefined}
+        <p><a href={homeHref}>Go back home?</a></p>
+    {/if}
 </AlbumErrorPage>

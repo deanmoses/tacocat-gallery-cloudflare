@@ -13,6 +13,7 @@
     import type { Album, Media } from '$lib/models/GalleryItemInterfaces';
     import { sessionStore } from '$lib/stores/SessionStore.svelte';
     import { mediaNeighbours } from '$lib/utils/albumNavigation';
+    import { descriptionHtml, shareHref } from '$lib/utils/shareLinks';
 
     interface Props {
         album: Album;
@@ -41,13 +42,13 @@
     {/snippet}
 
     {#snippet caption()}
-        {@html media.description}
+        {@html descriptionHtml(media.description)}
     {/snippet}
 
     {#snippet nav()}
-        <PrevButton href={prevMedia?.href} />
-        <UpButton href={album.href} title={album.title} />
-        <NextButton href={nextMedia?.href} />
+        <PrevButton href={shareHref(prevMedia?.href)} />
+        <UpButton href={shareHref(album.href)} title={album.title} />
+        <NextButton href={shareHref(nextMedia?.href)} />
     {/snippet}
 
     {#snippet imageHtml()}

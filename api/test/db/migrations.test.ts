@@ -31,6 +31,7 @@ const FIXTURES: Record<string, string[]> = {
         `INSERT INTO invite (token_hash, username, expires_at, used_at) VALUES ('${'a'.repeat(64)}', 'moses', '2999-01-01T00:00:00.000Z', '2026-09-27T00:00:00.000Z')`,
         `INSERT INTO spent_challenge (challenge, expires_at) VALUES ('challenge', '2999-01-01T00:00:00.000Z')`,
     ],
+    '20261208193149_share_id.sql': [`UPDATE item SET share_id = '0123abcd' WHERE id = 2`],
 };
 
 /** Applies the migrations through the last one with a fixture, writing each fixture in turn; returns the rest. */

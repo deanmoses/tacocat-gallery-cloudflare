@@ -16,6 +16,7 @@ import {
 import { purgeSpentChallenges, spendChallenge } from '../../src/auth/passkeys';
 import { type Orm, orm, schema, upsertItem } from '../../src/db';
 import { searchItems } from '../../src/gallery/search';
+import { shareAlbum, sharedAlbumPath } from '../../src/gallery/share';
 import { deleteMedia, describeMedia, recutThumbnail, renameMedia, updateMedia } from '../../src/gallery/media';
 import { presignUploads } from '../../src/gallery/presign';
 import { type MediaFacts, type Upload, insertItem, replaceItem } from '../../src/gallery/upload';
@@ -496,6 +497,22 @@ describe('rows read on a gallery', () => {
 
         expect(found.exists).toBe(true);
         expect(found.meta?.rows_read).toBeLessThanOrEqual(OVERHEAD);
+    });
+
+    it('giving an album a share ID, and finding the album by it, each read a row or two', async () => {
+        const shared = await shareAlbum(database, { parentPath: '/2001/', itemName: dayName(4) }, '0123abcd');
+        const found = await sharedAlbumPath(database, '0123abcd');
+
+        expect(found.path).toBe(dayPath(4));
+        expect(shared.meta.rows_read).toBeLessThanOrEqual(OVERHEAD);
+        expect(found.meta.rows_read).toBeLessThanOrEqual(OVERHEAD);
+    });
+
+    it('looking for a share ID no album has reads nothing to speak of', async () => {
+        const found = await sharedAlbumPath(database, '0123abcd');
+
+        expect(found.path).toBeNull();
+        expect(found.meta.rows_read).toBeLessThanOrEqual(OVERHEAD);
     });
 
     const SEARCH = { oldestFirst: false, startAt: 0, pageSize: 50 };

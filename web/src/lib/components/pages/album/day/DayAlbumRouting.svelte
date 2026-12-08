@@ -12,6 +12,7 @@
     import type { Snippet } from 'svelte';
     import { albumState, getAlbumRename } from '$lib/stores/AlbumState.svelte';
     import { goto } from '$app/navigation';
+    import { shareHref } from '$lib/utils/shareLinks';
 
     interface Props {
         albumPath: string;
@@ -30,6 +31,9 @@
             void goto(rename.newPath, { replaceState: true });
         }
     });
+
+    // The gallery's home, which a reader shown one album alone is given no way to.
+    let homeHref = $derived(shareHref('/'));
 </script>
 
 {#if CreateStatus.IN_PROGRESS === createStatus}
@@ -51,7 +55,9 @@
 {:else if AlbumLoadStatus.DOES_NOT_EXIST === loadStatus}
     <AlbumErrorPage title="Album Not Found">
         <p>Album does not exist.</p>
-        <p><a href="/">Go back <HomeIcon title="Home" />?</a></p>
+        {#if homeHref !== undefined}
+            <p><a href={homeHref}>Go back <HomeIcon title="Home" />?</a></p>
+        {/if}
     </AlbumErrorPage>
 {:else}
     <AlbumErrorPage>Unknown album status: {loadStatus}</AlbumErrorPage>

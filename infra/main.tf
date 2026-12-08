@@ -19,7 +19,7 @@ locals {
 # up here as a change to revert: block a crawler by adding it to the expression.
 locals {
   archiver_block_hosts = {
-    tacocat = { zone_id = cloudflare_zone.tacocat.id, hosts = ["pix.tacocat.com", "staging-pix.tacocat.com"] }
+    tacocat = { zone_id = cloudflare_zone.tacocat.id, hosts = ["pix.tacocat.com", "staging-pix.tacocat.com", "album.tacocat.com", "staging-album.tacocat.com"] }
   }
 }
 

@@ -21,6 +21,7 @@ const ADMIN_ROUTES = [
  */
 const ADMIN_MODULES = [
     'web/src/lib/utils/adminApi.ts',
+    'web/src/lib/utils/shareLinkCopy.ts',
     'web/src/lib/utils/passkeys.ts',
     'web/src/lib/stores/admin/',
     'shared/src/item.ts',

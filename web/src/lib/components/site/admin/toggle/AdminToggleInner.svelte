@@ -8,6 +8,7 @@
     import CropButton from './toggle_buttons/CropButton.svelte';
     import RenameDayAlbumButton from './toggle_buttons/RenameDayAlbumButton.svelte';
     import RenameMediaButton from './toggle_buttons/RenameMediaButton.svelte';
+    import ShareLinkButton from './toggle_buttons/ShareLinkButton.svelte';
     import ReorderButton from './toggle_buttons/ReorderButton.svelte';
     import NewYearAlbumButton from './toggle_buttons/NewYearAlbumButton.svelte';
     import NewDayAlbumButton from './toggle_buttons/NewDayAlbumButton.svelte';
@@ -32,6 +33,7 @@
         <SetYearThumbnailButton />
         <DeleteAlbumButton />
         <DeleteMediaButton />
+        <ShareLinkButton />
     </nav>
 </div>
 

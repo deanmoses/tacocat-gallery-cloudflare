@@ -389,6 +389,7 @@ export function insertItem(database: Orm, upload: Upload, facts: MediaFacts): It
                     thumbnailId: sql<null>`NULL`.as('thumbnail_id'),
                     thumbnailCrop: sql<null>`NULL`.as('thumbnail_crop'),
                     position: sql<null>`NULL`.as('position'),
+                    shareId: sql<null>`NULL`.as('share_id'),
                     createdAt: sql<string>`${NOW}`.as('created_at'),
                     updatedAt: sql<string>`${NOW}`.as('updated_at'),
                 })

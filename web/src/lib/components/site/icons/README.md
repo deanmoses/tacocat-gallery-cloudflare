@@ -1,6 +1,6 @@
 # Icons
 
-Most icons are from [Entypo+](http://www.entypo.com), on its 20-unit grid: Create, Crop, Delete, Home, Login, Logout, Rename, Reorder (`swap`, turned upright and thickened), Unpublished, Upload and Waiting.
+Most icons are from [Entypo+](http://www.entypo.com), on its 20-unit grid: Create, Crop, Delete, Home, Login, Logout, Mask, Rename, Reorder (`swap`, turned upright and thickened), Unpublished, Upload and Waiting.
 
 The rest come from elsewhere, on larger grids: Cancel, Edit, Next, Prev, Return, Save, Search and the stars. Play is drawn by hand.
 
