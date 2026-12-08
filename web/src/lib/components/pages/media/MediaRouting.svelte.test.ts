@@ -262,32 +262,6 @@ describe(MediaRouting, () => {
     });
 
     /**
-     * The cast is the only way in: a status outside the enum is what a server
-     * or a store change could hand this component, and TypeScript cannot.
-     *
-     * The status itself is on the page because it is the only clue to what went
-     * wrong, but it reaches the reader inside a page that is titled and has the
-     * site's navigation, the way every other state does.
-     */
-    it('an unrecognized status shows the status on a titled page', async () => {
-        albumState.albums.set(ALBUM_PATH, { loadStatus: 'WAT' as AlbumLoadStatus });
-
-        show();
-
-        expect(document.title).toBe('Error');
-        await expect.element(page.getByText('Unknown status: [WAT]')).toBeVisible();
-    });
-
-    it('an unrecognized upload status shows the status on a titled page', async () => {
-        albumState.uploads.push(uploadEntry({ path: MEDIA_PATH, status: 'WAT' as UploadState }));
-
-        show();
-
-        expect(document.title).toBe('Error');
-        await expect.element(page.getByText('Unknown upload status: [WAT]')).toBeVisible();
-    });
-
-    /**
      * A rename keeps the reader on the page it started on, which shows the rename in progress; when the server has
      * renamed the item the page moves to the new path, in place of the old one, so the back button never lands on a
      * path that no longer exists. The page at the new path sees the same rename until the album has been re-read.

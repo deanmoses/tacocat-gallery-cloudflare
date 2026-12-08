@@ -36,7 +36,7 @@
 </script>
 
 {#if show}
-    <ControlStripButton {onclick} title="Copy a link that shows this album and nothing else"
-        ><MaskIcon />Link</ControlStripButton
-    >
+    <ControlStripButton {onclick} title="Copy a link that shows this album and nothing else">
+        <MaskIcon />Link
+    </ControlStripButton>
 {/if}
