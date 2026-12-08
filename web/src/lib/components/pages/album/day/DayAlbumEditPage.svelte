@@ -61,7 +61,7 @@
         {#each tiles as tile (tile.path)}
             {#if tile.kind === 'upload'}
                 <UploadThumbnail upload={tile.upload} />
-            {:else if tile.kind === 'media'}
+            {:else}
                 {#if okToNavigate}
                     <MediaThumbnail
                         activity={mediaActivity(tile.path)}

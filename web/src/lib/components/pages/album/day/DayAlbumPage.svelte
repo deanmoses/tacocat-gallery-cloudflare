@@ -63,7 +63,7 @@
                 {:then { default: UploadThumbnail }}
                     <UploadThumbnail upload={tile.upload} />
                 {/await}
-            {:else if tile.kind === 'media'}
+            {:else}
                 <MediaThumbnail
                     activity={mediaActivity(tile.path)}
                     href={shareHref(tile.media.href)}
