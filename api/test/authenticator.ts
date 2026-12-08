@@ -35,7 +35,9 @@ export class SoftwareAuthenticator {
                 x: fromBase64url(jwk.x),
                 y: fromBase64url(jwk.y),
                 sign: async (data) =>
-                    new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, data)),
+                    new Uint8Array(
+                        await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, new Uint8Array(data)),
+                    ),
             },
             counts,
         );
@@ -130,8 +132,10 @@ async function rpIdHash(origin: string): Promise<Uint8Array> {
     return sha256(ENCODER.encode(new URL(origin).hostname));
 }
 
+// Web Crypto's types refuse a view that might sit on a SharedArrayBuffer, which a bare Uint8Array might; a copy
+// never does.
 async function sha256(bytes: Uint8Array): Promise<Uint8Array> {
-    return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    return new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)));
 }
 
 function concat(...parts: Bytes[]): Uint8Array {
@@ -160,7 +164,7 @@ function derSignature(raw: Uint8Array): Uint8Array {
     return concat([0x30, body.length], body);
 }
 
-// Node 24 has neither Uint8Array.prototype.toBase64 nor Uint8Array.fromBase64.
+// Type-checked against the es2025 lib too, which declares neither Uint8Array.prototype.toBase64 nor Uint8Array.fromBase64.
 function base64url(bytes: Uint8Array): string {
     return btoa(String.fromCodePoint(...bytes))
         .replaceAll('+', '-')

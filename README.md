@@ -6,7 +6,7 @@ Below is how to get it running on your localhost. For the rest, see [`docs/READM
 
 ## Prerequisites
 
-- **Node 24**
+- **Node 26**
 - **The linting tools**: `brew install actionlint gitleaks shellcheck shfmt hadolint opentofu`. Without them the lint warns and skips those checks. The linting is super strict so you'll probably fail CI if you skip this.
 - **Docker** (optional): to transcode video locally or to ship the transcoder's image. You can skip if you don't want run video uploads locally.
 - **A Cloudflare Wrangler profile bound to this directory**, for anything that reaches the Cloudflare account, such as deploying, tailing logs or reading D1. Local development local tests don't need this.

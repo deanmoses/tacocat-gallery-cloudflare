@@ -34,7 +34,7 @@
         "@playwright/test": "1.65.2",
         "@tacocat-gallery/api": "*",
         "@tacocat-gallery/shared": "*",
-        "@types/node": "^24.13.6",
+        "@types/node": "^26.6.11",
         "@vitest/eslint-plugin": "^1.6.28",
         "eslint": "^10.16.0",
         "eslint-config-prettier": "^10.1.8",
@@ -72,7 +72,7 @@
         "workerd": false
     },
     "engines": {
-        "node": ">=24.2.0 <25",
+        "node": ">=26.13.0 <27",
         "npm": ">=11.19.0"
     }
 }

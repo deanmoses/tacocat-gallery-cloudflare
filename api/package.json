@@ -41,7 +41,7 @@
     "devDependencies": {
         "@cloudflare/vitest-plugin": "^1.10.2",
         "@levischuck/tiny-cbor": "^0.3.6",
-        "@types/node": "^24.13.6",
+        "@types/node": "^26.6.11",
         "@vitest/coverage-istanbul": "^5.1.2",
         "drizzle-kit": "^0.31.11",
         "typescript": "~6.0.3",
@@ -49,6 +49,6 @@
         "wrangler": "^4.170.0"
     },
     "engines": {
-        "node": ">=24.2.0 <25"
+        "node": ">=26.13.0 <27"
     }
 }

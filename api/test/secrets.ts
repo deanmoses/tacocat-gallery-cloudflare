@@ -28,7 +28,7 @@ export async function adminCookie(
     return `__Host-admin_session=${body}.${base64url(signature)}`;
 }
 
-// Node 24 has no Uint8Array.prototype.toBase64.
+// Type-checked against the es2025 lib too, which declares no Uint8Array.prototype.toBase64.
 function base64url(bytes: Uint8Array): string {
     return btoa(String.fromCodePoint(...bytes))
         .replaceAll('+', '-')
