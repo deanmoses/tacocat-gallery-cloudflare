@@ -9,7 +9,7 @@
         "module": "nodenext",
         "moduleResolution": "nodenext",
         "rewriteRelativeImportExtensions": true,
-        "lib": ["es2025"],
+        "lib": ["es2025", "esnext.typedarrays"],
         "types": ["node"]
     },
     "include": ["*.ts", "scripts", "transcoder"],

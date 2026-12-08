@@ -2,7 +2,7 @@
 # Prepare a Claude Code on the web session: select the Node version .nvmrc pins, install dependencies, then the lint's
 # system tools, which the cloud image lacks and a developer's machine has.
 #
-# The Node version is the point. package.json sets engines.node to >=24.2.0 <25 and .npmrc makes that strict, so on
+# The Node version is the point. package.json sets engines.node to >=26.13.0 <27 and .npmrc makes that strict, so on
 # the older Node the cloud image ships `npm install` refuses to run at all. Forcing it through would do quiet damage:
 # the npm bundled with Node 22 rewrites package-lock.json, stripping the `libc` fields that newer npm records for
 # optional platform-specific packages (sharp has one per platform, through miniflare), so an unrelated change arrives

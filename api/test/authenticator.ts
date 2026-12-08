@@ -32,17 +32,19 @@ export class SoftwareAuthenticator {
         const { privateKey } = keys;
         return new SoftwareAuthenticator(
             {
-                x: fromBase64url(jwk.x),
-                y: fromBase64url(jwk.y),
+                x: Uint8Array.fromBase64(jwk.x, FROM_BASE64URL),
+                y: Uint8Array.fromBase64(jwk.y, FROM_BASE64URL),
                 sign: async (data) =>
-                    new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, data)),
+                    new Uint8Array(
+                        await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, privateKey, new Uint8Array(data)),
+                    ),
             },
             counts,
         );
     }
 
     get id(): string {
-        return base64url(this.credentialId);
+        return this.credentialId.toBase64(TO_BASE64URL);
     }
 
     /** What navigator.credentials.create() resolves to on `origin` for the Worker's registration options. */
@@ -74,8 +76,8 @@ export class SoftwareAuthenticator {
             rawId: this.id,
             type: 'public-key',
             response: {
-                clientDataJSON: base64url(clientData('webauthn.create', origin, challenge)),
-                attestationObject: base64url(new Uint8Array(encodeCBOR(attestation))),
+                clientDataJSON: clientData('webauthn.create', origin, challenge).toBase64(TO_BASE64URL),
+                attestationObject: new Uint8Array(encodeCBOR(attestation)).toBase64(TO_BASE64URL),
                 transports: ['internal'],
             },
             clientExtensionResults: {},
@@ -101,9 +103,9 @@ export class SoftwareAuthenticator {
             rawId: this.id,
             type: 'public-key',
             response: {
-                clientDataJSON: base64url(clientDataJSON),
-                authenticatorData: base64url(authData),
-                signature: base64url(derSignature(signed)),
+                clientDataJSON: clientDataJSON.toBase64(TO_BASE64URL),
+                authenticatorData: authData.toBase64(TO_BASE64URL),
+                signature: derSignature(signed).toBase64(TO_BASE64URL),
                 ...(userHandle !== undefined && { userHandle }),
             },
             clientExtensionResults: {},
@@ -121,6 +123,8 @@ interface SigningKey {
 }
 
 const ENCODER = new TextEncoder();
+const TO_BASE64URL = { alphabet: 'base64url', omitPadding: true } as const;
+const FROM_BASE64URL = { alphabet: 'base64url' } as const;
 
 function clientData(type: string, origin: string, challenge: string): Uint8Array {
     return ENCODER.encode(JSON.stringify({ type, challenge, origin, crossOrigin: false }));
@@ -130,8 +134,10 @@ async function rpIdHash(origin: string): Promise<Uint8Array> {
     return sha256(ENCODER.encode(new URL(origin).hostname));
 }
 
+// Web Crypto's types refuse a view that might sit on a SharedArrayBuffer, which a bare Uint8Array might; a copy
+// never does.
 async function sha256(bytes: Uint8Array): Promise<Uint8Array> {
-    return new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+    return new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(bytes)));
 }
 
 function concat(...parts: Bytes[]): Uint8Array {
@@ -158,17 +164,4 @@ function derSignature(raw: Uint8Array): Uint8Array {
     };
     const body = concat(integer(raw.slice(0, 32)), integer(raw.slice(32)));
     return concat([0x30, body.length], body);
-}
-
-// Node 24 has neither Uint8Array.prototype.toBase64 nor Uint8Array.fromBase64.
-function base64url(bytes: Uint8Array): string {
-    return btoa(String.fromCodePoint(...bytes))
-        .replaceAll('+', '-')
-        .replaceAll('/', '_')
-        .replaceAll('=', '');
-}
-
-function fromBase64url(text: string): Uint8Array {
-    const binary = atob(text.replaceAll('-', '+').replaceAll('_', '/'));
-    return Uint8Array.from(binary, (character) => character.codePointAt(0) ?? 0);
 }
