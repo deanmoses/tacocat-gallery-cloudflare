@@ -25,6 +25,25 @@ test.describe('the site', () => {
         expect(robots).toBe('noindex');
     });
 
+    test("leaves a tab left open alone, asking for the build's version on no timer", async ({ page }) => {
+        const versionChecks: string[] = [];
+        page.on('request', (request) => {
+            if (request.url().endsWith('/_app/version.json')) versionChecks.push(request.url());
+        });
+        await page.clock.install();
+        await page.goto('/');
+        await expect(page).toHaveTitle('The Moses Family');
+        const checksAtLoad = versionChecks.length;
+
+        await page.clock.fastForward('03:00:00');
+        // A request the page makes now leaves after any a timer started, so what was asked for by now is all of it.
+        await page.evaluate(async () => {
+            await fetch('/api/auth/status');
+        });
+
+        expect(versionChecks).toHaveLength(checksAtLoad);
+    });
+
     test('links from the root down to a day', async ({ page }) => {
         await test.step('the root album lists its years', async () => {
             await page.goto('/');
