@@ -4,7 +4,7 @@
   A status message
 -->
 <script lang="ts">
-    import { DraftStatus } from '$lib/models/draft';
+    import { DraftStatus } from '#lib/models/draft.ts';
 
     interface Props {
         status?: DraftStatus | undefined;

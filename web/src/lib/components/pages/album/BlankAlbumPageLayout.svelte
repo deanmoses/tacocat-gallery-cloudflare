@@ -5,15 +5,15 @@
     For use when you don't actually have an image to display.
 -->
 <script lang="ts">
-    import SiteLayout from '$lib/components/site/SiteLayout.svelte';
-    import Header from '$lib/components/site/Header.svelte';
-    import Nav from '$lib/components/site/nav/Nav.svelte';
-    import PrevButton from '$lib/components/site/nav/PrevButton.svelte';
-    import UpButton from '$lib/components/site/nav/UpButton.svelte';
-    import NextButton from '$lib/components/site/nav/NextButton.svelte';
-    import FullPageMessage from '$lib/components/site/FullPageMessage.svelte';
+    import SiteLayout from '#lib/components/site/SiteLayout.svelte';
+    import Header from '#lib/components/site/Header.svelte';
+    import Nav from '#lib/components/site/nav/Nav.svelte';
+    import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
+    import UpButton from '#lib/components/site/nav/UpButton.svelte';
+    import NextButton from '#lib/components/site/nav/NextButton.svelte';
+    import FullPageMessage from '#lib/components/site/FullPageMessage.svelte';
     import type { Snippet } from 'svelte';
-    import { shareHost } from '$lib/utils/shareLinks';
+    import { shareHost } from '#lib/utils/shareLinks.ts';
 
     interface Props {
         title: string;

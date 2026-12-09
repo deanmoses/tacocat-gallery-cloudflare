@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { searchStore } from './SearchStore.svelte';
-import { SearchLoadStatus, type SearchQuery } from '$lib/models/search';
-import { fakeServer, jsonResponse, serverError } from '$lib/test-support/http';
-import { albumRecord, imageRecord, mediaPath, videoRecord } from '$lib/test-support/records';
-import { albumTitle } from '$lib/utils/date-utils';
-import type { GalleryRecord } from '$lib/models/impl/server';
+import { SearchLoadStatus, type SearchQuery } from '#lib/models/search.ts';
+import { fakeServer, jsonResponse, serverError } from '#lib/test-support/http.ts';
+import { albumRecord, imageRecord, mediaPath, videoRecord } from '#lib/test-support/records.ts';
+import { albumTitle } from '#lib/utils/date-utils.ts';
+import type { GalleryRecord } from '#lib/models/impl/records.ts';
 
 /** The API is answered by a fake server; nothing here reaches the network. */
 const SEARCH = '/api/search/felix';

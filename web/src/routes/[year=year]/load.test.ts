@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { load } from './+page';
-import { albumLoadMachine } from '$lib/stores/AlbumLoadMachine.svelte';
+import { albumLoadMachine } from '#lib/stores/AlbumLoadMachine.svelte.ts';
 
 type LoadEvent = Parameters<typeof load>[0];
 

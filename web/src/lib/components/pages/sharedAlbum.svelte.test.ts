@@ -1,15 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import type * as appState from '$app/state';
-import { render } from '$lib/test-support/render.svelte';
-import { onShareHost } from '$lib/test-support/shareHost';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord, imageRecord, mediaPath } from '$lib/test-support/records';
-import { albumState } from '$lib/stores/AlbumState.svelte';
-import { AlbumLoadStatus } from '$lib/models/album';
-import { detailImageUrl, siteTitle, thumbnailUrl } from '$lib/utils/config';
-import { getMedia } from '$lib/utils/albumNavigation';
-import type { Album, Media } from '$lib/models/GalleryItemInterfaces';
+import { render } from '#lib/test-support/render.svelte.ts';
+import { onShareHost } from '#lib/test-support/shareHost.ts';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord, imageRecord, mediaPath } from '#lib/test-support/records.ts';
+import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+import { AlbumLoadStatus } from '#lib/models/album.ts';
+import { detailImageUrl, siteTitle, thumbnailUrl } from '#lib/utils/config.ts';
+import { getMedia } from '#lib/utils/albumNavigation.ts';
+import type { Album, Media } from '#lib/models/GalleryItemInterfaces.ts';
 import DayAlbumPage from './album/day/DayAlbumPage.svelte';
 import DayAlbumRouting from './album/day/DayAlbumRouting.svelte';
 import AlbumLoadingPage from './album/AlbumLoadingPage.svelte';
@@ -24,7 +24,7 @@ const shown = vi.hoisted((): { url: URL; params: Record<string, string> } => ({
     url: new URL('https://album.example/0123abcd'),
     params: { year: '2001', day: '12-31' },
 }));
-vi.mock(import('$app/state'), () => ({ page: shown as typeof appState.page }));
+vi.mock(import('$app/state'), () => ({ page: shown as Partial<typeof appState.page> as typeof appState.page }));
 
 const DESCRIPTION =
     '<p>The day after <a href="/2001/12-30">the party</a>, with <a href="https://example.com/cake">this cake</a></p>';

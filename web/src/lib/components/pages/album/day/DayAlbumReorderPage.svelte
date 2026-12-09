@@ -8,15 +8,15 @@
     import { type DndEvent, dndzone } from 'svelte-dnd-action';
     import { mediaKey } from '@tacocat-gallery/shared';
     import DayAlbumPageLayout from './DayAlbumPageLayout.svelte';
-    import EditControlsLayout from '$lib/components/site/admin/edit_controls/EditControlsLayout.svelte';
-    import CancelButton from '$lib/components/site/admin/edit_controls/buttons/CancelButton.svelte';
-    import ControlStripButton from '$lib/components/site/admin/edit_controls/buttons/ControlStripButton.svelte';
-    import SaveButton from '$lib/components/site/admin/edit_controls/buttons/SaveButton.svelte';
-    import MediaThumbnail from '$lib/components/site/MediaThumbnail.svelte';
-    import type { Album, Media } from '$lib/models/GalleryItemInterfaces';
-    import { ReorderStatus } from '$lib/models/album';
-    import { albumReorderMachine } from '$lib/stores/admin/AlbumReorderMachine.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
+    import EditControlsLayout from '#lib/components/site/admin/edit_controls/EditControlsLayout.svelte';
+    import CancelButton from '#lib/components/site/admin/edit_controls/buttons/CancelButton.svelte';
+    import ControlStripButton from '#lib/components/site/admin/edit_controls/buttons/ControlStripButton.svelte';
+    import SaveButton from '#lib/components/site/admin/edit_controls/buttons/SaveButton.svelte';
+    import MediaThumbnail from '#lib/components/site/MediaThumbnail.svelte';
+    import type { Album, Media } from '#lib/models/GalleryItemInterfaces.ts';
+    import { ReorderStatus } from '#lib/models/album.ts';
+    import { albumReorderMachine } from '#lib/stores/admin/AlbumReorderMachine.svelte.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
 
     interface Props {
         album: Album;

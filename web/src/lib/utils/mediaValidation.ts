@@ -1,4 +1,4 @@
-import type { MediaItemToUpload } from '$lib/models/album';
+import type { MediaItemToUpload } from '#lib/models/album.ts';
 import { browserCanDisplay } from './fileFormats';
 
 /** Result of validating a batch of files */

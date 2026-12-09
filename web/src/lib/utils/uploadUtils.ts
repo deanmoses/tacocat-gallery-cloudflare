@@ -1,7 +1,7 @@
-import { type MediaItemToUpload, type UploadEntry, UploadState } from '$lib/models/album';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
+import { type MediaItemToUpload, type UploadEntry, UploadState } from '#lib/models/album.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 import { isVideoFile } from '@tacocat-gallery/shared';
-import { getMedia } from '$lib/utils/albumNavigation';
+import { getMedia } from '#lib/utils/albumNavigation.ts';
 
 /**
  * The paths of the uploads the server has made into items: the ones whose version id the album now carries. The

@@ -4,13 +4,13 @@
   Page that displays search results
 -->
 <script lang="ts">
-    import Thumbnail from '$lib/components/site/Thumbnail.svelte';
-    import Thumbnails from '$lib/components/site/Thumbnails.svelte';
-    import SearchPage from '$lib/components/pages/search/SearchPage.svelte';
-    import { SearchLoadStatus, type SearchQuery, type SearchResults } from '$lib/models/search';
-    import FullPageMessage from '$lib/components/site/FullPageMessage.svelte';
-    import InfiniteScrollSentinel from '$lib/components/site/InfiniteScrollSentinel.svelte';
-    import { searchStore } from '$lib/stores/SearchStore.svelte';
+    import Thumbnail from '#lib/components/site/Thumbnail.svelte';
+    import Thumbnails from '#lib/components/site/Thumbnails.svelte';
+    import SearchPage from '#lib/components/pages/search/SearchPage.svelte';
+    import { SearchLoadStatus, type SearchQuery, type SearchResults } from '#lib/models/search.ts';
+    import FullPageMessage from '#lib/components/site/FullPageMessage.svelte';
+    import InfiniteScrollSentinel from '#lib/components/site/InfiniteScrollSentinel.svelte';
+    import { searchStore } from '#lib/stores/SearchStore.svelte.ts';
 
     interface Props {
         returnPath: string;

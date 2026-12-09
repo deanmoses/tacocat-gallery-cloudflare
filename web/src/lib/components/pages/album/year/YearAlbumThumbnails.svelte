@@ -4,11 +4,11 @@
   A year album's thumbnails by month
 -->
 <script lang="ts">
-    import Thumbnails from '$lib/components/site/Thumbnails.svelte';
-    import AlbumThumbnail from '$lib/components/site/AlbumThumbnail.svelte';
-    import { albumTitle } from '$lib/utils/date-utils';
+    import Thumbnails from '#lib/components/site/Thumbnails.svelte';
+    import AlbumThumbnail from '#lib/components/site/AlbumThumbnail.svelte';
+    import { albumTitle } from '#lib/utils/date-utils.ts';
     import { albumDate } from '@tacocat-gallery/shared';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 
     interface Props {
         album: Album;
@@ -45,7 +45,7 @@
         return months.filter(Boolean).reverse();
     }
 
-    import { albumActivity } from '$lib/stores/AlbumState.svelte';
+    import { albumActivity } from '#lib/stores/AlbumState.svelte.ts';
 </script>
 
 {#each albumsByMonth(album.albums) as month (month.monthName)}

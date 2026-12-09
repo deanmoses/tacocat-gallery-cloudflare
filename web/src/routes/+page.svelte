@@ -1,8 +1,8 @@
 <script lang="ts">
-    import RootAlbumRouting from '$lib/components/pages/album/root/RootAlbumRouting.svelte';
-    import type { AlbumLoadStatus } from '$lib/models/album';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
+    import RootAlbumRouting from '#lib/components/pages/album/root/RootAlbumRouting.svelte';
+    import type { AlbumLoadStatus } from '#lib/models/album.ts';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import type { PageProps } from './$types';
 
     let { data }: PageProps = $props();

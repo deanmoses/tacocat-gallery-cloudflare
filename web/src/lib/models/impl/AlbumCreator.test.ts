@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import toAlbum from './AlbumCreator';
-import { albumRecord, imageRecord } from '$lib/test-support/records';
-import { albumTitle } from '$lib/utils/date-utils';
+import { albumRecord, imageRecord } from '#lib/test-support/records.ts';
+import { albumTitle } from '#lib/utils/date-utils.ts';
 
 describe(toAlbum, () => {
     it.each([

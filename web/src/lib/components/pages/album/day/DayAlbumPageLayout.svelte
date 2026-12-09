@@ -4,15 +4,15 @@
   Layout for day album pages
 -->
 <script lang="ts">
-    import SiteLayout from '$lib/components/site/SiteLayout.svelte';
-    import Header from '$lib/components/site/Header.svelte';
-    import Nav from '$lib/components/site/nav/Nav.svelte';
-    import PageContent from '$lib/components/site/PageContent.svelte';
-    import MainContent from '$lib/components/site/MainContent.svelte';
-    import Thumbnails from '$lib/components/site/Thumbnails.svelte';
-    import UnpublishedIcon from '$lib/components/site/icons/UnpublishedIcon.svelte';
+    import SiteLayout from '#lib/components/site/SiteLayout.svelte';
+    import Header from '#lib/components/site/Header.svelte';
+    import Nav from '#lib/components/site/nav/Nav.svelte';
+    import PageContent from '#lib/components/site/PageContent.svelte';
+    import MainContent from '#lib/components/site/MainContent.svelte';
+    import Thumbnails from '#lib/components/site/Thumbnails.svelte';
+    import UnpublishedIcon from '#lib/components/site/icons/UnpublishedIcon.svelte';
     import type { Snippet } from 'svelte';
-    import { shareHost } from '$lib/utils/shareLinks';
+    import { shareHost } from '#lib/utils/shareLinks.ts';
 
     interface Props {
         title: string;

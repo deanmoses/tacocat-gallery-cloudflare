@@ -1,9 +1,9 @@
 <script lang="ts">
     import type { PageProps } from './$types';
-    import CropPage from '$lib/components/pages/media/CropPage.svelte';
-    import MediaRouting from '$lib/components/pages/media/MediaRouting.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
-    import { getMedia } from '$lib/utils/albumNavigation';
+    import CropPage from '#lib/components/pages/media/CropPage.svelte';
+    import MediaRouting from '#lib/components/pages/media/MediaRouting.svelte';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+    import { getMedia } from '#lib/utils/albumNavigation.ts';
 
     let { data }: PageProps = $props();
     let albumPath = $derived(data.albumPath);

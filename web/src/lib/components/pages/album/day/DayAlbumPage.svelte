@@ -5,19 +5,19 @@
 -->
 <script lang="ts">
     import DayAlbumPageLayout from './DayAlbumPageLayout.svelte';
-    import AdminToggle from '$lib/components/site/admin/toggle/AdminToggle.svelte';
-    import PrevButton from '$lib/components/site/nav/PrevButton.svelte';
-    import UpButton from '$lib/components/site/nav/UpButton.svelte';
-    import NextButton from '$lib/components/site/nav/NextButton.svelte';
-    import MediaThumbnail from '$lib/components/site/MediaThumbnail.svelte';
-    import Thumbnail from '$lib/components/site/Thumbnail.svelte';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
-    import { albumNav } from '$lib/utils/albumNavigation';
-    import type { UploadEntry } from '$lib/models/album';
-    import { sessionStore } from '$lib/stores/SessionStore.svelte';
-    import { albumTiles } from '$lib/utils/albumTiles';
-    import { getParentAlbum, getUploadsForAlbum, mediaActivity } from '$lib/stores/AlbumState.svelte';
-    import { descriptionHtml, shareHref } from '$lib/utils/shareLinks';
+    import AdminToggle from '#lib/components/site/admin/toggle/AdminToggle.svelte';
+    import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
+    import UpButton from '#lib/components/site/nav/UpButton.svelte';
+    import NextButton from '#lib/components/site/nav/NextButton.svelte';
+    import MediaThumbnail from '#lib/components/site/MediaThumbnail.svelte';
+    import Thumbnail from '#lib/components/site/Thumbnail.svelte';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+    import { albumNav } from '#lib/utils/albumNavigation.ts';
+    import type { UploadEntry } from '#lib/models/album.ts';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { albumTiles } from '#lib/utils/albumTiles.ts';
+    import { getParentAlbum, getUploadsForAlbum, mediaActivity } from '#lib/stores/AlbumState.svelte.ts';
+    import { descriptionHtml, shareHref } from '#lib/utils/shareLinks.ts';
 
     interface Props {
         album: Album;
@@ -58,7 +58,7 @@
                   so that non-admins aren't forced to download the code.
                   An empty thumbnail holds the slot while it loads, so the tiles after it do not shift.
                 -->
-                {#await import('$lib/components/site/admin/UploadThumbnail.svelte')}
+                {#await import('#lib/components/site/admin/UploadThumbnail.svelte')}
                     <Thumbnail title={tile.upload.file.name} />
                 {:then { default: UploadThumbnail }}
                     <UploadThumbnail upload={tile.upload} />

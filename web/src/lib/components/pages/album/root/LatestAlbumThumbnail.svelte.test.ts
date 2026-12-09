@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import LatestAlbumThumbnail from './LatestAlbumThumbnail.svelte';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord } from '$lib/test-support/records';
-import { currentYearAlbumPath } from '$lib/utils/latestAlbum';
-import { albumTitle } from '$lib/utils/date-utils';
-import type { AlbumGalleryItem } from '$lib/models/impl/server';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord } from '#lib/test-support/records.ts';
+import { currentYearAlbumPath } from '#lib/utils/latestAlbum.ts';
+import { albumTitle } from '#lib/utils/date-utils.ts';
+import type { AlbumGalleryItem } from '#lib/models/impl/records.ts';
 
 /**
  * The thumbnail is read off the current year album in the store. On a cold

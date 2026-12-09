@@ -6,7 +6,7 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
     import { page } from '$app/state';
-    import LoginIcon from '$lib/components/site/icons/LoginIcon.svelte';
+    import LoginIcon from '#lib/components/site/icons/LoginIcon.svelte';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
 
     function onclick(): void {

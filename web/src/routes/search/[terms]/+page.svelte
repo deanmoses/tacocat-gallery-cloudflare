@@ -1,10 +1,10 @@
 <script lang="ts">
     import type { PageProps } from './$types';
-    import BlankSearchPageLayout from '$lib/components/pages/search/BlankSearchPageLayout.svelte';
-    import SearchLoadingPage from '$lib/components/pages/search/SearchLoadingPage.svelte';
-    import SearchResultsPage from '$lib/components/pages/search/SearchResultsPage.svelte';
-    import { type Search, SearchLoadStatus, type SearchResults } from '$lib/models/search';
-    import { searchStore } from '$lib/stores/SearchStore.svelte';
+    import BlankSearchPageLayout from '#lib/components/pages/search/BlankSearchPageLayout.svelte';
+    import SearchLoadingPage from '#lib/components/pages/search/SearchLoadingPage.svelte';
+    import SearchResultsPage from '#lib/components/pages/search/SearchResultsPage.svelte';
+    import { type Search, SearchLoadStatus, type SearchResults } from '#lib/models/search.ts';
+    import { searchStore } from '#lib/stores/SearchStore.svelte.ts';
 
     let { data }: PageProps = $props();
     let returnPath = $derived(data.returnPath);

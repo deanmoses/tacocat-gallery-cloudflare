@@ -5,9 +5,9 @@
 -->
 <script lang="ts">
     import { page } from '$app/state';
-    import UploadIcon from '$lib/components/site/icons/UploadIcon.svelte';
-    import { uploadMachine } from '$lib/stores/admin/UploadMachine.svelte';
-    import { acceptedExtensions } from '$lib/utils/fileFormats';
+    import UploadIcon from '#lib/components/site/icons/UploadIcon.svelte';
+    import { uploadMachine } from '#lib/stores/admin/UploadMachine.svelte.ts';
+    import { acceptedExtensions } from '#lib/utils/fileFormats.ts';
     import { isMediaPath } from '@tacocat-gallery/shared';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
 

@@ -8,9 +8,9 @@
     import { toast } from '@zerodevx/svelte-toast';
     import { isDayAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
-    import MaskIcon from '$lib/components/site/icons/MaskIcon.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
-    import { copyOnceKnown, fetchShareLink } from '$lib/utils/shareLinkCopy';
+    import MaskIcon from '#lib/components/site/icons/MaskIcon.svelte';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+    import { copyOnceKnown, fetchShareLink } from '#lib/utils/shareLinkCopy.ts';
 
     let albumPath: string = $derived(pathOfUrl(page.url.pathname));
     // Only a day album has a share link, and a reader sent one to an unpublished album would find nothing there

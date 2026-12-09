@@ -1,5 +1,5 @@
-import type { UploadEntry } from '$lib/models/album';
-import type { Album, Media } from '$lib/models/GalleryItemInterfaces';
+import type { UploadEntry } from '#lib/models/album.ts';
+import type { Album, Media } from '#lib/models/GalleryItemInterfaces.ts';
 
 /** A thumbnail on a day album's page: a media item, or a file uploading to it */
 export type AlbumTile =

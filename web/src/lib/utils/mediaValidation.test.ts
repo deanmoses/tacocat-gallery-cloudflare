@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createPreviewUrl, validateMediaBatch } from './mediaValidation';
-import type { MediaItemToUpload } from '$lib/models/album';
+import type { MediaItemToUpload } from '#lib/models/album.ts';
 
 /**
  * A filename containing this decodes as a broken image.

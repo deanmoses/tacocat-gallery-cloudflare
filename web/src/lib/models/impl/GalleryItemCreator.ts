@@ -1,9 +1,9 @@
 import type { BaseMedia, Image, Media, Video } from '../GalleryItemInterfaces';
-import type { ImageRecord, MediaRecord, VideoRecord } from './server';
-import { isImageRecord, isVideoRecord } from './server';
-import { detailImageUrl } from '$lib/utils/config';
-import { detailDimensions } from '$lib/utils/dimensionUtils';
-import { titleFromName } from '$lib/utils/titleUtils';
+import type { ImageRecord, MediaRecord, VideoRecord } from './records';
+import { isImageRecord, isVideoRecord } from './records';
+import { detailImageUrl } from '#lib/utils/config.ts';
+import { detailDimensions } from '#lib/utils/dimensionUtils.ts';
+import { titleFromName } from '#lib/utils/titleUtils.ts';
 import { originalUrl } from '@tacocat-gallery/shared';
 
 /**

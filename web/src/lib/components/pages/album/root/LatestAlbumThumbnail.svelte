@@ -4,9 +4,9 @@
   Thumbnail of the latest album, taken from the current year album in the store
 -->
 <script lang="ts">
-    import Thumbnail from '$lib/components/site/Thumbnail.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
-    import { currentYearAlbumPath, latestAlbum } from '$lib/utils/latestAlbum';
+    import Thumbnail from '#lib/components/site/Thumbnail.svelte';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+    import { currentYearAlbumPath, latestAlbum } from '#lib/utils/latestAlbum.ts';
 
     let thumb = $derived(latestAlbum(albumState.albums.get(currentYearAlbumPath())?.album));
 </script>

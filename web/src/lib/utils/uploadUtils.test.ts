@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { findProcessedUploads, markReplacements } from './uploadUtils';
-import { type MediaItemToUpload, type UploadEntry, UploadState } from '$lib/models/album';
-import { dayAlbum, imageRecord, mediaPath, videoRecord } from '$lib/test-support/records';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
+import { type MediaItemToUpload, type UploadEntry, UploadState } from '#lib/models/album.ts';
+import { dayAlbum, imageRecord, mediaPath, videoRecord } from '#lib/test-support/records.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 
 function upload(fields: { path: string; status: UploadState; versionId?: string }): UploadEntry {
     return { file: new File([], 'test.jpg'), ...fields };

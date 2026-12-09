@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import BlankMediaPageLayout from './layouts/BlankMediaPageLayout.svelte';
-    import WaitingSpinner from '$lib/components/site/WaitingSpinner.svelte';
+    import WaitingSpinner from '#lib/components/site/WaitingSpinner.svelte';
 </script>
 
 <BlankMediaPageLayout title="">

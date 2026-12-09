@@ -5,16 +5,16 @@
 -->
 <script lang="ts">
     import YearAlbumPageLayout from './YearAlbumPageLayout.svelte';
-    import PrevButton from '$lib/components/site/nav/PrevButton.svelte';
-    import UpButton from '$lib/components/site/nav/UpButton.svelte';
-    import NextButton from '$lib/components/site/nav/NextButton.svelte';
+    import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
+    import UpButton from '#lib/components/site/nav/UpButton.svelte';
+    import NextButton from '#lib/components/site/nav/NextButton.svelte';
     import YearAlbumThumbnails from './YearAlbumThumbnails.svelte';
-    import AlbumEditControls from '$lib/components/site/admin/edit_controls/AlbumEditControls.svelte';
-    import EditableHtml from '$lib/components/site/admin/EditableHtml.svelte';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
-    import { albumNav } from '$lib/utils/albumNavigation';
-    import { getParentAlbum } from '$lib/stores/AlbumState.svelte';
-    import { draftMachine } from '$lib/stores/admin/DraftMachine.svelte';
+    import AlbumEditControls from '#lib/components/site/admin/edit_controls/AlbumEditControls.svelte';
+    import EditableHtml from '#lib/components/site/admin/EditableHtml.svelte';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+    import { albumNav } from '#lib/utils/albumNavigation.ts';
+    import { getParentAlbum } from '#lib/stores/AlbumState.svelte.ts';
+    import { draftMachine } from '#lib/stores/admin/DraftMachine.svelte.ts';
 
     interface Props {
         album: Album;

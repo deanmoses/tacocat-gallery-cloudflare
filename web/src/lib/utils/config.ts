@@ -1,5 +1,5 @@
-import type { Rectangle } from '$lib/models/impl/server';
-import type { SearchQuery } from '$lib/models/search';
+import type { Rectangle } from '#lib/models/impl/records.ts';
+import type { SearchQuery } from '#lib/models/search.ts';
 import {
     API,
     type Size,

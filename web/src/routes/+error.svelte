@@ -1,7 +1,7 @@
 <script lang="ts">
     import { page } from '$app/state';
-    import AlbumErrorPage from '$lib/components/pages/album/AlbumErrorPage.svelte';
-    import { shareHref } from '$lib/utils/shareLinks';
+    import AlbumErrorPage from '#lib/components/pages/album/AlbumErrorPage.svelte';
+    import { shareHref } from '#lib/utils/shareLinks.ts';
 
     // The gallery's home, which a reader shown one album alone is given no way to.
     let homeHref = $derived(shareHref('/'));

@@ -1,13 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { draftMachine } from './DraftMachine.svelte';
-import { DraftStatus } from '$lib/models/draft';
+import { DraftStatus } from '#lib/models/draft.ts';
 import { albumState } from '../AlbumState.svelte';
 import { clear as clearDisk, get as getFromDisk } from 'idb-keyval';
-import { fakeServer, jsonResponse, serverError } from '$lib/test-support/http';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord, imageRecord } from '$lib/test-support/records';
-import type { AlbumGalleryItem } from '$lib/models/impl/server';
-import { getMedia } from '$lib/utils/albumNavigation';
+import { fakeServer, jsonResponse, serverError } from '#lib/test-support/http.ts';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord, imageRecord } from '#lib/test-support/records.ts';
+import type { AlbumGalleryItem } from '#lib/models/impl/records.ts';
+import { getMedia } from '#lib/utils/albumNavigation.ts';
 
 /**
  * draftMachine is a module singleton, so each test starts by initialising it

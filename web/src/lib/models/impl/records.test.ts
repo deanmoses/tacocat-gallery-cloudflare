@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { isAlbumRecord, isImageRecord, isMediaRecord, isVideoRecord } from './server';
-import type { GalleryRecord } from './server';
-import { albumRecord, imageRecord, videoRecord } from '$lib/test-support/records';
+import { isAlbumRecord, isImageRecord, isMediaRecord, isVideoRecord } from './records';
+import type { GalleryRecord } from './records';
+import { albumRecord, imageRecord, videoRecord } from '#lib/test-support/records.ts';
 
 interface GuardCase {
     description: string;

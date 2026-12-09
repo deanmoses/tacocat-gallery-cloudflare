@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import YearAlbumPage from './YearAlbumPage.svelte';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord } from '$lib/test-support/records';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord } from '#lib/test-support/records.ts';
 
 /**
  * A year's neighbours come from the root album's child list, read off the

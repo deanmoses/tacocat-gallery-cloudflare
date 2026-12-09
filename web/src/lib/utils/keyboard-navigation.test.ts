@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { handleKeyboardNavigation } from './keyboard-navigation';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import type { Album } from '$lib/models/GalleryItemInterfaces';
-import { albumRecord, dayAlbum, imageRecord, mediaPath } from '$lib/test-support/records';
-import type { AlbumGalleryItem, ImageRecord } from '$lib/models/impl/server';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+import { albumRecord, dayAlbum, imageRecord, mediaPath } from '#lib/test-support/records.ts';
+import type { AlbumGalleryItem, ImageRecord } from '#lib/models/impl/records.ts';
 
 /**
  * What the arrow keys do from each kind of page, given what is in memory.

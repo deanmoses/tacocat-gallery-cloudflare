@@ -6,10 +6,10 @@
 <script lang="ts">
     import { goto } from '$app/navigation';
     import { page } from '$app/state';
-    import DeleteIcon from '$lib/components/site/icons/DeleteIcon.svelte';
-    import type { AlbumEntry } from '$lib/models/album';
-    import { albumDeleteMachine } from '$lib/stores/admin/AlbumDeleteMachine.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
+    import DeleteIcon from '#lib/components/site/icons/DeleteIcon.svelte';
+    import type { AlbumEntry } from '#lib/models/album.ts';
+    import { albumDeleteMachine } from '#lib/stores/admin/AlbumDeleteMachine.svelte.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import { isDayAlbumPath, isYearAlbumPath, parentPathOf, pathOfUrl } from '@tacocat-gallery/shared';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
 

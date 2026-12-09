@@ -9,11 +9,11 @@
     import CancelButton from './buttons/CancelButton.svelte';
     import SaveButton from './buttons/SaveButton.svelte';
     import StatusMessage from './buttons/StatusMessage.svelte';
-    import { DraftStatus } from '$lib/models/draft';
+    import { DraftStatus } from '#lib/models/draft.ts';
     import { page } from '$app/state';
     import { pathOfUrl } from '@tacocat-gallery/shared';
-    import { draftMachine } from '$lib/stores/admin/DraftMachine.svelte';
-    import { editModeMachine } from '$lib/stores/admin/EditModeMachine.svelte';
+    import { draftMachine } from '#lib/stores/admin/DraftMachine.svelte.ts';
+    import { editModeMachine } from '#lib/stores/admin/EditModeMachine.svelte.ts';
 
     interface Props {
         rightControls?: Snippet | undefined;

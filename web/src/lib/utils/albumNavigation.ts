@@ -1,4 +1,4 @@
-import type { Album, Media } from '$lib/models/GalleryItemInterfaces';
+import type { Album, Media } from '#lib/models/GalleryItemInterfaces.ts';
 import { albumTitle } from './date-utils';
 
 /** Where an album page's prev and next buttons lead */

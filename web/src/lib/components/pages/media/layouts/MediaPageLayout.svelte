@@ -4,10 +4,10 @@
     Layout of a media page
 -->
 <script lang="ts">
-    import SiteLayout from '$lib/components/site/SiteLayout.svelte';
-    import Header from '$lib/components/site/Header.svelte';
-    import PageContent from '$lib/components/site/PageContent.svelte';
-    import Nav from '$lib/components/site/nav/Nav.svelte';
+    import SiteLayout from '#lib/components/site/SiteLayout.svelte';
+    import Header from '#lib/components/site/Header.svelte';
+    import PageContent from '#lib/components/site/PageContent.svelte';
+    import Nav from '#lib/components/site/nav/Nav.svelte';
     import type { Snippet } from 'svelte';
 
     interface Props {

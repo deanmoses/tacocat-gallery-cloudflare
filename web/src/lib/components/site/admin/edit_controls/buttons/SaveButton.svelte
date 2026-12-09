@@ -4,7 +4,7 @@
   A save button
 -->
 <script lang="ts">
-    import SaveIcon from '$lib/components/site/icons/SaveIcon.svelte';
+    import SaveIcon from '#lib/components/site/icons/SaveIcon.svelte';
     import ControlStripButton from './ControlStripButton.svelte';
 
     interface Props {

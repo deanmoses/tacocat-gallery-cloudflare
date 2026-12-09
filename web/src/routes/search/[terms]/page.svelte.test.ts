@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { goto } from '$app/navigation';
 import { page } from 'vitest/browser';
-import { fakeServer, jsonResponse, serverError } from '$lib/test-support/http';
-import { imageRecord, mediaPath } from '$lib/test-support/records';
-import { type Rendered, render } from '$lib/test-support/render.svelte';
-import { searchStore } from '$lib/stores/SearchStore.svelte';
-import type { GalleryRecord } from '$lib/models/impl/server';
+import { fakeServer, jsonResponse, serverError } from '#lib/test-support/http.ts';
+import { imageRecord, mediaPath } from '#lib/test-support/records.ts';
+import { type Rendered, render } from '#lib/test-support/render.svelte.ts';
+import { searchStore } from '#lib/stores/SearchStore.svelte.ts';
+import type { GalleryRecord } from '#lib/models/impl/records.ts';
 import { load } from './+page';
 import Page from './+page.svelte';
 

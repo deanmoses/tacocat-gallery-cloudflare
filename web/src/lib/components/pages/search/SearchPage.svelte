@@ -6,9 +6,9 @@
 <script lang="ts">
     import type { Snippet } from 'svelte';
     import { goto } from '$app/navigation';
-    import SiteLayout from '$lib/components/site/SiteLayout.svelte';
-    import ReturnIcon from '$lib/components/site/icons/ReturnIcon.svelte';
-    import { localSearchUrl } from '$lib/utils/config';
+    import SiteLayout from '#lib/components/site/SiteLayout.svelte';
+    import ReturnIcon from '#lib/components/site/icons/ReturnIcon.svelte';
+    import { localSearchUrl } from '#lib/utils/config.ts';
 
     interface Props {
         searchTerms?: string | undefined;

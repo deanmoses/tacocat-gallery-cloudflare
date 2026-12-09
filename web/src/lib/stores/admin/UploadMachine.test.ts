@@ -1,10 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uploadMachine } from './UploadMachine.svelte';
 import { albumState } from '../AlbumState.svelte';
-import { UploadState } from '$lib/models/album';
-import { fakeServer, jsonResponse } from '$lib/test-support/http';
-import { resetAlbumState } from '$lib/test-support/albumState';
-import { albumRecord, imageRecord, mediaPath } from '$lib/test-support/records';
+import { UploadState } from '#lib/models/album.ts';
+import { fakeServer, jsonResponse } from '#lib/test-support/http.ts';
+import { resetAlbumState } from '#lib/test-support/albumState.ts';
+import { albumRecord, imageRecord, mediaPath } from '#lib/test-support/records.ts';
 
 const PATH = mediaPath('felix');
 

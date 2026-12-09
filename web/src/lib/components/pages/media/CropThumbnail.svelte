@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import Cropper, { type OnCropCompleteEvent } from 'svelte-easy-crop';
-    import type { Media } from '$lib/models/GalleryItemInterfaces';
+    import type { Media } from '#lib/models/GalleryItemInterfaces.ts';
 
     interface Crop {
         x: number;

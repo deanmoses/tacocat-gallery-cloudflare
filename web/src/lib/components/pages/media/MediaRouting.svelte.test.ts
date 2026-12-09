@@ -1,17 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { goto } from '$app/navigation';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import { createRawSnippet } from 'svelte';
 import MediaRouting from './MediaRouting.svelte';
 
 // The routing component moves the page after a rename lands, which is the one navigation a page makes on its own
 vi.mock(import('$app/navigation'), () => ({ goto: vi.fn<typeof goto>() }));
-import { albumState } from '$lib/stores/AlbumState.svelte';
-import { AlbumLoadStatus, DeleteStatus, RenameStatus, UploadState } from '$lib/models/album';
-import type { Media } from '$lib/models/GalleryItemInterfaces';
-import { resetAlbumState } from '$lib/test-support/albumState';
-import { dayAlbum, imageRecord, mediaPath, renameEntry, uploadEntry } from '$lib/test-support/records';
+import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+import { AlbumLoadStatus, DeleteStatus, RenameStatus, UploadState } from '#lib/models/album.ts';
+import type { Media } from '#lib/models/GalleryItemInterfaces.ts';
+import { resetAlbumState } from '#lib/test-support/albumState.ts';
+import { dayAlbum, imageRecord, mediaPath, renameEntry, uploadEntry } from '#lib/test-support/records.ts';
 
 /**
  * What a reader of a media item sees for each state its album can be in. The
@@ -299,7 +299,7 @@ describe(MediaRouting, () => {
             show();
 
             await vi.waitFor(() => {
-                expect(goto).toHaveBeenCalledExactlyOnceWith(NEW_PATH, { replaceState: true });
+                expect(goto).toHaveBeenCalledExactlyOnceWith(NEW_PATH, { replace: true });
             });
         });
     });

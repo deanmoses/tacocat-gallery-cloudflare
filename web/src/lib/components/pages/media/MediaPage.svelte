@@ -5,15 +5,15 @@
 -->
 <script lang="ts">
     import MediaPageLayout from './layouts/MediaPageLayout.svelte';
-    import PrevButton from '$lib/components/site/nav/PrevButton.svelte';
-    import UpButton from '$lib/components/site/nav/UpButton.svelte';
-    import NextButton from '$lib/components/site/nav/NextButton.svelte';
+    import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
+    import UpButton from '#lib/components/site/nav/UpButton.svelte';
+    import NextButton from '#lib/components/site/nav/NextButton.svelte';
     import MediaDetail from './MediaDetail.svelte';
-    import AdminToggle from '$lib/components/site/admin/toggle/AdminToggle.svelte';
-    import type { Album, Media } from '$lib/models/GalleryItemInterfaces';
-    import { sessionStore } from '$lib/stores/SessionStore.svelte';
-    import { mediaNeighbours } from '$lib/utils/albumNavigation';
-    import { descriptionHtml, shareHref } from '$lib/utils/shareLinks';
+    import AdminToggle from '#lib/components/site/admin/toggle/AdminToggle.svelte';
+    import type { Album, Media } from '#lib/models/GalleryItemInterfaces.ts';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { mediaNeighbours } from '#lib/utils/albumNavigation.ts';
+    import { descriptionHtml, shareHref } from '#lib/utils/shareLinks.ts';
 
     interface Props {
         album: Album;

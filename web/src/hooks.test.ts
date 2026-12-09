@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { reroute } from './hooks';
-import { onShareHost } from '$lib/test-support/shareHost';
-import { jsonResponse, notFound, serverError } from '$lib/test-support/http';
+import { onShareHost } from '#lib/test-support/shareHost.ts';
+import { jsonResponse, notFound, serverError } from '#lib/test-support/http.ts';
 
 /** What the router is told no route matches; any path that is not the album's or a photo's will do. */
 const NO_ROUTE = '/no-such-page';

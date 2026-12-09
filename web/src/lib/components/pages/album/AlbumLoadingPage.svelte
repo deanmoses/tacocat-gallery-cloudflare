@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import BlankAlbumPageLayout from './BlankAlbumPageLayout.svelte';
-    import WaitingSpinner from '$lib/components/site/WaitingSpinner.svelte';
+    import WaitingSpinner from '#lib/components/site/WaitingSpinner.svelte';
 </script>
 
 <BlankAlbumPageLayout title="Loading...">

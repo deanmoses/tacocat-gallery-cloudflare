@@ -1,5 +1,5 @@
 # The browsers the web app has to load and render in for a reader; admins use current ones. The floor is iOS 15.6,
-# the last iOS the iPhone 6s, 7 and first SE got, because one reader visits from one and will keep doing so. The
+# because one reader visits from an iPhone on iOS 15.7.6, whose Safari is 15.6.4, and will keep doing so. The
 # other lines are that summer's releases, each with every language feature Safari 15.6 has, so the floor's
 # JavaScript is one set.
 iOS >= 15.6

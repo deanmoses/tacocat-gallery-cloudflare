@@ -4,15 +4,15 @@
   Route to the different loading / error / display statuses of a day album
 -->
 <script lang="ts">
-    import AlbumLoadingPage from '$lib/components/pages/album/AlbumLoadingPage.svelte';
-    import AlbumErrorPage from '$lib/components/pages/album/AlbumErrorPage.svelte';
-    import { AlbumLoadStatus, CreateStatus, DeleteStatus, RenameStatus } from '$lib/models/album';
-    import HomeIcon from '$lib/components/site/icons/HomeIcon.svelte';
+    import AlbumLoadingPage from '#lib/components/pages/album/AlbumLoadingPage.svelte';
+    import AlbumErrorPage from '#lib/components/pages/album/AlbumErrorPage.svelte';
+    import { AlbumLoadStatus, CreateStatus, DeleteStatus, RenameStatus } from '#lib/models/album.ts';
+    import HomeIcon from '#lib/components/site/icons/HomeIcon.svelte';
     import AlbumProcessingPage from '../AlbumProcessingPage.svelte';
     import type { Snippet } from 'svelte';
-    import { albumState, getAlbumRename } from '$lib/stores/AlbumState.svelte';
+    import { albumState, getAlbumRename } from '#lib/stores/AlbumState.svelte.ts';
     import { goto } from '$app/navigation';
-    import { shareHref } from '$lib/utils/shareLinks';
+    import { shareHref } from '#lib/utils/shareLinks.ts';
 
     interface Props {
         albumPath: string;
@@ -28,7 +28,7 @@
     // Once the server has renamed the album this page's path is the old one, so move to the new, in place of it in history
     $effect(() => {
         if (rename?.status === RenameStatus.RENAMED && rename.oldPath === albumPath) {
-            void goto(rename.newPath, { replaceState: true });
+            void goto(rename.newPath, { replace: true });
         }
     });
 

@@ -1,13 +1,13 @@
-import type { Search, SearchQuery, SearchResults } from '$lib/models/search';
-import { SearchLoadStatus } from '$lib/models/search';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import { toMedia } from '$lib/models/impl/GalleryItemCreator';
-import { albumTitle } from '$lib/utils/date-utils';
-import { searchUrl } from '$lib/utils/config';
-import type { GalleryRecord } from '$lib/models/impl/server';
+import type { Search, SearchQuery, SearchResults } from '#lib/models/search.ts';
+import { SearchLoadStatus } from '#lib/models/search.ts';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import { toMedia } from '#lib/models/impl/GalleryItemCreator.ts';
+import { albumTitle } from '#lib/utils/date-utils.ts';
+import { searchUrl } from '#lib/utils/config.ts';
+import type { GalleryRecord } from '#lib/models/impl/records.ts';
 import { errorMessageOf, parentPathOf } from '@tacocat-gallery/shared';
-import { isAlbumRecord } from '$lib/models/impl/server';
-import type { Thumbable } from '$lib/models/GalleryItemInterfaces';
+import { isAlbumRecord } from '#lib/models/impl/records.ts';
+import type { Thumbable } from '#lib/models/GalleryItemInterfaces.ts';
 import { SvelteMap } from 'svelte/reactivity';
 
 /**

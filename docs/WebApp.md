@@ -20,7 +20,7 @@ How `web/` is built and how its code is written. It is a SvelteKit single-page a
 | `/search`, `/search/[terms]`           | search                                            |
 | `/login`, `/invite/[token]`            | passkey login, and registering one from an invite |
 
-The matchers in `web/src/params/` hold each segment to the path grammar in `shared/src/paths.ts`. A route's `+page.ts` starts the fetches its page needs, with `albumLoadMachine.fetch()` or `searchStore.search()`, and returns the paths or the query, not the data. A page below the root also fetches its parent album, whose children give the previous and next links; the root fetches the current year, for its latest album.
+The matchers in `web/src/params.ts` hold each segment to the path grammar in `shared/src/paths.ts`. A route's `+page.ts` starts the fetches its page needs, with `albumLoadMachine.fetch()` or `searchStore.search()`, and returns the paths or the query, not the data. A page below the root also fetches its parent album, whose children give the previous and next links; the root fetches the current year, for its latest album.
 
 A route's `+page.svelte` reads the album from the store and hands it to a routing component, such as `DayAlbumRouting`, which shows the loading, error or processing view by the album's status, or else the page. In edit mode it imports the edit page instead.
 
@@ -65,7 +65,7 @@ So a revisited album shows instantly and a reader who loses the network still se
 
 ## Models
 
-`web/src/lib/models/` holds the app's own view of albums and media, pure data with no fetching or persistence. The shapes the Worker sends and IndexedDB keeps are `shared/`'s record types, re-exported by `models/impl/server.ts`; `AlbumCreator` and `GalleryItemCreator` turn a record into the plain object a component reads, shaped by the interfaces in `GalleryItemInterfaces.ts`, with every display default applied there: an untitled media item is titled by its file name unless a camera or phone named it, a missing summary or description is empty. What needs more than one item is a function, as `mediaNeighbours` and `albumNav` in `utils/albumNavigation.ts` are. Enum members are `SCREAMING_SNAKE_CASE`.
+`web/src/lib/models/` holds the app's own view of albums and media, pure data with no fetching or persistence. The shapes the Worker sends and IndexedDB keeps are `shared/`'s record types, re-exported by `models/impl/records.ts`; `AlbumCreator` and `GalleryItemCreator` turn a record into the plain object a component reads, shaped by the interfaces in `GalleryItemInterfaces.ts`, with every display default applied there: an untitled media item is titled by its file name unless a camera or phone named it, a missing summary or description is empty. What needs more than one item is a function, as `mediaNeighbours` and `albumNav` in `utils/albumNavigation.ts` are. Enum members are `SCREAMING_SNAKE_CASE`.
 
 ## Components
 

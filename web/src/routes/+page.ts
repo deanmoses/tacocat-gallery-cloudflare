@@ -1,6 +1,6 @@
 import type { PageLoad } from './$types';
-import { albumLoadMachine } from '$lib/stores/AlbumLoadMachine.svelte';
-import { currentYearAlbumPath } from '$lib/utils/latestAlbum';
+import { albumLoadMachine } from '#lib/stores/AlbumLoadMachine.svelte.ts';
+import { currentYearAlbumPath } from '#lib/utils/latestAlbum.ts';
 
 export const load: PageLoad = () => {
     const pathToRootAlbum = '/';

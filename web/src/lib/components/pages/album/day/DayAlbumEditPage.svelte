@@ -5,22 +5,22 @@
 -->
 <script lang="ts">
     import DayAlbumPageLayout from './DayAlbumPageLayout.svelte';
-    import PrevButton from '$lib/components/site/nav/PrevButton.svelte';
-    import UpButton from '$lib/components/site/nav/UpButton.svelte';
-    import NextButton from '$lib/components/site/nav/NextButton.svelte';
-    import MediaThumbnail from '$lib/components/site/MediaThumbnail.svelte';
-    import SelectableStar from '$lib/components/site/admin/SelectableStar.svelte';
-    import AlbumEditControls from '$lib/components/site/admin/edit_controls/AlbumEditControls.svelte';
-    import EditableHtml from '$lib/components/site/admin/EditableHtml.svelte';
-    import type { Album } from '$lib/models/GalleryItemInterfaces';
-    import { albumNav } from '$lib/utils/albumNavigation';
+    import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
+    import UpButton from '#lib/components/site/nav/UpButton.svelte';
+    import NextButton from '#lib/components/site/nav/NextButton.svelte';
+    import MediaThumbnail from '#lib/components/site/MediaThumbnail.svelte';
+    import SelectableStar from '#lib/components/site/admin/SelectableStar.svelte';
+    import AlbumEditControls from '#lib/components/site/admin/edit_controls/AlbumEditControls.svelte';
+    import EditableHtml from '#lib/components/site/admin/EditableHtml.svelte';
+    import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
+    import { albumNav } from '#lib/utils/albumNavigation.ts';
     import DayAlbumFullScreenDropZone from './DayAlbumFullScreenDropZone.svelte';
-    import type { UploadEntry } from '$lib/models/album';
-    import UploadThumbnail from '$lib/components/site/admin/UploadThumbnail.svelte';
-    import { draftMachine } from '$lib/stores/admin/DraftMachine.svelte';
-    import { albumThumbnailSetMachine } from '$lib/stores/admin/AlbumThumbnailSetMachine.svelte';
-    import { albumTiles } from '$lib/utils/albumTiles';
-    import { getParentAlbum, getUploadsForAlbum, mediaActivity } from '$lib/stores/AlbumState.svelte';
+    import type { UploadEntry } from '#lib/models/album.ts';
+    import UploadThumbnail from '#lib/components/site/admin/UploadThumbnail.svelte';
+    import { draftMachine } from '#lib/stores/admin/DraftMachine.svelte.ts';
+    import { albumThumbnailSetMachine } from '#lib/stores/admin/AlbumThumbnailSetMachine.svelte.ts';
+    import { albumTiles } from '#lib/utils/albumTiles.ts';
+    import { getParentAlbum, getUploadsForAlbum, mediaActivity } from '#lib/stores/AlbumState.svelte.ts';
 
     interface Props {
         album: Album;

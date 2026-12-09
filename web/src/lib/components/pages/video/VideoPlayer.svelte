@@ -5,9 +5,9 @@
   Shows poster with play button when not playing, switches to video with native controls on play.
 -->
 <script lang="ts">
-    import type { Video } from '$lib/models/GalleryItemInterfaces';
+    import type { Video } from '#lib/models/GalleryItemInterfaces.ts';
     import { videoUrl as videoPlaybackUrl } from '@tacocat-gallery/shared';
-    import PlayButtonIcon from '$lib/components/site/icons/PlayButtonIcon.svelte';
+    import PlayButtonIcon from '#lib/components/site/icons/PlayButtonIcon.svelte';
 
     interface Props {
         video: Video;

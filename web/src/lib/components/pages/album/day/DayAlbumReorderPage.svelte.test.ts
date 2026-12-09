@@ -1,14 +1,14 @@
 import { type SvelteToastOptions, toast } from '@zerodevx/svelte-toast';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import DayAlbumReorderPage from './DayAlbumReorderPage.svelte';
-import { ReorderStatus } from '$lib/models/album';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import { albumState } from '$lib/stores/AlbumState.svelte';
-import { resetAlbumState } from '$lib/test-support/albumState';
-import { fakeServer, jsonResponse } from '$lib/test-support/http';
-import { albumRecord, imageRecord, mediaPath } from '$lib/test-support/records';
+import { ReorderStatus } from '#lib/models/album.ts';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+import { resetAlbumState } from '#lib/test-support/albumState.ts';
+import { fakeServer, jsonResponse } from '#lib/test-support/http.ts';
+import { albumRecord, imageRecord, mediaPath } from '#lib/test-support/records.ts';
 
 const ALBUM_PATH = '/2001/12-31/';
 const ORDER_ROUTE = '/api/album-order/2001/12-31/';

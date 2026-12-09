@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { jsonResponse, serverError } from '$lib/test-support/http';
+import { jsonResponse, serverError } from '#lib/test-support/http.ts';
 import { failureMessage, serverMessage } from './adminApi';
 
 describe(failureMessage, () => {

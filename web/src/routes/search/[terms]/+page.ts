@@ -1,7 +1,7 @@
 import type { PageLoad } from './$types';
-import { searchStore } from '$lib/stores/SearchStore.svelte';
-import type { SearchQuery } from '$lib/models/search';
-import { sameSitePath } from '$lib/utils/returnPath';
+import { searchStore } from '#lib/stores/SearchStore.svelte.ts';
+import type { SearchQuery } from '#lib/models/search.ts';
+import { sameSitePath } from '#lib/utils/returnPath.ts';
 
 export const load = (({ params, url }): { returnPath: string; query: SearchQuery } => {
     const query: SearchQuery = {

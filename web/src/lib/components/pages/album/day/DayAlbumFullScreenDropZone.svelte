@@ -4,14 +4,14 @@
   Paints a full screen drag/drop zone over the day album page.
 -->
 <script lang="ts">
-    import FullScreenDropZone from '$lib/components/site/admin/FullScreenDropZone.svelte';
-    import UploadReplaceConfirmDialog from '$lib/components/site/admin/toggle/toggle_buttons/UploadReplaceConfirmDialog.svelte';
-    import { getDroppedFiles } from '$lib/stores/admin/DragDropUtils';
-    import { getSanitizedFiles, uploadMachine } from '$lib/stores/admin/UploadMachine.svelte';
-    import type { MediaItemToUpload } from '$lib/models/album';
-    import { sessionStore } from '$lib/stores/SessionStore.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
-    import { markReplacements } from '$lib/utils/uploadUtils';
+    import FullScreenDropZone from '#lib/components/site/admin/FullScreenDropZone.svelte';
+    import UploadReplaceConfirmDialog from '#lib/components/site/admin/toggle/toggle_buttons/UploadReplaceConfirmDialog.svelte';
+    import { getDroppedFiles } from '#lib/stores/admin/DragDropUtils.ts';
+    import { getSanitizedFiles, uploadMachine } from '#lib/stores/admin/UploadMachine.svelte.ts';
+    import type { MediaItemToUpload } from '#lib/models/album.ts';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+    import { markReplacements } from '#lib/utils/uploadUtils.ts';
 
     interface Props {
         albumPath: string;

@@ -1,11 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mediaRenameMachine } from './MediaRenameMachine.svelte';
 import { albumState } from '../AlbumState.svelte';
-import { RenameStatus } from '$lib/models/album';
-import { fakeServer, jsonResponse } from '$lib/test-support/http';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord, imageRecord, mediaPath } from '$lib/test-support/records';
-import { getMedia } from '$lib/utils/albumNavigation';
+import { RenameStatus } from '#lib/models/album.ts';
+import { fakeServer, jsonResponse } from '#lib/test-support/http.ts';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord, imageRecord, mediaPath } from '#lib/test-support/records.ts';
+import { getMedia } from '#lib/utils/albumNavigation.ts';
 
 const ALBUM_PATH = '/2001/12-31/';
 const ALBUM_ROUTE = '/api/album/2001/12-31/';

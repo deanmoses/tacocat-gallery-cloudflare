@@ -5,13 +5,13 @@
 -->
 <script lang="ts">
     import { page } from '$app/state';
-    import UploadIcon from '$lib/components/site/icons/UploadIcon.svelte';
-    import type { MediaItemToUpload } from '$lib/models/album';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
-    import { getSanitizedFiles, uploadMachine } from '$lib/stores/admin/UploadMachine.svelte';
-    import { acceptedExtensions } from '$lib/utils/fileFormats';
+    import UploadIcon from '#lib/components/site/icons/UploadIcon.svelte';
+    import type { MediaItemToUpload } from '#lib/models/album.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+    import { getSanitizedFiles, uploadMachine } from '#lib/stores/admin/UploadMachine.svelte.ts';
+    import { acceptedExtensions } from '#lib/utils/fileFormats.ts';
     import { isDayAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
-    import { markReplacements } from '$lib/utils/uploadUtils';
+    import { markReplacements } from '#lib/utils/uploadUtils.ts';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
     import UploadReplaceConfirmDialog from './UploadReplaceConfirmDialog.svelte';
 

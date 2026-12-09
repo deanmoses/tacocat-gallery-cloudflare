@@ -1,12 +1,12 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { page } from 'vitest/browser';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import DayAlbumPage from './DayAlbumPage.svelte';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord, dayAlbum, imageRecord, mediaPath, uploadEntry } from '$lib/test-support/records';
-import { shortDate } from '$lib/utils/date-utils';
-import { albumState } from '$lib/stores/AlbumState.svelte';
-import { UploadState } from '$lib/models/album';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord, dayAlbum, imageRecord, mediaPath, uploadEntry } from '#lib/test-support/records.ts';
+import { shortDate } from '#lib/utils/date-utils.ts';
+import { albumState } from '#lib/stores/AlbumState.svelte.ts';
+import { UploadState } from '#lib/models/album.ts';
 
 /**
  * The prev and next buttons come from the parent album's child list, read off

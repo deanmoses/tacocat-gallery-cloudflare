@@ -1,4 +1,4 @@
-import type { Album } from '$lib/models/GalleryItemInterfaces';
+import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
 import { albumNav, mediaNeighbours } from './albumNavigation';
 import { isAlbumPath, isMediaPath, parentPathOf, pathOfUrl } from '@tacocat-gallery/shared';
 

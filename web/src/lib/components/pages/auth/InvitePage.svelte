@@ -4,11 +4,11 @@
   Creates a passkey from an invite link, once the Worker says the link is still good
 -->
 <script lang="ts">
-    import LinkButton from '$lib/components/site/admin/LinkButton.svelte';
-    import AuthPageLayout from '$lib/components/pages/auth/AuthPageLayout.svelte';
-    import HomeIcon from '$lib/components/site/icons/HomeIcon.svelte';
-    import LoginIcon from '$lib/components/site/icons/LoginIcon.svelte';
-    import { checkInvite, createPasskey } from '$lib/utils/passkeys';
+    import LinkButton from '#lib/components/site/admin/LinkButton.svelte';
+    import AuthPageLayout from '#lib/components/pages/auth/AuthPageLayout.svelte';
+    import HomeIcon from '#lib/components/site/icons/HomeIcon.svelte';
+    import LoginIcon from '#lib/components/site/icons/LoginIcon.svelte';
+    import { checkInvite, createPasskey } from '#lib/utils/passkeys.ts';
 
     interface Props {
         /** The secret the invite link carries */

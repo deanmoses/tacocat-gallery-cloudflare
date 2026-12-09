@@ -18,7 +18,7 @@ import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 import ts from 'typescript-eslint';
 import { BROWSER_FLOOR_RULES } from './browser-floor.ts';
-import svelteConfig from './web/svelte.config.js';
+import { compilerOptions } from './web/svelte-options.ts';
 
 // Every plugin's recommended rules are on, so a rule its maintainers add to them arrives with the upgrade. Rules beyond
 // that come on only by name (PICKED_RULES, UNICORN_BUG_RULES, the tests block), because the rest of each plugin's
@@ -314,7 +314,7 @@ export default defineConfig(
                 // The <script lang="ts"> inside a component goes to the TypeScript parser, with the type information
                 // the `code` block sets up.
                 parser: ts.parser,
-                svelteConfig,
+                svelteConfig: { compilerOptions },
             },
         },
         rules: {

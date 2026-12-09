@@ -1,10 +1,10 @@
-import type { Draft, DraftContent } from '$lib/models/draft';
-import { DraftStatus } from '$lib/models/draft';
+import type { Draft, DraftContent } from '#lib/models/draft.ts';
+import { DraftStatus } from '#lib/models/draft.ts';
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';
 import { API, isMediaPath, parentPathOf, parsePath } from '@tacocat-gallery/shared';
-import toAlbum from '$lib/models/impl/AlbumCreator';
-import type { AlbumGalleryItem } from '$lib/models/impl/server';
-import { callApi, failureMessage } from '$lib/utils/adminApi';
+import toAlbum from '#lib/models/impl/AlbumCreator.ts';
+import type { AlbumGalleryItem } from '#lib/models/impl/records.ts';
+import { callApi, failureMessage } from '#lib/utils/adminApi.ts';
 import { toast } from '@zerodevx/svelte-toast';
 import { albumState } from '../AlbumState.svelte';
 

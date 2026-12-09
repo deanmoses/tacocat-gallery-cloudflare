@@ -1,6 +1,6 @@
 import type { Component } from 'svelte';
 import { describe, expect, it } from 'vitest';
-import { render } from '$lib/test-support/render.svelte';
+import { render } from '#lib/test-support/render.svelte.ts';
 import HomeIcon from './HomeIcon.svelte';
 import MaskIcon from './MaskIcon.svelte';
 import WaitingIcon from './WaitingIcon.svelte';

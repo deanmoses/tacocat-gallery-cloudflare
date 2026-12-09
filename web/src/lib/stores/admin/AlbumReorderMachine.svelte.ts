@@ -1,6 +1,6 @@
 import { toast } from '@zerodevx/svelte-toast';
-import { ReorderStatus } from '$lib/models/album';
-import { callApi, failureMessage } from '$lib/utils/adminApi';
+import { ReorderStatus } from '#lib/models/album.ts';
+import { callApi, failureMessage } from '#lib/utils/adminApi.ts';
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';
 import { albumState } from '../AlbumState.svelte';
 import { API } from '@tacocat-gallery/shared';

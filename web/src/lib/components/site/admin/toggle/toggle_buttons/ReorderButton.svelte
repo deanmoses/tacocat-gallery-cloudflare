@@ -5,9 +5,9 @@
 -->
 <script lang="ts">
     import { page } from '$app/state';
-    import ReorderIcon from '$lib/components/site/icons/ReorderIcon.svelte';
-    import { albumReorderMachine } from '$lib/stores/admin/AlbumReorderMachine.svelte';
-    import { albumState } from '$lib/stores/AlbumState.svelte';
+    import ReorderIcon from '#lib/components/site/icons/ReorderIcon.svelte';
+    import { albumReorderMachine } from '#lib/stores/admin/AlbumReorderMachine.svelte.ts';
+    import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import { isDayAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
     import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
 

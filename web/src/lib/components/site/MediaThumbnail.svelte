@@ -4,8 +4,8 @@
   A thumbnail of a media item (image or video)
 -->
 <script lang="ts">
-    import type { MediaActivity } from '$lib/models/album';
-    import type { MediaType, ThumbnailUrlInfo } from '$lib/models/GalleryItemInterfaces';
+    import type { MediaActivity } from '#lib/models/album.ts';
+    import type { MediaType, ThumbnailUrlInfo } from '#lib/models/GalleryItemInterfaces.ts';
     import type { Snippet } from 'svelte';
     import Thumbnail from './Thumbnail.svelte';
 

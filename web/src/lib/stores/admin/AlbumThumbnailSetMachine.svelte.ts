@@ -1,10 +1,10 @@
 import { SvelteMap } from 'svelte/reactivity';
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';
-import { ReloadStatus } from '$lib/models/album';
-import { callApi, failureMessage } from '$lib/utils/adminApi';
+import { ReloadStatus } from '#lib/models/album.ts';
+import { callApi, failureMessage } from '#lib/utils/adminApi.ts';
 import { toast } from '@zerodevx/svelte-toast';
 import { API, isYearAlbumPath, parentPathOf } from '@tacocat-gallery/shared';
-import { albumTitle } from '$lib/utils/date-utils';
+import { albumTitle } from '#lib/utils/date-utils.ts';
 
 /**
  * Album thumbnail set machine

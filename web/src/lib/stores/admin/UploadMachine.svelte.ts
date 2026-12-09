@@ -1,11 +1,11 @@
 import { toast } from '@zerodevx/svelte-toast';
-import { type MediaItemToUpload, UploadState } from '$lib/models/album';
+import { type MediaItemToUpload, UploadState } from '#lib/models/album.ts';
 import { albumState, getUploadsForAlbum } from '../AlbumState.svelte';
 
 import { albumLoadMachine } from '../AlbumLoadMachine.svelte';
-import { findProcessedUploads } from '$lib/utils/uploadUtils';
-import { validateMediaBatch } from '$lib/utils/mediaValidation';
-import { announceUpload, fetchPresignedUrls, uploadToBucket } from '$lib/utils/mediaUpload';
+import { findProcessedUploads } from '#lib/utils/uploadUtils.ts';
+import { validateMediaBatch } from '#lib/utils/mediaValidation.ts';
+import { announceUpload, fetchPresignedUrls, uploadToBucket } from '#lib/utils/mediaUpload.ts';
 import {
     type PresignRequest,
     type PresignedUpload,
@@ -16,8 +16,8 @@ import {
     parentPathOf,
     sanitizeMediaName,
 } from '@tacocat-gallery/shared';
-import { isMediaFile, processingTimeout } from '$lib/utils/fileFormats';
-import { checkMediaErrors } from '$lib/utils/mediaErrors';
+import { isMediaFile, processingTimeout } from '#lib/utils/fileFormats.ts';
+import { checkMediaErrors } from '#lib/utils/mediaErrors.ts';
 
 /**
  * Media item upload state machine

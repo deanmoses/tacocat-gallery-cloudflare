@@ -1,10 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { albumRenameMachine } from './AlbumRenameMachine.svelte';
 import { albumState } from '../AlbumState.svelte';
-import { RenameStatus } from '$lib/models/album';
-import { fakeServer, jsonResponse } from '$lib/test-support/http';
-import { resetAlbumState, seedLoadedAlbum } from '$lib/test-support/albumState';
-import { albumRecord } from '$lib/test-support/records';
+import { RenameStatus } from '#lib/models/album.ts';
+import { fakeServer, jsonResponse } from '#lib/test-support/http.ts';
+import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
+import { albumRecord } from '#lib/test-support/records.ts';
 
 const OLD_PATH = '/2001/12-31/';
 const NEW_PATH = '/2001/12-30/';
