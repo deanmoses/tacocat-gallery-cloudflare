@@ -1,7 +1,6 @@
 import { DOMParser, onErrorStopParsing } from '@xmldom/xmldom';
 import ExifReader from 'exifreader';
 import type { Size } from '@tacocat-gallery/shared';
-import { heifSize } from './heif';
 
 interface ImageFacts extends Size {
     title: string | null;
@@ -29,7 +28,7 @@ export async function readImage(bytes: Uint8Array<ArrayBuffer>): Promise<ImageOu
     } catch (error) {
         return { ok: false, error: `not a readable image: ${String(error)}` };
     }
-    const size = heifSize(bytes) ?? imageSize(tags);
+    const size = heifSize(tags) ?? imageSize(tags);
     if (size === null) {
         return { ok: false, error: 'the image does not say its size' };
     }
@@ -47,6 +46,23 @@ export async function readImage(bytes: Uint8Array<ArrayBuffer>): Promise<ImageOu
             tags: keywords(iptc?.Keywords) ?? keywords(xmp?.['subject']?.value),
         },
     };
+}
+
+/**
+ * The size of a HEIF image, a HEIC or an AVIF, as it is shown: its primary item's `ispe`, turned by its `irot`. Null
+ * for a file that is not one, or whose primary item states no size. Its EXIF size is the camera's and outlives a crop
+ * in an editor that leaves EXIF alone, and the item's `irot` is what a decoder turns it by, whatever EXIF orientation
+ * says. A `clap` crop is not applied.
+ */
+function heifSize({ file }: ExifReader.ExpandedTags): Size | null {
+    const type = file?.FileType?.value;
+    const width = tagNumber(file?.['Image Width']);
+    const height = tagNumber(file?.['Image Height']);
+    if ((type !== 'heic' && type !== 'avif') || width === null || height === null) {
+        return null;
+    }
+    const quarterTurned = (file?.Rotation?.value ?? 0) % 180 !== 0;
+    return quarterTurned ? { width: height, height: width } : { width, height };
 }
 
 /**
