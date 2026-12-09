@@ -31,6 +31,15 @@ resource "cloudflare_zone_setting" "tacocat_early_hints" {
   value      = "on"
 }
 
+# A returning browser sends its first request with the resumed TLS handshake, a round trip sooner. Early data can be
+# replayed, and Cloudflare accepts it only for GET, HEAD and OPTIONS, which here only read; every write and every
+# sign-in step is another method, so a replay can only serve a response again.
+resource "cloudflare_zone_setting" "tacocat_0rtt" {
+  zone_id    = cloudflare_zone.tacocat.id
+  setting_id = "0rtt"
+  value      = "on"
+}
+
 # Smart Tiered Cache needs both: tiered caching on, and the smart topology that picks upper tiers near the origin.
 resource "cloudflare_argo_tiered_caching" "tacocat" {
   zone_id = cloudflare_zone.tacocat.id
