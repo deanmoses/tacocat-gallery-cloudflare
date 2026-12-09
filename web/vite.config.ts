@@ -105,9 +105,7 @@ export default defineConfig({
         sveltekit({
             compilerOptions,
             adapter: adapter({ fallback: 'index.html' }),
-            // No timer: SvelteKit already asks for the build's version whenever a tab regains focus or becomes visible,
-            // so its hourly default would only add requests from tabs left open in the background.
-            version: { name: buildVersion(REPO), pollInterval: 0 },
+            version: { name: buildVersion(REPO) },
         }),
         browserFloor(),
         guestBundle(),
