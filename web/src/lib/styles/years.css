@@ -15,6 +15,14 @@
     --button-color: #8d9e70; /* Tendril */
 }
 
+.site-container[data-year='2027'] {
+    --body-color: #99cfd2; /* Aqua Splash */
+    --header-color: #c7e1d8; /* Soft Mint */
+    --sidebar-color: #5c9bb6; /* Steel Blue */
+    --button-color: #679685; /* Bay Leaf */
+    --month-color: #c7e1d8; /* Soft Mint */
+}
+
 /** 
     Colors for current year and non-year pages like root album, search, etc. 
 **/
