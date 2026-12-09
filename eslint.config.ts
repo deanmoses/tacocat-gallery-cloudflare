@@ -744,9 +744,6 @@ export default defineConfig(
             // textContent joins the two sides of a line break with nothing between; innerText is the rendered text of
             // a contenteditable, which is what an admin typed.
             'unicorn/prefer-dom-node-text-content': 'off',
-            // Wants every function prop named on*. The app's function props are predicates and transforms a parent
-            // injects, such as which files a drop zone accepts, and an on* name would present them as events.
-            'svelte/require-event-prefix': 'off',
         },
     },
     {
