@@ -4,7 +4,7 @@ How code is written here: what local development gets wrong, the traps in the Wo
 
 ## Local development
 
-`npm run dev --workspace api` applies any migrations the local database lacks (with `CI=true`, since Wrangler otherwise stops to ask, even for a local database), builds the web app and serves it with the Worker's routes on `localhost:8787`. `npm run dev --workspace web` serves the app on `localhost:5173` with hot reloading, passing the Worker's own routes through to 8787. Both run against `api/.dev.vars`, which Getting started in `README.md` sets up.
+`npm run dev --workspace api` applies any migrations the local database lacks (with `--force`, since Wrangler otherwise stops to ask, even for a local database), builds the web app and serves it with the Worker's routes on `localhost:8787`. `npm run dev --workspace web` serves the app on `localhost:5173` with hot reloading, passing the Worker's own routes through to 8787. Both run against `api/.dev.vars`, which Getting started in `README.md` sets up.
 
 What local development gets wrong, all of it the local Images binding or the platform and none of it the Worker:
 
