@@ -170,6 +170,29 @@ describe('admin-only endpoints', () => {
         await expect(response.json()).resolves.toStrictEqual({ errorMessage: 'origin not allowed' });
     });
 
+    // Hono's RegExpRouter once skipped the wildcard guard for a path holding an encoded line terminator, which a
+    // regular expression's `.` does not cross, so any route that matched such a path would have run unguarded.
+    describe.each(['/api/album/2001/%0A/', '/api/album/2001%0D/', '/api/album/2001/%E2%80%A8/'])(
+        'a write to %s, whose path holds an encoded line terminator',
+        (path) => {
+            it('is refused to a guest', async () => {
+                const response = await call(path, { method: 'PUT', body: '{}' });
+
+                expect(response.status).toBe(401);
+            });
+
+            it("is refused from a page on another host of the site, even with the admin's cookie", async () => {
+                const response = await callAsAdmin(path, {
+                    method: 'PUT',
+                    headers: { origin: 'https://other.tacocat.com' },
+                    body: '{}',
+                });
+
+                expect(response.status).toBe(403);
+            });
+        },
+    );
+
     it('refuses a write from a page whose origin the browser hides, which is no script', async () => {
         const response = await callAsAdmin('/api/album/2001/', {
             method: 'PUT',
