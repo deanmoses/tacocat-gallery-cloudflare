@@ -80,4 +80,15 @@
     .nav-and-media {
         flex: 3;
     }
+
+    /*
+        Beside the caption, the media sits at the top of the window, so it is offered the window's height less what
+        surrounds it: the page's padding and border, the header, the nav and the white below the media. Below the
+        breakpoint the caption sits above the media at a height of its own, so there is nothing to fit.
+    */
+    @media screen and (width > 975px) {
+        .nav-and-media {
+            --media-fit-height: max(450px, 100dvh - 142px);
+        }
+    }
 </style>

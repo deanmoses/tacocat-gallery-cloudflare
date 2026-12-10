@@ -21,7 +21,9 @@
 {#key image.path}
     <a aria-label="View full-size image: {image.title}" href={image.originalUrl}>
         <img
-            style:max-width="{image.detailWidth}px"
+            style:--detail-width="{image.detailWidth}px"
+            style:--detail-height="{image.detailHeight}px"
+            style:--detail-aspect={image.detailWidth / image.detailHeight}
             style:max-height="{image.detailHeight}px"
             style:aspect-ratio="{image.detailWidth} / {image.detailHeight}"
             alt={image.title}
@@ -36,6 +38,12 @@
 
 <style>
     img {
+        /*
+            Never wider than the image itself, nor wider than what fits in the height the layout offers. The width is
+            what is capped, since capping the height of an image as wide as its column would letterbox it. Where the
+            layout offers no height, the second term is the image's own width.
+        */
+        max-width: min(var(--detail-width), var(--media-fit-height, var(--detail-height)) * var(--detail-aspect));
         object-fit: contain;
         width: 100%;
         height: 100%;
