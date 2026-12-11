@@ -9,7 +9,7 @@ import type { Plugin, ProxyOptions, UserConfig } from 'vite';
 import { defaultExclude, defineConfig } from 'vitest/config';
 import { BROWSER_FLOOR_RULES_UNTYPED } from '../browser-floor.ts';
 import { buildVersion } from './build-version.ts';
-import { guestBundle } from './guest-bundle.ts';
+import { guestBundle, isAdminOnlyChunk } from './guest-bundle.ts';
 import { REPO, compilerOptions } from './svelte-options.ts';
 
 // The Worker, which `npm run dev --workspace api` serves with the app's build. `vite dev` serves the app itself, with
@@ -53,7 +53,8 @@ function workerRoutes(): Plugin {
 /**
  * Rolldown lowers the syntax the build target lacks, except a regular expression it cannot rewrite, which it leaves as
  * a `RegExp(source, flags)` call: the browser then throws where it would have refused to parse, and at module level
- * that is before the app starts. A dependency, meanwhile, is bundled as written.
+ * that is before the app starts. A dependency, meanwhile, is bundled as written. A chunk of admin-only code is not
+ * checked: an admin's browser is a current one.
  */
 function browserFloor(): Plugin {
     return {
@@ -63,7 +64,7 @@ function browserFloor(): Plugin {
         applyToEnvironment: (environment) => environment.config.consumer === 'client',
         async generateBundle(_options, bundle): Promise<void> {
             for (const [fileName, output] of Object.entries(bundle)) {
-                if (output.type !== 'chunk') {
+                if (output.type !== 'chunk' || isAdminOnlyChunk(Object.keys(output.modules))) {
                     continue;
                 }
                 const findings = await browserFloorFindings(output.code, fileName);
