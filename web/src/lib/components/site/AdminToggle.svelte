@@ -14,11 +14,11 @@
     aren't forced to load it.
 -->
 {#if sessionStore.isAdmin}
-    {#await import('./AdminToggleInner.svelte') then { default: AdminToggleInner }}
+    {#await import('./admin/toggle/AdminToggleInner.svelte') then { default: AdminToggleInner }}
         <AdminToggleInner />
     {/await}
 {:else if sessionStore.hasBeenLoggedIn}
-    {#await import('./AdminLoginToggle.svelte') then { default: AdminLoginToggle }}
+    {#await import('./admin/toggle/AdminLoginToggle.svelte') then { default: AdminLoginToggle }}
         <AdminLoginToggle />
     {/await}
 {/if}

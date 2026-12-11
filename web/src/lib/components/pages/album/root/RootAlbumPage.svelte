@@ -15,7 +15,7 @@
     import LatestAlbumThumbnail from './LatestAlbumThumbnail.svelte';
     import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
     import { siteShortTitle, siteTitle } from '#lib/utils/config.ts';
-    import AdminToggle from '#lib/components/site/admin/toggle/AdminToggle.svelte';
+    import AdminToggle from '#lib/components/site/AdminToggle.svelte';
 
     interface Props {
         album: Album;

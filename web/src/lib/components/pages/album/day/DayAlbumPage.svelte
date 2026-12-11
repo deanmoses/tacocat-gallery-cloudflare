@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import DayAlbumPageLayout from './DayAlbumPageLayout.svelte';
-    import AdminToggle from '#lib/components/site/admin/toggle/AdminToggle.svelte';
+    import AdminToggle from '#lib/components/site/AdminToggle.svelte';
     import PrevButton from '#lib/components/site/nav/PrevButton.svelte';
     import UpButton from '#lib/components/site/nav/UpButton.svelte';
     import NextButton from '#lib/components/site/nav/NextButton.svelte';

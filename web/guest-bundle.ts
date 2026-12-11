@@ -17,15 +17,22 @@ const ADMIN_ROUTES = [
 
 /**
  * Code only an admin runs, which a guest's page reaches only through a dynamic import. `shared/src/item.ts` is the
- * schemas of what an admin writes, and `shared/src/tags.ts` of what the tag editor reads. Each is a file, or a
- * directory with its trailing slash.
+ * schemas of what an admin writes, and `shared/src/tags.ts` of what the tag editor reads. Quill's own dependencies
+ * share its chunk, which the browser floor checks unless every module in it is listed. Each is a file, or a directory
+ * with its trailing slash.
  */
 export const ADMIN_MODULES = [
     'web/src/lib/utils/adminApi.ts',
     'web/src/lib/utils/shareLinkCopy.ts',
     'web/src/lib/utils/passkeys.ts',
     'web/src/lib/stores/admin/',
+    'web/src/lib/models/draft.ts',
     'web/src/lib/components/pages/tags/',
+    'web/src/lib/components/pages/album/year/YearAlbumEditPage.svelte',
+    'web/src/lib/components/pages/album/day/DayAlbumEditPage.svelte',
+    'web/src/lib/components/pages/album/day/DayAlbumReorderPage.svelte',
+    'web/src/lib/components/pages/media/MediaEditPage.svelte',
+    'web/src/lib/components/site/admin/',
     'web/src/lib/actions/selectable.ts',
     'web/src/lib/utils/selectionMaths.ts',
     'web/src/lib/utils/tagInput.ts',
@@ -33,6 +40,13 @@ export const ADMIN_MODULES = [
     'shared/src/tags.ts',
     'node_modules/@simplewebauthn/',
     'node_modules/quill/',
+    'node_modules/quill-delta/',
+    'node_modules/parchment/',
+    'node_modules/eventemitter3/',
+    'node_modules/lodash-es/',
+    'node_modules/lodash.clonedeep/',
+    'node_modules/lodash.isequal/',
+    'node_modules/fast-diff/',
     'node_modules/svelte-dnd-action/',
     'node_modules/svelte-easy-crop/',
 ];
