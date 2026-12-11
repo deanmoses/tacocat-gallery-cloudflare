@@ -5,7 +5,8 @@ import { revealAdminControls, seedDay, adminTest as test } from './support.ts';
 
 test.describe('an admin tagging an album', () => {
     test('selects photos, tags them, undoes a change and goes back to the album', async ({ page, year }) => {
-        const dayPath = await seedDay(year, '03-05', { felix: 'Felix digging', milo: 'Milo', sand: 'Sandcastle' });
+        // Titled with no word a search journey looks for, since these photos are in the gallery while it searches.
+        const dayPath = await seedDay(year, '03-05', { dig: 'Digging', milo: 'Milo', sand: 'Sandcastle' });
         const status = page.getByRole('status');
 
         await test.step('the album offers Tags, which opens the editor', async () => {
@@ -19,7 +20,7 @@ test.describe('an admin tagging an album', () => {
         });
 
         await test.step('a clicked photo is selected, and takes the tags typed for it', async () => {
-            await page.getByRole('option', { name: 'Felix digging' }).click();
+            await page.getByRole('option', { name: 'Digging' }).click();
             await page.getByLabel('Add tags to selected').fill('beach; Cape Cod');
             await page.getByRole('button', { name: 'Add', exact: true }).click();
 
@@ -27,7 +28,7 @@ test.describe('an admin tagging an album', () => {
             await expect(status).toHaveText('Added beach, Cape Cod to 1 item');
             await expect(page.getByRole('checkbox', { name: 'beach' })).toBeChecked();
             await expect(readTags(E2E_ORIGIN, dayPath)).resolves.toStrictEqual({
-                felix: ['Cape Cod', 'beach'],
+                dig: ['Cape Cod', 'beach'],
                 milo: [],
                 sand: [],
             });
@@ -46,7 +47,7 @@ test.describe('an admin tagging an album', () => {
 
             await expect(status).toHaveText('Added beach, Cape Cod to 1 item');
             await expect(readTags(E2E_ORIGIN, dayPath)).resolves.toStrictEqual({
-                felix: ['Cape Cod', 'beach'],
+                dig: ['Cape Cod', 'beach'],
                 milo: [],
                 sand: [],
             });
@@ -57,7 +58,7 @@ test.describe('an admin tagging an album', () => {
             await page.getByRole('button', { name: 'Select 2 photos without beach' }).click();
 
             await expect(page.getByText('2 selected.')).toBeVisible();
-            await expect(page.getByRole('option', { name: 'Felix digging' })).toHaveAttribute('aria-selected', 'false');
+            await expect(page.getByRole('option', { name: 'Digging' })).toHaveAttribute('aria-selected', 'false');
         });
 
         await test.step('the back arrow returns to the album', async () => {
@@ -68,7 +69,7 @@ test.describe('an admin tagging an album', () => {
     });
 
     test('is not found for a guest', async ({ browser, year }) => {
-        const dayPath = await seedDay(year, '03-06', { felix: 'Felix' });
+        const dayPath = await seedDay(year, '03-06', { dig: 'Digging' });
         const guest = await browser.newPage();
 
         await guest.goto(`${dayPath}edit-tags`);

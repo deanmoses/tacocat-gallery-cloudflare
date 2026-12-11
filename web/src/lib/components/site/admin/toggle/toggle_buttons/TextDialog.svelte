@@ -68,14 +68,16 @@
     {#snippet content()}
         <label>
             <div class="label">{label}</div>
-            <input
-                bind:this={textfield}
-                name="text"
-                oninput={onTextChange}
-                required
-                type="text"
-                value={initialValue}
-            />{extension}
+            <div class="field">
+                <input
+                    bind:this={textfield}
+                    name="text"
+                    oninput={onTextChange}
+                    required
+                    type="text"
+                    value={initialValue}
+                />{extension}
+            </div>
             {#if errorMsg}
                 <div class="error-msg">{errorMsg}</div>
             {/if}
@@ -90,6 +92,18 @@
 <style>
     .label {
         margin-bottom: 0.3em;
+    }
+
+    .field {
+        display: flex;
+        align-items: center;
+        gap: 0.2em;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        min-height: 40px;
     }
 
     .error-msg {

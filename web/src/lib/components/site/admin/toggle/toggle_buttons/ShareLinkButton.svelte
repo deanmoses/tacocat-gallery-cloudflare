@@ -7,7 +7,7 @@
     import { page } from '$app/state';
     import { toast } from '@zerodevx/svelte-toast';
     import { isDayAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
     import MaskIcon from '#lib/components/site/icons/MaskIcon.svelte';
     import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import { copyOnceKnown, fetchShareLink } from '#lib/utils/shareLinkCopy.ts';
@@ -36,7 +36,8 @@
 </script>
 
 {#if show}
-    <ControlStripButton {onclick} title="Copy a link that shows this album and nothing else">
-        <MaskIcon />Link
-    </ControlStripButton>
+    <AdminMenuItem {onclick} title="Copy a link that shows this album and nothing else">
+        {#snippet icon()}<MaskIcon />{/snippet}
+        Link
+    </AdminMenuItem>
 {/if}

@@ -9,7 +9,7 @@
     import { uploadMachine } from '#lib/stores/admin/UploadMachine.svelte.ts';
     import { acceptedExtensions } from '#lib/utils/fileFormats.ts';
     import { isMediaPath } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
 
     let mediaPath = $derived(page.url.pathname);
     let show = $derived(isMediaPath(mediaPath)); // Show this button only on media pages
@@ -32,9 +32,10 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onUploadButtonClick} title="Upload new version of image">
-        <UploadIcon />Replace
-    </ControlStripButton>
+    <AdminMenuItem onclick={onUploadButtonClick} title="Upload new version of image">
+        {#snippet icon()}<UploadIcon />{/snippet}
+        Replace
+    </AdminMenuItem>
     <input
         bind:this={fileInput}
         id="fileInput"

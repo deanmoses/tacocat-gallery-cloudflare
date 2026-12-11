@@ -11,7 +11,7 @@
     import { albumLoadMachine } from '#lib/stores/AlbumLoadMachine.svelte.ts';
     import { sanitizeAlbumName } from '#lib/utils/albumName.ts';
     import { albumPath, isYearAlbumPath } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
     import TextDialog from './TextDialog.svelte';
 
     let show: boolean = $derived(page.url.pathname === '/'); // Show this button only on root album
@@ -41,7 +41,10 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onButtonClick}><CreateIcon />New Year Album</ControlStripButton>
+    <AdminMenuItem onclick={onButtonClick}>
+        {#snippet icon()}<CreateIcon />{/snippet}
+        New Year Album
+    </AdminMenuItem>
     <TextDialog
         bind:this={dialog}
         initialValue={yearAlbumName()}

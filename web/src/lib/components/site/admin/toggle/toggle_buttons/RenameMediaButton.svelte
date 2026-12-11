@@ -14,7 +14,7 @@
         parentPathOf,
         sanitizeMediaNameAsTyped,
     } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
     import TextDialog from './TextDialog.svelte';
     import { mediaRenameMachine } from '#lib/stores/admin/MediaRenameMachine.svelte.ts';
     import { albumState } from '#lib/stores/AlbumState.svelte.ts';
@@ -46,7 +46,10 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onButtonClick} title="Change name on disk"><RenameIcon />Rename</ControlStripButton>
+    <AdminMenuItem onclick={onButtonClick} title="Change name on disk">
+        {#snippet icon()}<RenameIcon />{/snippet}
+        Rename
+    </AdminMenuItem>
     <TextDialog
         bind:this={dialog}
         initialValue={mediaName}

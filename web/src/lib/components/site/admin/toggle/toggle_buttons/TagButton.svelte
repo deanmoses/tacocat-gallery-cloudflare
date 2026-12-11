@@ -9,7 +9,7 @@
     import TagIcon from '#lib/components/site/icons/TagIcon.svelte';
     import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import { isDayAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
 
     let dayPath: string = $derived(pathOfUrl(page.url.pathname));
     let show: boolean = $derived(
@@ -22,5 +22,8 @@
 </script>
 
 {#if show}
-    <ControlStripButton {onclick} title="Tag photos"><TagIcon />Tags</ControlStripButton>
+    <AdminMenuItem {onclick} title="Tag photos">
+        {#snippet icon()}<TagIcon />{/snippet}
+        Tags
+    </AdminMenuItem>
 {/if}

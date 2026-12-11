@@ -12,7 +12,7 @@
     import { acceptedExtensions } from '#lib/utils/fileFormats.ts';
     import { isDayAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
     import { markReplacements } from '#lib/utils/uploadUtils.ts';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
     import UploadReplaceConfirmDialog from './UploadReplaceConfirmDialog.svelte';
 
     let albumPath = $derived(pathOfUrl(page.url.pathname));
@@ -47,7 +47,10 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onUploadButtonClick}><UploadIcon />Upload</ControlStripButton>
+    <AdminMenuItem onclick={onUploadButtonClick}>
+        {#snippet icon()}<UploadIcon />{/snippet}
+        Upload
+    </AdminMenuItem>
     <input
         bind:this={fileInput}
         style:display="none"

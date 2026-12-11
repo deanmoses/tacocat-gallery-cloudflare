@@ -9,7 +9,7 @@
     import { albumReorderMachine } from '#lib/stores/admin/AlbumReorderMachine.svelte.ts';
     import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import { isDayAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
 
     let dayPath: string = $derived(pathOfUrl(page.url.pathname));
     let mediaCount: number = $derived(
@@ -23,5 +23,8 @@
 </script>
 
 {#if show}
-    <ControlStripButton {onclick} title="Drag photos into order"><ReorderIcon />Reorder</ControlStripButton>
+    <AdminMenuItem {onclick} title="Drag photos into order">
+        {#snippet icon()}<ReorderIcon />{/snippet}
+        Reorder
+    </AdminMenuItem>
 {/if}
