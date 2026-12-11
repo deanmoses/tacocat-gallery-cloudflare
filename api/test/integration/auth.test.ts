@@ -152,7 +152,10 @@ describe('admin-only endpoints', () => {
 
     it.each(adminOnly)('%s refuses a guest', async (_name, endpoint) => {
         const url = 'prefix' in endpoint ? apiUrl(endpoint, '/2001/12-31/') : apiUrl(endpoint);
-        const response = await call(url, { method: endpoint.method, body: '{}' });
+        const response = await call(url, {
+            method: endpoint.method,
+            ...(endpoint.method !== 'GET' && { body: '{}' }),
+        });
 
         expect(response.status).toBe(401);
         await expect(response.json()).resolves.toStrictEqual({ errorMessage: 'Unauthorized' });

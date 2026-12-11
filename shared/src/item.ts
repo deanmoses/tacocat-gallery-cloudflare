@@ -116,6 +116,18 @@ export const albumOrderSchema = valibot.strictObject({
     ),
 });
 
+/**
+ * The body of `PATCH /api/tags/<album path>`: the names of the album's media to change, and the tag to `add` to each
+ * that lacks it or `remove` from each that has it. One tag, so that the names answered say exactly what changed.
+ */
+export const tagsChangeSchema = valibot.strictObject({
+    media: valibot.pipe(valibot.array(valibot.string()), valibot.minLength(1, 'No media to tag')),
+    tag: caption,
+    action: valibot.picklist(['add', 'remove']),
+});
+
+export type TagsChange = valibot.InferOutput<typeof tagsChangeSchema>;
+
 /** The body of `PATCH /api/media/<path>`: what an admin writes about a photo or video, every field optional. */
 export const mediaWriteSchema = valibot.strictObject({
     title: valibot.optional(valibot.nullable(valibot.string())),

@@ -11,7 +11,7 @@ import {
 } from '@tacocat-gallery/shared';
 import { type Orm, batchRun, schema } from '../db';
 import { type Row, type Selection, selectRecords, selectRecordsBatch, toAlbumRecord, toRecord } from './records';
-import { type Written, caption, isKey, written } from './writes';
+import { type Written, caption, forItemName, isKey, written } from './writes';
 
 export interface AlbumRead {
     album: AlbumGalleryItem | null;
@@ -340,14 +340,9 @@ function inAlbumOrder(first: Row, second: Row): number {
     return (first.position ?? Number.MAX_SAFE_INTEGER) - (second.position ?? Number.MAX_SAFE_INTEGER);
 }
 
-/**
- * The row's place in `itemNames`, or null if it is not there. A json_each lookup would count every name it scans as a
- * row read, for every row; json_extract reads none. The path is built from the row's own name, which the path rule
- * keeps to letters, digits and underscores.
- */
+/** The row's place in `itemNames`, or null if it is not there. */
 function placeOf(itemNames: string[]): SQL {
-    const places = JSON.stringify(Object.fromEntries(itemNames.map((name, index) => [name, index])));
-    return sql`json_extract(${places}, '$."' || ${schema.item.itemName} || '"')`;
+    return forItemName(Object.fromEntries(itemNames.map((name, index) => [name, index])));
 }
 
 /**

@@ -49,6 +49,8 @@ The app works out the previous and next albums from the parent's children, so a 
 
 The album page's own headers, from `web/static/_headers`, name this request and the parent's as preloads, so the browser sends them as the page arrives rather than after the app's JS has loaded and run; with the zone's Early Hints on, it sends them before the page's body.
 
+The album read leaves tags out, since no guest page shows them. An admin's tag editor reads them apart: `GET /api/tags/2001/06-15/` answers each media item's tags by its name, and `GET /api/tags` every tag in the gallery with how many items have it, most used first, which reads every item's row. Both refuse a guest themselves, being reads the write middleware does not cover.
+
 ## Search
 
 Search is SQLite's FTS5, in the same database. Words and phrases are matched in `item_fts`, the porter stemmer over the unicode61 tokenizer, which folds case and accents; a prefix is matched in `item_fts_exact`, unicode61 alone, since the stemmer would stem the prefix too and `vacati` is no prefix of `vacat`. Triggers keep both in step with `item` by reading the changed row through the view, firing only when a column the view reads changes.
@@ -72,6 +74,7 @@ If it changed a row, the Worker answers 204 with the bookmark. If it changed not
 - Renaming a day album moves the album and its children in one batch, each statement conditional on the rename being possible.
 - Deleting a media item deletes its row. The foreign key clears it from any album that showed it; its objects stay in the buckets.
 - Reordering a day album is one statement that gives each of its media rows its place in the order the admin saved, looked up by name, and none to media the order leaves out. The album read sorts by name in SQL, which the path index gives for free, and puts the placed media first in the Worker, since a sort in SQL passes every row through a temporary B-tree that D1 counts as reading it again. `DELETE /api/album-order/<path>` clears the places, which is back to name order.
+- `PATCH /api/tags/<day album path>`, with `{ media, tag, action }`, is one statement that adds the tag to each named media item that lacks it, or removes it from each that has it, and writes no other row. It answers the names it changed, which is what an undo reverses, and takes one tag so that those names say exactly what changed; a name the album lacks is skipped.
 - `PUT /api/item` writes a whole row as given: the import path. When a constraint refuses the row it answers with the constraint's name.
 
 ## Why it's this way

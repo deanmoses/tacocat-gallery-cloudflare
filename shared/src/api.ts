@@ -9,6 +9,7 @@ import type {
     mediaWriteSchema,
     presignRequestSchema,
     renameSchema,
+    tagsChangeSchema,
 } from './item.ts';
 
 type Method = 'GET' | 'PUT' | 'POST' | 'PATCH' | 'DELETE';
@@ -81,6 +82,9 @@ export const API = {
     renameMedia: takes<typeof renameSchema>()({ method: 'POST', prefix: '/api/media-rename', admin: true }),
     shareAlbum: { method: 'POST', prefix: '/api/share', admin: true },
     recutThumbnail: takes<typeof cropPercentSchema>()({ method: 'PATCH', prefix: '/api/thumb', admin: true }),
+    galleryTags: { method: 'GET', path: '/api/tags', admin: true },
+    readAlbumTags: { method: 'GET', prefix: '/api/tags', admin: true },
+    changeAlbumTags: takes<typeof tagsChangeSchema>()({ method: 'PATCH', prefix: '/api/tags', admin: true }),
 } as const satisfies Record<string, Endpoint>;
 
 type Api = typeof API;

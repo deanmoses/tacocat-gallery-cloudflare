@@ -16,6 +16,7 @@ How `web/` is built and how its code is written. It is a SvelteKit single-page a
 | `/[year=year]`                         | a year album                                      |
 | `/[year=year]/[day=day]`               | a day album, the day as `MM-DD`                   |
 | `/[year=year]/[day=day]/[media=media]` | a photo or video                                  |
+| `/[year=year]/[day=day]/edit-tags`     | an admin tagging a day album's media              |
 | `.../[media=media]/crop`               | an admin choosing a media item's thumbnail crop   |
 | `/search`, `/search/[terms]`           | search                                            |
 | `/login`, `/invite/[token]`            | passkey login, and registering one from an invite |
@@ -23,6 +24,8 @@ How `web/` is built and how its code is written. It is a SvelteKit single-page a
 The matchers in `web/src/params.ts` hold each segment to the path grammar in `shared/src/paths.ts`. A route's `+page.ts` starts the fetches its page needs, with `albumLoadMachine.fetch()` or `searchStore.search()`, and returns the paths or the query, not the data. A page below the root also fetches its parent album, whose children give the previous and next links; the root fetches the current year, for its latest album.
 
 A route's `+page.svelte` reads the album from the store and hands it to a routing component, such as `DayAlbumRouting`, which shows the loading, error or processing view by the album's status, or else the page. In edit mode it imports the edit page instead.
+
+`edit-tags` sits beside a day's media, where a media item's page would be, and cannot be one: a media name has no hyphen. A fixed segment added there must be a name the grammar refuses, since the router would show it in place of the media item of that name.
 
 Validate a path with the predicates and builders `shared/` exports, such as `isAlbumPath` and `albumPath`, never a regex of your own.
 
@@ -49,7 +52,7 @@ A store holds its state in a `#`-private `$state` field and exposes it as a publ
 
 `AlbumState` is the exception: a plain container of shared state, every album and every admin operation in progress keyed by path, which the machines write to directly. An entry in one of its maps is replaced whole, never changed in place, since a `SvelteMap` does not see changes inside its values. That holds for the album inside an entry too: an album or media item is a plain object built from its record, so an edit builds a new album from a copy of the records, as `DraftMachine` does on a save.
 
-The admin machines, for upload, create, rename, delete, reorder, album thumbnails, crop, drafts and edit mode, live in `web/src/lib/stores/admin/`, apart from the guest's stores, so that a guest page reading `AlbumState` does not pull in the code that changes it.
+The admin machines, for upload, create, rename, delete, reorder, album thumbnails, crop, tags, drafts and edit mode, live in `web/src/lib/stores/admin/`, apart from the guest's stores, so that a guest page reading `AlbumState` does not pull in the code that changes it.
 
 An error message names what it was about, as in `Invalid album path [${path}]`, and a failed admin request reports the Worker's message, which `serverMessage` and `failureMessage` in `web/src/lib/utils/adminApi.ts` read.
 

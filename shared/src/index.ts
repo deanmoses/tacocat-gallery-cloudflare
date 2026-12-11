@@ -6,4 +6,5 @@ export * from './item.ts';
 export * from './item-type.ts';
 export * from './paths.ts';
 export * from './share.ts';
+export * from './tags.ts';
 export * from './urls.ts';

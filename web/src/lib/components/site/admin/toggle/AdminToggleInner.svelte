@@ -10,6 +10,7 @@
     import RenameMediaButton from './toggle_buttons/RenameMediaButton.svelte';
     import ShareLinkButton from './toggle_buttons/ShareLinkButton.svelte';
     import ReorderButton from './toggle_buttons/ReorderButton.svelte';
+    import TagButton from './toggle_buttons/TagButton.svelte';
     import NewYearAlbumButton from './toggle_buttons/NewYearAlbumButton.svelte';
     import NewDayAlbumButton from './toggle_buttons/NewDayAlbumButton.svelte';
     import UploadMediaItemButton from './toggle_buttons/UploadMediaItemButton.svelte';
@@ -26,6 +27,7 @@
         <RenameMediaButton />
         <RenameDayAlbumButton />
         <ReorderButton />
+        <TagButton />
         <NewYearAlbumButton />
         <NewDayAlbumButton />
         <UploadMediaItemsButton />

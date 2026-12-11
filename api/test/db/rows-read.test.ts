@@ -17,6 +17,7 @@ import { purgeSpentChallenges, spendChallenge } from '../../src/auth/passkeys';
 import { type Orm, orm, schema, upsertItem } from '../../src/db';
 import { searchItems } from '../../src/gallery/search';
 import { shareAlbum, sharedAlbumPath } from '../../src/gallery/share';
+import { changeAlbumTags, readAlbumTags, readGalleryTags } from '../../src/gallery/tags';
 import { deleteMedia, describeMedia, recutThumbnail, renameMedia, updateMedia } from '../../src/gallery/media';
 import { presignUploads } from '../../src/gallery/presign';
 import { type MediaFacts, type Upload, insertItem, replaceItem } from '../../src/gallery/upload';
@@ -506,6 +507,45 @@ describe('rows read on a gallery', () => {
         expect(found.path).toBe(dayPath(4));
         expect(shared.meta.rows_read).toBeLessThanOrEqual(OVERHEAD);
         expect(found.meta.rows_read).toBeLessThanOrEqual(OVERHEAD);
+    });
+
+    it("reading an album's tags reads its media and little more", async () => {
+        const read = await readAlbumTags(database, { parentPath: '/2001/', itemName: dayName(4) });
+
+        expect(Object.keys(read.tags)).toHaveLength(IMAGES_PER_DAY);
+        expect(read.meta.rows_read).toBeLessThanOrEqual(IMAGES_PER_DAY + OVERHEAD);
+    });
+
+    it("changing an album's tags reads its media and a few rows for each item it changes", async () => {
+        const album = { parentPath: '/2001/', itemName: dayName(4) };
+        const media = Array.from({ length: IMAGES_PER_DAY }, (_, index) => `img_${index}`);
+        const one = await changeAlbumTags(database, album, { media: ['img_7'], tag: 'beach', action: 'add' });
+        const added = await changeAlbumTags(database, album, { media, tag: 'tacos', action: 'add' });
+        const removed = await changeAlbumTags(database, album, { media, tag: 'tacos', action: 'remove' });
+
+        expect(one.changed).toStrictEqual(['img_7']);
+        expect(added.changed).toHaveLength(IMAGES_PER_DAY);
+        expect(removed.changed).toHaveLength(IMAGES_PER_DAY);
+        // One item's change looks at each of its album's media and no other album's.
+        expect(one.meta.rows_read).toBeLessThanOrEqual(IMAGES_PER_DAY + 2 * OVERHEAD);
+        // Each item changed costs the same few rows: its own tags, and its index entries taken out and put back.
+        expect(added.meta.rows_read).toBeLessThanOrEqual(IMAGES_PER_DAY * 12);
+        expect(removed.meta.rows_read).toBeLessThanOrEqual(IMAGES_PER_DAY * 12);
+    });
+
+    it("reading the gallery's tags passes over the table a fixed number of times, whatever it holds", async () => {
+        const album = { parentPath: '/2001/', itemName: dayName(4) };
+        const media = Array.from({ length: IMAGES_PER_DAY }, (_, index) => `img_${index}`);
+        await changeAlbumTags(database, album, { media, tag: 'beach', action: 'add' });
+        await changeAlbumTags(database, album, { media, tag: 'tacos', action: 'add' });
+
+        const read = await readGalleryTags(database);
+
+        expect(read.tags).toStrictEqual([
+            { tag: 'beach', count: IMAGES_PER_DAY },
+            { tag: 'tacos', count: IMAGES_PER_DAY },
+        ]);
+        expect(read.meta.rows_read).toBeLessThanOrEqual(2 * (DAYS * (IMAGES_PER_DAY + 1) + 1) + OVERHEAD);
     });
 
     it('looking for a share ID no album has reads nothing to speak of', async () => {
