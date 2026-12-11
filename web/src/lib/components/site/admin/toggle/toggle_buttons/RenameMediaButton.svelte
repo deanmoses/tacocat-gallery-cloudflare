@@ -46,7 +46,7 @@
 </script>
 
 {#if show}
-    <AdminMenuItem onclick={onButtonClick} title="Change name on disk">
+    <AdminMenuItem onclick={onButtonClick} title="Change slug in URL">
         {#snippet icon()}<RenameIcon />{/snippet}
         Rename
     </AdminMenuItem>
