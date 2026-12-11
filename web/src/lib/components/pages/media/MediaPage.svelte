@@ -9,7 +9,7 @@
     import UpButton from '#lib/components/site/nav/UpButton.svelte';
     import NextButton from '#lib/components/site/nav/NextButton.svelte';
     import MediaDetail from './MediaDetail.svelte';
-    import AdminToggle from '#lib/components/site/admin/toggle/AdminToggle.svelte';
+    import AdminToggle from '#lib/components/site/AdminToggle.svelte';
     import type { Album, Media } from '#lib/models/GalleryItemInterfaces.ts';
     import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
     import { mediaNeighbours } from '#lib/utils/albumNavigation.ts';

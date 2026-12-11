@@ -75,7 +75,7 @@ So a revisited album shows instantly and a reader who loses the network still se
 `web/src/lib/components/` has two kinds, and no component fetches its own data: the route fetches it and passes it down.
 
 - **`pages/`**, by domain: album, media, image, video, search, auth. The routing components and the loading, error and processing views live here beside the pages they choose between; a page takes what its route hands it and composes the site's components.
-- **`site/`**: the layout, header, navigation, thumbnails and icons, composed by pages. They take everything as props and know nothing of the stores, except for those under `site/admin/`, which drive the admin machines.
+- **`site/`**: the layout, header, navigation, thumbnails and icons, composed by pages. They take everything as props and know nothing of the stores, except for those under `site/admin/`, which drive the admin machines, and `site/AdminToggle.svelte`, which asks the session whether to load them. Everything under `site/admin/` is admin-only, so a component a guest's page imports statically lives outside it.
 
 Data flows down as props and back up as callback props. Components never talk to each other directly; what two of them share goes through a store, which each reads through `$derived`. Content is passed in as a `Snippet` and rendered with `{@render children?.()}`.
 

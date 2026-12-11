@@ -382,14 +382,15 @@ export default defineConfig(
     // reaching it would tie the pages to column names the Worker is free to change.
     webLayer('web imports no worker code', ['web/src/**/*'], []),
     // The app's layers, which its docs describe and this holds to. Models are data with no fetching or persistence;
-    // components under site/ are composed by pages and know nothing of state, apart from the admin ones; utils sit
-    // under everything; and stores know nothing of components.
+    // components under site/ are composed by pages and know nothing of state, apart from the admin ones and the
+    // toggle that asks the session whether to load them; utils sit under everything; and stores know nothing of
+    // components.
     webLayer('web models are pure data', ['web/src/lib/models/**/*'], [STORES, COMPONENTS, SVELTEKIT_RUNTIME]),
     webLayer(
         'web site components are data-agnostic',
         ['web/src/lib/components/site/**/*'],
         [STORES],
-        ['web/src/lib/components/site/admin/**'],
+        ['web/src/lib/components/site/admin/**', 'web/src/lib/components/site/AdminToggle.svelte'],
     ),
     webLayer('web utils sit under the rest', ['web/src/lib/utils/**/*'], [STORES, COMPONENTS]),
     webLayer('web stores know no components', ['web/src/lib/stores/**/*'], [COMPONENTS]),
