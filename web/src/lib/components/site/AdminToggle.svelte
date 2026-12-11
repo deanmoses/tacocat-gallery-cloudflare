@@ -1,7 +1,7 @@
 <!--
   @component
   
-  On hover, display edit buttons if user is an admin
+  Display edit buttons if user is an admin
 -->
 <script lang="ts">
     import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';

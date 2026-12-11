@@ -9,7 +9,7 @@
     import { albumLoadMachine } from '#lib/stores/AlbumLoadMachine.svelte.ts';
     import { sanitizeAlbumName } from '#lib/utils/albumName.ts';
     import { albumKey, albumPath, isDayAlbumPath, parentPathOf, pathOfUrl } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
     import TextDialog from './TextDialog.svelte';
     import { albumRenameMachine } from '#lib/stores/admin/AlbumRenameMachine.svelte.ts';
 
@@ -43,7 +43,10 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onButtonClick} title="Rename album on disk"><RenameIcon />Rename</ControlStripButton>
+    <AdminMenuItem onclick={onButtonClick} title="Rename album on disk">
+        {#snippet icon()}<RenameIcon />{/snippet}
+        Rename
+    </AdminMenuItem>
     <TextDialog
         bind:this={dialog}
         initialValue={originalName()}

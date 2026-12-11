@@ -9,7 +9,7 @@
     import DeleteIcon from '#lib/components/site/icons/DeleteIcon.svelte';
     import { mediaDeleteMachine } from '#lib/stores/admin/MediaDeleteMachine.svelte.ts';
     import { isMediaPath, parentPathOf } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
 
     let imagePath: string = $derived(page.url.pathname);
     let show: boolean = $derived(isMediaPath(imagePath)); // Show this button on media pages (images and videos)
@@ -21,5 +21,8 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onDeleteButtonClick}><DeleteIcon />Delete</ControlStripButton>
+    <AdminMenuItem danger onclick={onDeleteButtonClick}>
+        {#snippet icon()}<DeleteIcon />{/snippet}
+        Delete
+    </AdminMenuItem>
 {/if}

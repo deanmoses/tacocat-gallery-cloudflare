@@ -11,7 +11,7 @@
     import { albumDeleteMachine } from '#lib/stores/admin/AlbumDeleteMachine.svelte.ts';
     import { albumState } from '#lib/stores/AlbumState.svelte.ts';
     import { isDayAlbumPath, isYearAlbumPath, parentPathOf, pathOfUrl } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
 
     let albumPath = $derived(pathOfUrl(page.url.pathname));
     let isValidPath = $derived(isDayAlbumPath(albumPath) || isYearAlbumPath(albumPath));
@@ -30,5 +30,8 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onDeleteButtonClick}><DeleteIcon />Delete</ControlStripButton>
+    <AdminMenuItem danger onclick={onDeleteButtonClick}>
+        {#snippet icon()}<DeleteIcon />{/snippet}
+        Delete
+    </AdminMenuItem>
 {/if}

@@ -65,9 +65,28 @@
         border-radius: 8px;
         padding: 0.5em;
         background-color: rgb(143 143 143);
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+
+        /* The reset zeroes every margin, the browser's centring of a modal among them */
+        margin: auto;
+        width: max-content;
+        min-width: min(20em, 100vw - 2em);
+        max-width: calc(100vw - 2em);
+    }
+
+    menu {
+        display: flex;
+        gap: 0.5em;
+        margin-top: 0.75em;
+        padding: 0;
+    }
+
+    menu :global(button) {
+        display: flex;
+        flex: 1;
+        align-items: center;
+        justify-content: center;
+        gap: 0.3em;
+        min-height: 44px;
+        padding: 0 1em;
     }
 </style>

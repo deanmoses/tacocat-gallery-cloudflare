@@ -25,4 +25,11 @@
         align-items: center;
         gap: 0.3em;
     }
+
+    @media (width <= 576px) {
+        button {
+            min-height: 40px;
+            padding: 0 1em;
+        }
+    }
 </style>

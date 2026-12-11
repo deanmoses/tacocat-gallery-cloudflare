@@ -9,7 +9,7 @@
     import { page } from '$app/state';
     import CropIcon from '#lib/components/site/icons/CropIcon.svelte';
     import { isMediaPath } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
 
     let path: string = $derived(page.url.pathname);
     let show: boolean = $derived(isMediaPath(path)); // Show this button only on media pages
@@ -19,5 +19,8 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onCropButtonClick} title="Re-crop thumbnail"><CropIcon />Crop</ControlStripButton>
+    <AdminMenuItem onclick={onCropButtonClick} title="Re-crop thumbnail">
+        {#snippet icon()}<CropIcon />{/snippet}
+        Crop
+    </AdminMenuItem>
 {/if}

@@ -29,14 +29,49 @@
 </script>
 
 <BaseEditControls>
-    {#snippet rightControls()}
+    {#snippet secondRow()}
         {#if showSummary}
-            <div>
-                <input name="text" oninput={onSummaryChange} type="text" value={summary} />
+            <div class="summary">
+                <input
+                    name="text"
+                    aria-label="Summary"
+                    oninput={onSummaryChange}
+                    placeholder="Summary"
+                    type="text"
+                    value={summary}
+                />
             </div>
         {/if}
         <div>
-            <input name="check" checked={published} onchange={onPublishedChange} type="checkbox" /> published
+            <label>
+                <input name="check" checked={published} onchange={onPublishedChange} type="checkbox" /> published
+            </label>
         </div>
     {/snippet}
 </BaseEditControls>
+
+<style>
+    @media (width <= 576px) {
+        label {
+            display: flex;
+            align-items: center;
+            gap: 0.4em;
+            min-height: 40px;
+        }
+
+        label input {
+            width: 20px;
+            height: 20px;
+        }
+
+        .summary {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .summary input {
+            width: 100%;
+            min-height: 40px;
+        }
+    }
+</style>

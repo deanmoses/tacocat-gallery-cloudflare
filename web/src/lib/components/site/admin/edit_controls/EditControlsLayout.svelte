@@ -9,13 +9,22 @@
     interface Props {
         leftControls?: Snippet | undefined;
         status?: Snippet | undefined;
+        /** Controls that sit between the left and the right ones, and on a phone take a row of their own beneath them */
+        secondRow?: Snippet | undefined;
         rightControls?: Snippet | undefined;
+        /** On a phone, keep the bar at the top of the screen as the page scrolls */
+        pinOnPhone?: boolean | undefined;
     }
 
-    let { leftControls, status, rightControls }: Props = $props();
+    let { leftControls, status, secondRow, rightControls, pinOnPhone = false }: Props = $props();
+    let barHeight: number = $state(0);
 </script>
 
-<div class="editing-controls-container">
+{#if pinOnPhone}
+    <!-- Holds the place of the bar while it is pinned, which takes it out of the page -->
+    <div style:height="{barHeight}px" class="spacer"></div>
+{/if}
+<div class="editing-controls-container" class:pin-on-phone={pinOnPhone} bind:offsetHeight={barHeight}>
     <div class="editing-controls">
         <div class="left">
             {@render leftControls?.()}
@@ -23,6 +32,11 @@
                 {@render status?.()}
             </div>
         </div>
+        {#if secondRow}
+            <div class="second-row">
+                {@render secondRow()}
+            </div>
+        {/if}
         {@render rightControls?.()}
     </div>
 </div>
@@ -58,5 +72,42 @@
         display: flex;
         align-items: center;
         gap: 1em;
+    }
+
+    /* On a wide screen its controls are part of the one row */
+    .second-row {
+        display: contents;
+    }
+
+    .spacer {
+        display: none;
+    }
+
+    @media (width <= 576px) {
+        .editing-controls {
+            flex-wrap: wrap;
+            gap: 0.5em 1em;
+        }
+
+        .second-row {
+            display: flex;
+            order: 1;
+            flex-basis: 100%;
+            align-items: center;
+            gap: 1em;
+        }
+
+        .spacer {
+            display: block;
+        }
+
+        .pin-on-phone {
+            position: fixed;
+            z-index: 5;
+            top: 0;
+            right: 0;
+            left: 0;
+            padding-top: env(safe-area-inset-top);
+        }
     }
 </style>

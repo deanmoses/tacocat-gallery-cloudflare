@@ -16,9 +16,10 @@
     import { editModeMachine } from '#lib/stores/admin/EditModeMachine.svelte.ts';
 
     interface Props {
-        rightControls?: Snippet | undefined;
+        /** Controls between cancel and save, which take their own row on a phone */
+        secondRow?: Snippet | undefined;
     }
-    let { rightControls }: Props = $props();
+    let { secondRow }: Props = $props();
 
     let path: string | undefined = $derived(page.url.pathname);
     let draftStatus: DraftStatus | undefined = $derived(draftMachine.status);
@@ -30,8 +31,6 @@
     $effect(() => {
         handleNavigation(path);
     });
-
-    const rightControlsFromParent = $derived(rightControls);
 
     function handleNavigation(pathname: string | undefined): void {
         // Cancel the draft when any navigation happens
@@ -53,7 +52,7 @@
     }
 </script>
 
-<EditControlsLayout>
+<EditControlsLayout pinOnPhone {secondRow}>
     {#snippet leftControls()}
         <CancelButton onclick={onCancelButtonClick} />
     {/snippet}
@@ -63,7 +62,6 @@
     {/snippet}
 
     {#snippet rightControls()}
-        {@render rightControlsFromParent?.()}
         <SaveButton {hasUnsavedChanges} onclick={onSaveButtonClick} />
     {/snippet}
 </EditControlsLayout>

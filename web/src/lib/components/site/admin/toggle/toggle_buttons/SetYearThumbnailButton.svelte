@@ -6,7 +6,7 @@
 <script lang="ts">
     import { page } from '$app/state';
     import { isMediaPath, parentPathOf } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
     import SetYearThumbnailConfirmDialog from './SetYearThumbnailConfirmDialog.svelte';
     import StarIcon from '#lib/components/site/icons/StarIcon.svelte';
     import { albumThumbnailSetMachine } from '#lib/stores/admin/AlbumThumbnailSetMachine.svelte.ts';
@@ -26,6 +26,9 @@
 </script>
 
 {#if show}
-    <ControlStripButton {onclick} title="Set thumbnail for year"><StarIcon />Year</ControlStripButton>
+    <AdminMenuItem {onclick} title="Set thumbnail for year">
+        {#snippet icon()}<StarIcon />{/snippet}
+        Year
+    </AdminMenuItem>
     <SetYearThumbnailConfirmDialog bind:this={dialog} {onConfirm} />
 {/if}

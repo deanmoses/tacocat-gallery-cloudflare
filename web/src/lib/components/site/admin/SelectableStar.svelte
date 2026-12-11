@@ -84,4 +84,23 @@
     .not-selected:focus-visible {
         opacity: 1;
     }
+
+    /* A touch screen has no hover to show the star by, and a finger needs more to hit than the glyph */
+    @media (hover: none) {
+        button {
+            top: 0;
+            left: 0;
+            min-width: 44px;
+            min-height: 44px;
+            padding: 10px;
+        }
+
+        .not-selected {
+            opacity: 1;
+
+            /* The size of the chosen photo's star */
+            font-size: 2em;
+            filter: drop-shadow(0 1px 2px rgb(0 0 0 / 80%));
+        }
+    }
 </style>

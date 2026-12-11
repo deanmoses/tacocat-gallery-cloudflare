@@ -11,7 +11,7 @@
     import { albumCreateMachine } from '#lib/stores/admin/AlbumCreateMachine.svelte.ts';
     import { sanitizeAlbumName } from '#lib/utils/albumName.ts';
     import { albumPath, isDayAlbumPath, isYearAlbumPath, pathOfUrl } from '@tacocat-gallery/shared';
-    import ControlStripButton from '../../edit_controls/buttons/ControlStripButton.svelte';
+    import AdminMenuItem from '../AdminMenuItem.svelte';
     import TextDialog from './TextDialog.svelte';
 
     let yearPath: string = $derived(pathOfUrl(page.url.pathname));
@@ -49,7 +49,10 @@
 </script>
 
 {#if show}
-    <ControlStripButton onclick={onButtonClick}><CreateIcon />New Album</ControlStripButton>
+    <AdminMenuItem onclick={onButtonClick}>
+        {#snippet icon()}<CreateIcon />{/snippet}
+        New Album
+    </AdminMenuItem>
     <TextDialog
         bind:this={dialog}
         initialValue={todayAlbumName()}
