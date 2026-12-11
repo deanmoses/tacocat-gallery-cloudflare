@@ -8,6 +8,7 @@
     import { page } from '$app/state';
     import { siteTitle } from '#lib/utils/config.ts';
     import { shareHost } from '#lib/utils/shareLinks.ts';
+    import { longPress } from '#lib/utils/longPress.ts';
     import type { Snippet } from 'svelte';
 
     interface Props {
@@ -23,6 +24,9 @@
         /** Don't show the site's title (this is different than the page title)*/
         hideSiteTitle?: boolean | undefined;
 
+        /** Called when the page's title is held down */
+        onlongpress?: (() => void) | undefined;
+
         children?: Snippet | undefined;
     }
 
@@ -31,12 +35,15 @@
         hideBottomBorder = false,
         hideSearch = false,
         hideSiteTitle = false,
+        onlongpress,
         children,
     }: Props = $props();
 </script>
 
 <header class:bottom-border={!hideBottomBorder} class:hidden-sm={hideWhenSmall}>
-    <h1>{@render children?.()}</h1>
+    <h1 class:long-press={onlongpress !== undefined} {@attach onlongpress && longPress(onlongpress)}>
+        {@render children?.()}
+    </h1>
 
     <div>
         {#if !hideSiteTitle && !shareHost.isolated}
@@ -67,6 +74,12 @@
     h1 {
         font-size: 28px;
         min-height: 1.5em; /* for when there's no h1 text */
+    }
+
+    /* A held title would otherwise start a text selection, or open iOS's callout */
+    .long-press {
+        user-select: none;
+        -webkit-touch-callout: none;
     }
 
     div {

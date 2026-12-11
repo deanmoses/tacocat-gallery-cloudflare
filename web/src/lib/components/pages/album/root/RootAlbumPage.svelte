@@ -16,6 +16,8 @@
     import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
     import { siteShortTitle, siteTitle } from '#lib/utils/config.ts';
     import AdminToggle from '#lib/components/site/AdminToggle.svelte';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { goToLogin } from '#lib/utils/login.ts';
 
     interface Props {
         album: Album;
@@ -33,7 +35,7 @@
 
 <AdminToggle />
 <SiteLayout>
-    <Header hideSiteTitle>
+    <Header hideSiteTitle onlongpress={sessionStore.isAdmin ? undefined : goToLogin}>
         <ResponsiveTitle shortTitle={siteShortTitle()} title={siteTitle()} />
     </Header>
     <PageContent>

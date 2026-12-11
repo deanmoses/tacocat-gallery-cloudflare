@@ -33,7 +33,7 @@
         bind:this={dialog}
         currentName={albumKey(dayPath)?.itemName}
         {onChoose}
-        title="Date"
+        title="Album Date"
         yearPath={parentPathOf(dayPath)}
     />
 {/if}

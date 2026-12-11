@@ -1,10 +1,15 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from '#lib/test-support/render.svelte.ts';
 import YearAlbumPage from './YearAlbumPage.svelte';
 import toAlbum from '#lib/models/impl/AlbumCreator.ts';
 import { resetAlbumState, seedLoadedAlbum } from '#lib/test-support/albumState.ts';
 import { albumRecord } from '#lib/test-support/records.ts';
+import { goto } from '$app/navigation';
+import { holdUntilContextMenu } from '#lib/test-support/press.ts';
+import { signedIn } from '#lib/test-support/session.ts';
+
+vi.mock(import('$app/navigation'), () => ({ goto: vi.fn<typeof goto>() }));
 
 /**
  * A year's neighbours come from the root album's child list, read off the
@@ -23,6 +28,7 @@ const ROOT = albumRecord({
 describe(YearAlbumPage, () => {
     beforeEach(() => {
         resetAlbumState();
+        vi.mocked(goto).mockClear();
     });
 
     // Years are paged through newest first, so prev is the later year
@@ -45,5 +51,26 @@ describe(YearAlbumPage, () => {
         seedLoadedAlbum(ROOT);
 
         await expect.element(page.getByRole('link', { name: '2000', exact: true })).toHaveAttribute('href', '/2000');
+    });
+
+    describe('holding the title', () => {
+        const title = page.getByRole('heading', { level: 1 });
+
+        it('takes a guest to log in', async () => {
+            await signedIn(null);
+            render(YearAlbumPage, { album: ALBUM });
+
+            holdUntilContextMenu(title.element());
+
+            expect(goto).toHaveBeenCalledWith(expect.stringMatching(/^\/login\?returnPath=/v));
+        });
+
+        it('does nothing for an admin, who is logged in', async () => {
+            await signedIn('moses');
+            render(YearAlbumPage, { album: ALBUM });
+
+            expect(holdUntilContextMenu(title.element())).toBe(false);
+            expect(goto).not.toHaveBeenCalled();
+        });
     });
 });

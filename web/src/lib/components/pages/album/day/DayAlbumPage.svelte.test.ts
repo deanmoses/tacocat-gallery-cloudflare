@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from '#lib/test-support/render.svelte.ts';
 import DayAlbumPage from './DayAlbumPage.svelte';
@@ -7,6 +7,12 @@ import { albumRecord, dayAlbum, imageRecord, mediaPath, uploadEntry } from '#lib
 import { shortDate } from '#lib/utils/date-utils.ts';
 import { albumState } from '#lib/stores/AlbumState.svelte.ts';
 import { UploadState } from '#lib/models/album.ts';
+import { onShareHost } from '#lib/test-support/shareHost.ts';
+import { goto } from '$app/navigation';
+import { holdUntilContextMenu } from '#lib/test-support/press.ts';
+import { signedIn } from '#lib/test-support/session.ts';
+
+vi.mock(import('$app/navigation'), () => ({ goto: vi.fn<typeof goto>() }));
 
 /**
  * The prev and next buttons come from the parent album's child list, read off
@@ -27,6 +33,7 @@ const OLDER = shortDate(new Date(2001, 11, 30));
 describe(DayAlbumPage, () => {
     beforeEach(() => {
         resetAlbumState();
+        vi.mocked(goto).mockClear();
     });
 
     it('links next to the older sibling, and has nothing newer to link prev to', async () => {
@@ -81,5 +88,36 @@ describe(DayAlbumPage, () => {
         render(DayAlbumPage, { album: dayAlbum([]) });
 
         expect(page.getByTestId('thumbnail').elements()).toHaveLength(1);
+    });
+
+    describe('holding the title', () => {
+        const title = page.getByRole('heading', { level: 1 });
+
+        it('takes a guest to log in', async () => {
+            await signedIn(null);
+            render(DayAlbumPage, { album: ALBUM });
+
+            holdUntilContextMenu(title.element());
+
+            expect(goto).toHaveBeenCalledWith(expect.stringMatching(/^\/login\?returnPath=/v));
+        });
+
+        it('does nothing for an admin, who is logged in', async () => {
+            await signedIn('moses');
+            render(DayAlbumPage, { album: ALBUM });
+
+            expect(holdUntilContextMenu(title.element())).toBe(false);
+            expect(goto).not.toHaveBeenCalled();
+        });
+
+        // The login page is not on the share host, whose reader is shown this album alone
+        it('does nothing on the share host', async () => {
+            await signedIn(null);
+            onShareHost();
+            render(DayAlbumPage, { album: ALBUM });
+
+            expect(holdUntilContextMenu(title.element())).toBe(false);
+            expect(goto).not.toHaveBeenCalled();
+        });
     });
 });

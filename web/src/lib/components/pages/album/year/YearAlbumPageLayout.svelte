@@ -11,6 +11,8 @@
     import Sidebar from '#lib/components/site/Sidebar.svelte';
     import MainContent from '#lib/components/site/MainContent.svelte';
     import { page } from '$app/state';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { goToLogin } from '#lib/utils/login.ts';
     import type { Snippet } from 'svelte';
 
     interface Props {
@@ -35,7 +37,7 @@
     {#snippet editControls()}
         {@render editControlsSnippet?.()}
     {/snippet}
-    <Header hideBottomBorder>
+    <Header hideBottomBorder onlongpress={sessionStore.isAdmin ? undefined : goToLogin}>
         {year}
     </Header>
     <Nav>
