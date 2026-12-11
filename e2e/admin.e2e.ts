@@ -84,7 +84,7 @@ test.describe('an admin', () => {
         await test.step('renaming moves the album to its new date', async () => {
             await page.goto(dayPath);
             await revealAdminControls(page);
-            await page.getByRole('button', { name: 'Rename' }).click();
+            await page.getByRole('button', { name: 'Date' }).click();
             await expect(page.getByLabel('Day')).toHaveValue('1');
             await page.getByLabel('Day').selectOption('2');
             await page.getByRole('button', { name: 'Confirm' }).click();
