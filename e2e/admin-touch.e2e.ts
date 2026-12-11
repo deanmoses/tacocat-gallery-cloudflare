@@ -20,6 +20,13 @@ async function topOf(target: Locator): Promise<number> {
     return box.y;
 }
 
+/** How far down the screen the bottom of `target` is. */
+async function bottomOf(target: Locator): Promise<number> {
+    const box = await target.boundingBox();
+    if (box === null) throw new Error('nothing there to measure');
+    return box.y + box.height;
+}
+
 test.describe('an admin on a phone', () => {
     test('opens the controls from a button that stays on screen, and edits under a bar that does too', async ({
         page,
@@ -96,17 +103,35 @@ test.describe('an admin on a phone', () => {
             .toMatchObject({ thumbnail: { path: `${dayPath}second` } });
     });
 
-    test('names a new album in a dialog whose buttons sit side by side', async ({ page, year }) => {
+    test('types a new year on the number pad, in a dialog the keyboard leaves uncovered', async ({ page }) => {
+        await page.goto('/');
+        await page.getByRole('button', { name: 'Admin menu', exact: true }).tap();
+        await page.getByRole('button', { name: 'New Year Album' }).tap();
+
+        // The keyboard rises over the bottom half of the screen without shrinking the page
+        const dialog = page.getByRole('dialog', { name: 'New Year!' });
+        expect(await bottomOf(dialog)).toBeLessThan(await page.evaluate(() => window.innerHeight / 2));
+        await expect(dialog.getByRole('textbox')).toHaveAttribute('inputmode', 'numeric');
+
+        await page.getByRole('button', { name: 'Cancel' }).tap();
+    });
+
+    test('dates a new album in a dialog whose buttons sit side by side', async ({ page, year }) => {
         await page.goto(`/${year}`);
         await page.getByRole('button', { name: 'Admin menu', exact: true }).tap();
         await page.getByRole('button', { name: 'New Album' }).tap();
+
+        // A focused select opens its picker over the dialog on a phone, so the dialog opens with nothing chosen
+        await expect(page.getByRole('heading', { name: 'New Album' })).toBeFocused();
+        await expect(page.getByLabel('Month')).not.toBeFocused();
 
         const cancel = page.getByRole('button', { name: 'Cancel' });
         const confirm = page.getByRole('button', { name: 'Confirm' });
         await expect(confirm).toBeInViewport({ ratio: 1 });
         expect(await topOf(confirm)).toBe(await topOf(cancel));
 
-        await page.getByLabel('New Album Name').fill('03-09');
+        await page.getByLabel('Month').selectOption('3');
+        await page.getByLabel('Day').selectOption('9');
         await confirm.tap();
         await expect(page).toHaveURL(`/${year}/03-09`);
     });

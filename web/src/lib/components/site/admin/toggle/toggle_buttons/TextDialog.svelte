@@ -9,15 +9,17 @@
     import SaveIcon from '#lib/components/site/icons/SaveIcon.svelte';
 
     interface Props {
-        label: string;
+        title: string;
         initialValue: string;
         extension?: string | undefined;
+        /** The keyboard a phone shows for the field */
+        inputmode?: 'text' | 'numeric' | undefined;
         sanitizor: (n: string) => string;
         validator: (n: string) => Promise<string | undefined>;
         onNewValue: (n: string) => void;
     }
 
-    let { label, initialValue, extension = '', sanitizor, validator, onNewValue }: Props = $props();
+    let { title, initialValue, extension = '', inputmode = 'text', sanitizor, validator, onNewValue }: Props = $props();
     let dialog: { show: () => void; close: () => void } | undefined = $state();
     let textfield: HTMLInputElement | undefined = $state();
     let errorMsg: string | undefined = $state();
@@ -64,24 +66,23 @@
     }
 </script>
 
-<Dialog bind:this={dialog} {onkeydown}>
+<Dialog bind:this={dialog} error={errorMsg} {onkeydown} {title}>
     {#snippet content()}
-        <label>
-            <div class="label">{label}</div>
-            <div class="field">
-                <input
-                    bind:this={textfield}
-                    name="text"
-                    oninput={onTextChange}
-                    required
-                    type="text"
-                    value={initialValue}
-                />{extension}
-            </div>
-            {#if errorMsg}
-                <div class="error-msg">{errorMsg}</div>
-            {/if}
-        </label>
+        <div class="field">
+            <!-- A name, not a credential: keeps password managers from offering to fill it -->
+            <input
+                bind:this={textfield}
+                name="text"
+                aria-label={title}
+                autocomplete="off"
+                data-1p-ignore
+                {inputmode}
+                oninput={onTextChange}
+                required
+                type="text"
+                value={initialValue}
+            />{extension}
+        </div>
     {/snippet}
     {#snippet buttons()}
         <button onclick={onCancelButtonClick} type="button"><CancelIcon /> Cancel</button>
@@ -90,10 +91,6 @@
 </Dialog>
 
 <style>
-    .label {
-        margin-bottom: 0.3em;
-    }
-
     .field {
         display: flex;
         align-items: center;
@@ -103,11 +100,5 @@
     input {
         flex: 1;
         min-width: 0;
-        min-height: 40px;
-    }
-
-    .error-msg {
-        font-style: italic;
-        color: rgb(58 59 59);
     }
 </style>

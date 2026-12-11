@@ -53,9 +53,9 @@
     <TextDialog
         bind:this={dialog}
         initialValue={mediaName}
-        label="New Filename"
         onNewValue={onNewMediaName}
         sanitizor={sanitizeMediaNameAsTyped}
+        title="Name"
         validator={validateMediaName}
     />
 {/if}

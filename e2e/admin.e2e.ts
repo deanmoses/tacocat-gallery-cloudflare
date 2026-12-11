@@ -41,11 +41,12 @@ test.describe('an admin', () => {
         const dayTitle = `March 1, ${year}`;
         const summary = 'Made by the admin journey';
 
-        await test.step('the year offers a new album, which is named in a dialog', async () => {
+        await test.step('the year offers a new album, whose date is picked in a dialog', async () => {
             await page.goto(yearPath);
             await revealAdminControls(page);
             await page.getByRole('button', { name: 'New Album' }).click();
-            await page.getByLabel('New Album Name').fill('03-01');
+            await page.getByLabel('Month').selectOption('3');
+            await page.getByLabel('Day').selectOption('1');
             await page.getByRole('button', { name: 'Confirm' }).click();
 
             await expect(page).toHaveURL(`/${year}/03-01`);
@@ -84,7 +85,8 @@ test.describe('an admin', () => {
             await page.goto(dayPath);
             await revealAdminControls(page);
             await page.getByRole('button', { name: 'Rename' }).click();
-            await page.getByLabel('New Album Name').fill('03-02');
+            await expect(page.getByLabel('Day')).toHaveValue('1');
+            await page.getByLabel('Day').selectOption('2');
             await page.getByRole('button', { name: 'Confirm' }).click();
 
             await expect(page).toHaveURL(`/${year}/03-02`);
@@ -102,6 +104,17 @@ test.describe('an admin', () => {
             await expect(page).toHaveURL(`/${year}`);
             await expect(page.getByRole('link', { name: 'Mar 2', exact: true })).toBeHidden();
         });
+    });
+
+    test('cannot pick a day that already has an album', async ({ page, year }) => {
+        await seedDay(year, '04-10');
+        await page.goto(`/${year}/`);
+        await revealAdminControls(page);
+        await page.getByRole('button', { name: 'New Album' }).click();
+        await page.getByLabel('Month').selectOption('4');
+
+        await expect(page.getByLabel('Day').getByRole('option', { name: '10', exact: true })).toBeDisabled();
+        await expect(page.getByLabel('Day').getByRole('option', { name: '11', exact: true })).toBeEnabled();
     });
 
     test('captions a photo, makes it the thumbnail of its year, and recuts its own thumbnail', async ({

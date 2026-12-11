@@ -48,9 +48,10 @@
     <TextDialog
         bind:this={dialog}
         initialValue={yearAlbumName()}
-        label="New Year!"
+        inputmode="numeric"
         onNewValue={onNewAlbumName}
         sanitizor={sanitizeAlbumName}
+        title="New Year!"
         validator={validateYearAlbumName}
     />
 {/if}
