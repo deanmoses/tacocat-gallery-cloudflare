@@ -9,6 +9,7 @@ import {
     mediaWriteSchema,
     presignRequestSchema,
     renameSchema,
+    tagsChangeSchema,
 } from './item.ts';
 
 export const inviteSchema = valibot.object({ token: valibot.string() });
@@ -40,4 +41,5 @@ export const API_BODIES = {
     updateMedia: mediaWriteSchema,
     renameMedia: renameSchema,
     recutThumbnail: cropPercentSchema,
+    changeAlbumTags: tagsChangeSchema,
 } as const satisfies EndpointBodies;

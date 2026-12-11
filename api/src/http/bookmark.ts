@@ -16,17 +16,18 @@ const BOOKMARK_COOKIE_SECONDS = 300;
 // The shape Time Travel documents, as in 00000085-0000024c-00004c6d-8e61117bf38d7adb71b934ebbf891683.
 const BOOKMARK = /^[\da-f]{8}-[\da-f]{8}-[\da-f]{8}-[\da-f]{32}$/v;
 
-/** A write that worked: no body, and its bookmark as a header and a cookie, so the next read sees the write. */
-export function written(session: D1DatabaseSession, headers: Record<string, string> = {}): Response {
+/** The session's bookmark as a header and a cookie, so the next read sees what the session wrote. */
+export function bookmarkHeaders(session: D1DatabaseSession): Record<string, string> {
     const bookmark = session.getBookmark() ?? '';
-    return new Response(null, {
-        status: 204,
-        headers: {
-            [BOOKMARK_HEADER]: bookmark,
-            'set-cookie': cookie(BOOKMARK_COOKIE, bookmark, { maxAge: BOOKMARK_COOKIE_SECONDS, path: '/' }),
-            ...headers,
-        },
-    });
+    return {
+        [BOOKMARK_HEADER]: bookmark,
+        'set-cookie': cookie(BOOKMARK_COOKIE, bookmark, { maxAge: BOOKMARK_COOKIE_SECONDS, path: '/' }),
+    };
+}
+
+/** A write that worked: no body, and its bookmark, so the next read sees the write. */
+export function written(session: D1DatabaseSession, headers: Record<string, string> = {}): Response {
+    return new Response(null, { status: 204, headers: { ...bookmarkHeaders(session), ...headers } });
 }
 
 /** The client's bookmark, from its header or its cookie. D1 does not say what it does with a malformed one, so it gets none. */

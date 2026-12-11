@@ -1,10 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import {
     type AlbumGalleryItem,
+    type AlbumTags,
     type ItemWrite,
     extensionOf,
     parentPathOf,
     parseAlbum,
+    parseAlbumTags,
     parsePresigned,
 } from '@tacocat-gallery/shared';
 import { adminCookie } from '@tacocat-gallery/api/test/secrets';
@@ -91,4 +93,11 @@ export async function uploadFile(origin: string, path: string, file: string): Pr
         await adminFetch(origin, `/api/uploaded/${upload.versionId}`, { method: 'POST' }),
         `announcing ${path}`,
     );
+}
+
+/** The tags of each media item in the day album at `path`, by its name, each item's in alphabetical order. */
+export async function readTags(origin: string, path: string): Promise<AlbumTags> {
+    const response = await ensureOk(await adminFetch(origin, `/api/tags${path}`), `reading the tags of ${path}`);
+    const tags = parseAlbumTags(await response.json());
+    return Object.fromEntries(Object.entries(tags).map(([name, list]) => [name, list.toSorted()]));
 }

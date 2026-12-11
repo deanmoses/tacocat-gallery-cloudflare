@@ -17,14 +17,20 @@ const ADMIN_ROUTES = [
 
 /**
  * Code only an admin runs, which a guest's page reaches only through a dynamic import. `shared/src/item.ts` is the
- * schemas of what an admin writes. Each is a file, or a directory with its trailing slash.
+ * schemas of what an admin writes, and `shared/src/tags.ts` of what the tag editor reads. Each is a file, or a
+ * directory with its trailing slash.
  */
 export const ADMIN_MODULES = [
     'web/src/lib/utils/adminApi.ts',
     'web/src/lib/utils/shareLinkCopy.ts',
     'web/src/lib/utils/passkeys.ts',
     'web/src/lib/stores/admin/',
+    'web/src/lib/components/pages/tags/',
+    'web/src/lib/actions/selectable.ts',
+    'web/src/lib/utils/selectionMaths.ts',
+    'web/src/lib/utils/tagInput.ts',
     'shared/src/item.ts',
+    'shared/src/tags.ts',
     'node_modules/@simplewebauthn/',
     'node_modules/quill/',
     'node_modules/svelte-dnd-action/',

@@ -1,10 +1,9 @@
 import { type Locator, type Page, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { testVersionId } from '@tacocat-gallery/api/test/version-id';
-import { putItem, readAlbum, setThumbnail, uploadFile } from './api.ts';
+import { readAlbum, setThumbnail, uploadFile } from './api.ts';
 import { E2E_ORIGIN } from './gallery.ts';
-import { revealAdminControls, adminTest as test } from './support.ts';
+import { revealAdminControls, seedDay, adminTest as test } from './support.ts';
 
 const JPEG_FIXTURE = fileURLToPath(import.meta.resolve('@tacocat-gallery/api/fixtures/FullMetadata.jpg'));
 const PNG_FIXTURE = fileURLToPath(import.meta.resolve('@tacocat-gallery/api/fixtures/pngFormat.png'));
@@ -19,32 +18,6 @@ function cropperImageLoaded(): boolean {
 
 /** How long the local pipeline may take to make an upload into an item: two derivatives through the Images binding. */
 const PIPELINE_TIMEOUT = 30_000;
-
-/**
- * Writes a published day album into `year`, with a photo for each `name: title` in `photos`. The photos are rows with
- * no file behind them, each under a version id read from its year, day and place, which the year makes unique to this
- * attempt.
- */
-async function seedDay(year: string, day: string, photos: Record<string, string> = {}): Promise<string> {
-    const yearPath = `/${year}/`;
-    const dayPath = `${yearPath}${day}/`;
-    await putItem(E2E_ORIGIN, { parentPath: yearPath, itemName: day, itemType: 'album', published: true });
-    await Promise.all(
-        Object.entries(photos).map(async ([itemName, title], index) =>
-            putItem(E2E_ORIGIN, {
-                parentPath: dayPath,
-                itemName,
-                itemType: 'media',
-                mediaType: 'image',
-                title,
-                versionId: testVersionId(`${year}${day}${index}`),
-                width: 4032,
-                height: 3024,
-            }),
-        ),
-    );
-    return dayPath;
-}
 
 /** Presses on the middle of `from`, moves in steps to the middle of `to` and lets go, as a hand on a mouse would. */
 async function drag(page: Page, from: Locator, to: Locator): Promise<void> {

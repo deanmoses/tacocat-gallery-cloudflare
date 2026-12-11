@@ -2,7 +2,8 @@ import { type BrowserContext, type Locator, type Page, expect, test } from '@pla
 import { createHash, randomBytes } from 'node:crypto';
 import { adminCookie } from '@tacocat-gallery/api/test/secrets';
 import { executeLocalSql } from '@tacocat-gallery/api/test/stack';
-import { createPublishedAlbum, readAlbum } from './api.ts';
+import { testVersionId } from '@tacocat-gallery/api/test/version-id';
+import { createPublishedAlbum, putItem, readAlbum } from './api.ts';
 import { E2E_ORIGIN, E2E_STATE } from './gallery.ts';
 
 /**
@@ -43,6 +44,32 @@ async function claimYear(origin: string): Promise<string> {
         }
     }
     throw new Error('every year up to 9999 is taken; restart the e2e server');
+}
+
+/**
+ * Writes a published day album into `year`, with a photo for each `name: title` in `photos`. The photos are rows with
+ * no file behind them, each under a version id read from its year, day and place, which the year makes unique to this
+ * attempt.
+ */
+export async function seedDay(year: string, day: string, photos: Record<string, string> = {}): Promise<string> {
+    const yearPath = `/${year}/`;
+    const dayPath = `${yearPath}${day}/`;
+    await putItem(E2E_ORIGIN, { parentPath: yearPath, itemName: day, itemType: 'album', published: true });
+    await Promise.all(
+        Object.entries(photos).map(async ([itemName, title], index) =>
+            putItem(E2E_ORIGIN, {
+                parentPath: dayPath,
+                itemName,
+                itemType: 'media',
+                mediaType: 'image',
+                title,
+                versionId: testVersionId(`${year}${day}${index}`),
+                width: 4032,
+                height: 3024,
+            }),
+        ),
+    );
+    return dayPath;
 }
 
 /**
