@@ -18,6 +18,7 @@ import { defineConfig, includeIgnoreFile } from 'eslint/config';
 import globals from 'globals';
 import ts from 'typescript-eslint';
 import { BROWSER_FLOOR_RULES } from './browser-floor.ts';
+import { ADMIN_MODULES } from './web/guest-bundle.ts';
 import { compilerOptions } from './web/svelte-options.ts';
 
 // Every plugin's recommended rules are on, so a rule its maintainers add to them arrives with the upgrade. Rules beyond
@@ -754,10 +755,6 @@ export default defineConfig(
         ignores: ['web/*.ts', 'web/*.js', 'shared/*.ts', '**/*.test.ts', 'web/src/lib/test-support/**'],
         extends: asErrors(compat.configs['flat/recommended']),
         plugins: { 'es-x': esx },
-        // What the compat rule lets through, under the setting's own name: nothing is polyfilled. The floor is the
-        // readers'; the few admins use current browsers, so a Web API only admin code touches is listed here.
-        // ClipboardItem, which the floor's Firefox lacks, is how an admin's click copies a share link.
-        settings: { polyfills: ['ClipboardItem'] },
         rules: {
             ...BROWSER_FLOOR_RULES,
             // The v flag (Safari 17), toSorted and toReversed (16), the iterator helpers (18.4) and lookbehind (16.4).
@@ -766,6 +763,24 @@ export default defineConfig(
             'unicorn/no-array-sort': 'off',
             'unicorn/no-array-reverse': 'off',
             'unicorn/prefer-iterator-helpers': 'off',
+        },
+    },
+    {
+        // The floor is the readers'. The few admins use current browsers, so code no reader's browser loads may use
+        // whatever every current major browser has, and the rules the floor turned off are right for it again.
+        name: 'admin code, past the browser floor',
+        files: ADMIN_MODULES.filter((module) => !module.startsWith('node_modules/')).map((module) =>
+            module.endsWith('/') ? `${module}**` : module,
+        ),
+        ignores: ['**/*.test.ts'],
+        rules: {
+            ...Object.fromEntries(Object.keys(BROWSER_FLOOR_RULES).map((rule) => [rule, 'off'])),
+            'compat/compat': 'off',
+            'regexp/require-unicode-sets-regexp': 'error',
+            'regexp/prefer-lookaround': 'error',
+            'unicorn/no-array-sort': 'error',
+            'unicorn/no-array-reverse': 'error',
+            'unicorn/prefer-iterator-helpers': 'error',
         },
     },
     {

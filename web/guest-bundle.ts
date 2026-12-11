@@ -17,9 +17,9 @@ const ADMIN_ROUTES = [
 
 /**
  * Code only an admin runs, which a guest's page reaches only through a dynamic import. `shared/src/item.ts` is the
- * schemas of what an admin writes.
+ * schemas of what an admin writes. Each is a file, or a directory with its trailing slash.
  */
-const ADMIN_MODULES = [
+export const ADMIN_MODULES = [
     'web/src/lib/utils/adminApi.ts',
     'web/src/lib/utils/shareLinkCopy.ts',
     'web/src/lib/utils/passkeys.ts',
@@ -38,6 +38,19 @@ function repoPath(id: string): string {
 
 function isAdminRoute(module: string): boolean {
     return ADMIN_ROUTES.some((route) => module.startsWith(route));
+}
+
+/**
+ * Whether a built chunk holds nothing a reader's browser loads, given the ids of its modules. One shared module makes
+ * it a reader's chunk, since the bundler is free to put a reader's code beside an admin's.
+ */
+export function isAdminOnlyChunk(moduleIds: readonly string[]): boolean {
+    return (
+        moduleIds.length > 0 &&
+        moduleIds
+            .map(repoPath)
+            .every((module) => isAdminRoute(module) || ADMIN_MODULES.some((admin) => module.startsWith(admin)))
+    );
 }
 
 /** The routes whose pages start from an entry chunk; none for the app's own start. */

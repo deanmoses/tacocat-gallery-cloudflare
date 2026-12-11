@@ -1,6 +1,7 @@
 import path from 'node:path';
 import { ESLint } from 'eslint';
 import { describe, expect, it } from 'vitest';
+import { isAdminOnlyChunk } from '../guest-bundle';
 import { browserFloorFindings } from '../vite.config';
 
 const REPO = path.resolve(import.meta.dirname, '../..');
@@ -67,5 +68,36 @@ describe('the browser floor lint', () => {
                 'compat/compat',
             ]),
         );
+    });
+
+    it('holds admin-only code to none of it, since no reader loads it', { timeout: 30_000 }, async () => {
+        const eslint = new ESLint({ cwd: REPO });
+        const results = await eslint.lintText(SOURCE_PAST_THE_FLOOR, {
+            filePath: path.join(REPO, 'web/src/lib/utils/adminApi.ts'),
+        });
+        const rules = results.flatMap((result) => result.messages.map((message) => message.ruleId ?? ''));
+
+        expect(rules.filter((rule) => rule.startsWith('es-x/') || rule.startsWith('compat/'))).toStrictEqual([]);
+    });
+});
+
+describe(isAdminOnlyChunk, () => {
+    const inRepo = (module: string): string => path.join(REPO, module);
+
+    it.each([
+        {
+            name: "a chunk of admin modules, a Svelte file's style part included",
+            modules: ['web/src/lib/stores/admin/CropMachine.svelte.ts', 'web/src/lib/utils/adminApi.ts?style'],
+            adminOnly: true,
+        },
+        { name: "an admin route's page", modules: ['web/src/routes/login/+page.svelte'], adminOnly: true },
+        {
+            name: "a chunk the bundler put a reader's module in",
+            modules: ['web/src/lib/utils/adminApi.ts', 'web/src/lib/utils/shareLinks.ts'],
+            adminOnly: false,
+        },
+        { name: 'a chunk with no modules of its own', modules: [], adminOnly: false },
+    ])('says $adminOnly for $name', ({ modules, adminOnly }) => {
+        expect(isAdminOnlyChunk(modules.map(inRepo))).toBe(adminOnly);
     });
 });
