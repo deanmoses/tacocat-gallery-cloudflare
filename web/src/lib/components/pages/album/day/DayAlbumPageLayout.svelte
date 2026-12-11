@@ -13,6 +13,8 @@
     import UnpublishedIcon from '#lib/components/site/icons/UnpublishedIcon.svelte';
     import type { Snippet } from 'svelte';
     import { shareHost } from '#lib/utils/shareLinks.ts';
+    import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
+    import { goToLogin } from '#lib/utils/login.ts';
 
     interface Props {
         title: string;
@@ -36,7 +38,7 @@
 
 {@render editControls?.()}
 <SiteLayout>
-    <Header hideBottomBorder={showNav}>
+    <Header hideBottomBorder={showNav} onlongpress={sessionStore.isAdmin || shareHost.isolated ? undefined : goToLogin}>
         {title}
     </Header>
     {#if showNav}
