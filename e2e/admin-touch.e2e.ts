@@ -101,6 +101,10 @@ test.describe('an admin on a phone', () => {
         await page.getByRole('button', { name: 'Admin menu', exact: true }).tap();
         await page.getByRole('button', { name: 'New Album' }).tap();
 
+        // A focused select opens its picker over the dialog on a phone, so the dialog opens with nothing chosen
+        await expect(page.getByRole('heading', { name: 'New Album' })).toBeFocused();
+        await expect(page.getByLabel('Month')).not.toBeFocused();
+
         const cancel = page.getByRole('button', { name: 'Cancel' });
         const confirm = page.getByRole('button', { name: 'Confirm' });
         await expect(confirm).toBeInViewport({ ratio: 1 });

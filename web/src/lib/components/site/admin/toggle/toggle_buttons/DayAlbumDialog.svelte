@@ -100,7 +100,7 @@
     }
 </script>
 
-<Dialog bind:this={dialog} error={chosenIsTaken ? 'already exists' : errorMsg} {onkeydown} {title}>
+<Dialog bind:this={dialog} error={chosenIsTaken ? 'already exists' : errorMsg} focusTitle {onkeydown} {title}>
     {#snippet content()}
         <div class="fields">
             <select aria-label="Month" onchange={onMonthChange} value={month}>

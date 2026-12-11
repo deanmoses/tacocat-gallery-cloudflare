@@ -14,9 +14,14 @@
         error?: string | undefined;
         buttons?: Snippet | undefined;
         onkeydown?: ((event: KeyboardEvent) => void) | undefined;
+        /**
+         * Focus the title rather than the first control when the dialog opens. On a phone, focusing a select opens its
+         * picker over the dialog.
+         */
+        focusTitle?: boolean | undefined;
     }
 
-    let { title, content, error, buttons, onkeydown }: Props = $props();
+    let { title, content, error, buttons, onkeydown, focusTitle = false }: Props = $props();
     const titleId = $props.id();
     let dialog: HTMLDialogElement | undefined = $state();
 
@@ -43,12 +48,22 @@
     }
 </script>
 
-<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div use:portal>
-    <dialog bind:this={dialog} aria-labelledby={title === undefined ? undefined : titleId} onclick={onClick}>
-        <form method="dialog" {onkeydown}>
+    <!-- Keys are heard on the dialog, so that they reach the handler while the title has focus -->
+    <dialog
+        bind:this={dialog}
+        aria-labelledby={title === undefined ? undefined : titleId}
+        onclick={onClick}
+        {onkeydown}
+    >
+        <form method="dialog">
             <div class="content">
-                {#if title !== undefined}<h2 id={titleId}>{title}</h2>{/if}
+                <!-- A dialog opens focused on the first thing in it that can take focus, which this makes the title -->
+                {#if title !== undefined && focusTitle}
+                    <h2 id={titleId} tabindex="-1">{title}</h2>
+                {:else if title !== undefined}
+                    <h2 id={titleId}>{title}</h2>
+                {/if}
                 {@render content?.()}
                 {#if error}<div class="error">{error}</div>{/if}
             </div>
@@ -102,6 +117,7 @@
     }
 
     h2 {
+        outline: none;
         margin-bottom: 0.75em;
         font-size: 20px;
         font-weight: 700;
