@@ -47,7 +47,7 @@
 </script>
 
 {#if show}
-    <AdminMenuItem onclick={onUploadButtonClick}>
+    <AdminMenuItem onclick={onUploadButtonClick} title="Upload photos and videos to the album">
         {#snippet icon()}<UploadIcon />{/snippet}
         Upload
     </AdminMenuItem>

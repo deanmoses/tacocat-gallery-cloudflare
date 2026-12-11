@@ -22,7 +22,7 @@
 </script>
 
 {#if show}
-    <AdminMenuItem {onclick} title="Tag photos">
+    <AdminMenuItem {onclick} title="Keywords on photos & videos">
         {#snippet icon()}<TagIcon />{/snippet}
         Tags
     </AdminMenuItem>

@@ -1,11 +1,11 @@
 <!--
   @component 
   
-  Button to rename a day album
+  Button to change a day album's date
 -->
 <script lang="ts">
     import { page } from '$app/state';
-    import RenameIcon from '#lib/components/site/icons/RenameIcon.svelte';
+    import DateIcon from '#lib/components/site/icons/DateIcon.svelte';
     import { albumRenameMachine } from '#lib/stores/admin/AlbumRenameMachine.svelte.ts';
     import { albumKey, isDayAlbumPath, parentPathOf, pathOfUrl } from '@tacocat-gallery/shared';
     import AdminMenuItem from '../AdminMenuItem.svelte';
@@ -26,14 +26,14 @@
 
 {#if show}
     <AdminMenuItem onclick={onButtonClick} title="Move album to another day">
-        {#snippet icon()}<RenameIcon />{/snippet}
-        Rename
+        {#snippet icon()}<DateIcon />{/snippet}
+        Date
     </AdminMenuItem>
     <DayAlbumDialog
         bind:this={dialog}
         currentName={albumKey(dayPath)?.itemName}
         {onChoose}
-        title="Rename Album"
+        title="Date"
         yearPath={parentPathOf(dayPath)}
     />
 {/if}
