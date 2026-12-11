@@ -102,6 +102,13 @@
         max-width: calc(100vw - 2em);
     }
 
+    /* A phone's keyboard covers the bottom of the page without shrinking it, so a centred dialog would lose its buttons */
+    @media (width <= 576px) {
+        dialog {
+            margin-top: calc(env(safe-area-inset-top) + 3em);
+        }
+    }
+
     @keyframes fade-in {
         0% {
             opacity: 0;

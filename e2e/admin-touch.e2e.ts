@@ -20,6 +20,13 @@ async function topOf(target: Locator): Promise<number> {
     return box.y;
 }
 
+/** How far down the screen the bottom of `target` is. */
+async function bottomOf(target: Locator): Promise<number> {
+    const box = await target.boundingBox();
+    if (box === null) throw new Error('nothing there to measure');
+    return box.y + box.height;
+}
+
 test.describe('an admin on a phone', () => {
     test('opens the controls from a button that stays on screen, and edits under a bar that does too', async ({
         page,
@@ -94,6 +101,19 @@ test.describe('an admin on a phone', () => {
         await expect
             .poll(async () => readAlbum(E2E_ORIGIN, dayPath))
             .toMatchObject({ thumbnail: { path: `${dayPath}second` } });
+    });
+
+    test('types a new year on the number pad, in a dialog the keyboard leaves uncovered', async ({ page }) => {
+        await page.goto('/');
+        await page.getByRole('button', { name: 'Admin menu', exact: true }).tap();
+        await page.getByRole('button', { name: 'New Year Album' }).tap();
+
+        // The keyboard rises over the bottom half of the screen without shrinking the page
+        const dialog = page.getByRole('dialog', { name: 'New Year!' });
+        expect(await bottomOf(dialog)).toBeLessThan(await page.evaluate(() => window.innerHeight / 2));
+        await expect(dialog.getByRole('textbox')).toHaveAttribute('inputmode', 'numeric');
+
+        await page.getByRole('button', { name: 'Cancel' }).tap();
     });
 
     test('dates a new album in a dialog whose buttons sit side by side', async ({ page, year }) => {

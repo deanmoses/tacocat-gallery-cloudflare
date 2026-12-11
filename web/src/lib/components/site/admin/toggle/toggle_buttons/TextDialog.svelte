@@ -12,12 +12,14 @@
         title: string;
         initialValue: string;
         extension?: string | undefined;
+        /** The keyboard a phone shows for the field */
+        inputmode?: 'text' | 'numeric' | undefined;
         sanitizor: (n: string) => string;
         validator: (n: string) => Promise<string | undefined>;
         onNewValue: (n: string) => void;
     }
 
-    let { title, initialValue, extension = '', sanitizor, validator, onNewValue }: Props = $props();
+    let { title, initialValue, extension = '', inputmode = 'text', sanitizor, validator, onNewValue }: Props = $props();
     let dialog: { show: () => void; close: () => void } | undefined = $state();
     let textfield: HTMLInputElement | undefined = $state();
     let errorMsg: string | undefined = $state();
@@ -74,6 +76,7 @@
                 aria-label={title}
                 autocomplete="off"
                 data-1p-ignore
+                {inputmode}
                 oninput={onTextChange}
                 required
                 type="text"
