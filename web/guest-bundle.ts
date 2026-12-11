@@ -36,6 +36,7 @@ export const ADMIN_MODULES = [
     'web/src/lib/actions/selectable.ts',
     'web/src/lib/utils/selectionMaths.ts',
     'web/src/lib/utils/tagInput.ts',
+    'web/src/lib/utils/dayPicker.ts',
     'shared/src/item.ts',
     'shared/src/tags.ts',
     'node_modules/@simplewebauthn/',

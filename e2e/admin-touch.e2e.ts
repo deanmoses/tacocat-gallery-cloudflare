@@ -96,7 +96,7 @@ test.describe('an admin on a phone', () => {
             .toMatchObject({ thumbnail: { path: `${dayPath}second` } });
     });
 
-    test('names a new album in a dialog whose buttons sit side by side', async ({ page, year }) => {
+    test('dates a new album in a dialog whose buttons sit side by side', async ({ page, year }) => {
         await page.goto(`/${year}`);
         await page.getByRole('button', { name: 'Admin menu', exact: true }).tap();
         await page.getByRole('button', { name: 'New Album' }).tap();
@@ -106,7 +106,8 @@ test.describe('an admin on a phone', () => {
         await expect(confirm).toBeInViewport({ ratio: 1 });
         expect(await topOf(confirm)).toBe(await topOf(cancel));
 
-        await page.getByLabel('New Album Name').fill('03-09');
+        await page.getByLabel('Month').selectOption('3');
+        await page.getByLabel('Day').selectOption('9');
         await confirm.tap();
         await expect(page).toHaveURL(`/${year}/03-09`);
     });
