@@ -4,7 +4,8 @@
     import '#lib/styles/years.css';
     import type { LayoutProps } from './$types';
     import { handleKeyboardNavigation } from '#lib/utils/keyboard-navigation.ts';
-    import { goto } from '$app/navigation';
+    import { beforeNavigate, goto } from '$app/navigation';
+    import { updated } from '$app/state';
     import type { Album } from '#lib/models/GalleryItemInterfaces.ts';
     import { sessionStore } from '#lib/stores/SessionStore.svelte.ts';
     import { albumState } from '#lib/stores/AlbumState.svelte.ts';
@@ -16,6 +17,13 @@
     // Who is logged in, asked once per document load.
     onMount(() => {
         sessionStore.fetchUserStatus();
+    });
+
+    // A release deletes the old build's files, which a page this tab has not shown yet may need, so once SvelteKit has
+    // seen a new release (on the tab regaining focus or becoming visible, or its hourly poll) the next navigation loads
+    // the destination whole, in the new build.
+    beforeNavigate(({ willUnload, to }) => {
+        if (updated.current && !willUnload && to?.url) location.href = to.url.href;
     });
 
     /**

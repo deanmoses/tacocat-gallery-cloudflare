@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 import {
     bytesFetched,
     fetchStarted,
@@ -105,5 +105,55 @@ test.describe('a reader arriving at a day album', () => {
 
             await expect(page).toHaveURL('/2001/06-15');
         });
+    });
+});
+
+/** Someone with a tab open from before a release, whose old build's files the release deleted. */
+test.describe('a tab open across a release', () => {
+    /** Marks the page's document, so a later check can tell a navigation inside the app from a full load. */
+    async function markDocument(page: Page): Promise<void> {
+        await page.evaluate(() => {
+            document.documentElement.dataset['marked'] = '';
+        });
+    }
+
+    async function documentIsMarked(page: Page): Promise<boolean> {
+        return page.evaluate(() => document.documentElement.dataset['marked'] !== undefined);
+    }
+
+    test('loads its next page whole, in the new build, once it has seen the release', async ({ page }) => {
+        await page.goto('/2001');
+        await expect(page.getByRole('link', { name: 'Jun 15', exact: true })).toBeVisible();
+        await markDocument(page);
+
+        await test.step('a release out, seen as the tab regains focus', async () => {
+            await page.route('**/_app/version.json', async (route) =>
+                route.fulfill({ json: { version: 'a-later-release' } }),
+            );
+            const checked = page.waitForResponse('**/_app/version.json');
+            await page.evaluate(() => globalThis.dispatchEvent(new Event('focus')));
+            await checked;
+        });
+
+        const loaded = page.waitForEvent('load', { timeout: 5000 });
+        await page.getByRole('link', { name: 'Jun 15', exact: true }).click();
+        await loaded;
+
+        await expect(page).toHaveTitle(DAY_TITLE);
+        expect(await documentIsMarked(page)).toBe(false);
+    });
+
+    test('navigates inside the app while no release has come out', async ({ page }) => {
+        await page.goto('/2001');
+        await expect(page.getByRole('link', { name: 'Jun 15', exact: true })).toBeVisible();
+        await markDocument(page);
+        const checked = page.waitForResponse('**/_app/version.json');
+        await page.evaluate(() => globalThis.dispatchEvent(new Event('focus')));
+        await checked;
+
+        await page.getByRole('link', { name: 'Jun 15', exact: true }).click();
+
+        await expect(page).toHaveTitle(DAY_TITLE);
+        expect(await documentIsMarked(page)).toBe(true);
     });
 });
