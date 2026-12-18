@@ -177,6 +177,10 @@ if [ "$DOCS" = "1" ]; then
     exit 0
 fi
 
+# The typed ESLint rules read these, and git ignores them, so they can be missing or older than api/wrangler.jsonc.
+echo -n "Types: generate the Worker's from api/wrangler.jsonc... "
+check npm run --silent types --workspace api
+
 echo -n "Lint: ESLint (code, Svelte and JSON)... "
 over_files eslint --max-warnings 0 --no-warn-ignored -- '*.ts' '*.mjs' '*.js' '*.svelte' '*.json' '*.jsonc'
 

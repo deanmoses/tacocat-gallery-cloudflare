@@ -77,7 +77,6 @@ Each doc below is the one home of its subject; no other doc repeats it. Before c
 - `npm run lint:fix` fixers can change what code means; review the diff.
 - **New checks go in `scripts/lint.sh` or `scripts/test.sh`**, never only in the pre-commit hook.
 - **`main` is protected.** Every change lands through a pull request whose CI `merge-ok` check passed on a branch up to date with `main`; nobody pushes to `main`. The repository's settings are `scripts/github-setup.sh`, not the dashboard. `CONTRIBUTING.md` has the loop and the conventions.
-- **After editing `api/wrangler.jsonc`, run `npm run types --workspace api`.**
 - **Markdown** is never hard-wrapped: one line per paragraph or list item.
 - **A fact lives in one doc.** Change it there, and point to it from elsewhere rather than restating it, since two copies drift into a contradiction. Read before you change, above, names each doc's subject; this file holds only what every session needs.
 - **`docs/plans/` is the archive of plans, past, present and future.** A plan is written before its work and updated while the work runs; once built it is frozen as the record of what was decided and why, and nobody brings it up to date with the code. What the system is now belongs in `docs/Architecture.md` and the pages it links, `docs/Development.md`, `docs/Releasing.md`, `docs/Operations.md`, `docs/Observability.md`, `docs/Infrastructure.md`, `docs/Testing.md`, `CONTRIBUTING.md` and `README.md`, which are kept current.
