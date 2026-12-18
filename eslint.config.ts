@@ -266,8 +266,8 @@ function webLayer(name: string, files: string[], forbidden: Forbidden[], ignores
 
 export default defineConfig(
     includeIgnoreFile(path.resolve(import.meta.dirname, '.gitignore')),
-    // Generated: Wrangler's types and drizzle-kit's migration snapshots.
-    { ignores: ['api/worker-configuration.d.ts', 'infra/', 'api/migrations/meta/', 'package-lock.json'] },
+    // Generated: drizzle-kit's migration snapshots.
+    { ignores: ['infra/', 'api/migrations/meta/', 'package-lock.json'] },
     {
         linterOptions: {
             reportUnusedDisableDirectives: 'error',

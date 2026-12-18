@@ -5,6 +5,7 @@ api/fixtures/iphone-*.mov
 api/fixtures/IMG_*
 .claude/settings.local.json
 .claude/worktrees/
+api/worker-configuration.d.ts
 web/.svelte-kit/
 web/build/
 web/.vitest/

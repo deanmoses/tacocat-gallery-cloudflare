@@ -1,7 +1,6 @@
 # Generated
 CLAUDE.md
 AGENTS.md
-api/worker-configuration.d.ts
 api/migrations/meta/
 package-lock.json
 infra/.terraform.lock.hcl

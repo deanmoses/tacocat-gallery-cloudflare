@@ -17,7 +17,7 @@
         "test:coverage": "vitest run --coverage",
         "test:watch": "vitest",
         "types": "wrangler types --strict-vars=false",
-        "check": "wrangler types --strict-vars=false --check && tsc -p . && tsc -p src && tsc -p test && tsc -p test/stack && tsc -p test/transcoder && tsc -p scripts/debugbear-journey",
+        "check": "npm run --silent types && tsc -p . && tsc -p src && tsc -p test && tsc -p test/stack && tsc -p test/transcoder && tsc -p scripts/debugbear-journey",
         "db:generate": "drizzle-kit generate",
         "db:migrate:local": "wrangler d1 migrations apply DB --local",
         "db:migrate": "wrangler d1 migrations apply DB --remote",
@@ -25,7 +25,8 @@
         "deploy": "env -u npm_config_workspace npm run --silent --prefix ../web build && wrangler deploy",
         "deploy:production": "env -u npm_config_workspace npm run --silent --prefix ../web build && wrangler deploy --env production",
         "logs": "wrangler tail",
-        "logs:production": "wrangler tail --env production"
+        "logs:production": "wrangler tail --env production",
+        "prepare": "npm run --silent types"
     },
     "dependencies": {
         "@cloudflare/containers": "^0.3.7",

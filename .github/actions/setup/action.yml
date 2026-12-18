@@ -5,7 +5,7 @@ inputs:
     scripts:
         description: >-
             Whether `npm ci` runs the packages' install scripts, which download the Playwright browser and write
-            SvelteKit's generated types. A job that needs only the packages passes "false".
+            SvelteKit's and Wrangler's generated types. A job that needs only the packages passes "false".
         default: 'true'
 
 runs:

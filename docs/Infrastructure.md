@@ -46,7 +46,7 @@ scripts/tofu.sh force-unlock <id>
 - **Observability**: Workers Logs and Workers Issues, which a deploy from a config without them turns off.
 - **The secrets it requires**, `secrets.required`, which Wrangler refuses to run without ([Secrets](#secrets)).
 
-Every release applies it: a version upload carries the bindings and vars, `wrangler triggers deploy` the crons and domain, and `api/scripts/ship-transcoder.ts` the container's image and settings. A Durable Object lifecycle change, a new Workflow and a queue consumer's settings go out only through the plain `wrangler deploy`, as Ship what a release can't in [`Releasing.md`](Releasing.md) says. After editing the file, run `npm run types --workspace api`, which regenerates the Worker's binding types; the type check fails until it has.
+Every release applies it: a version upload carries the bindings and vars, `wrangler triggers deploy` the crons and domain, and `api/scripts/ship-transcoder.ts` the container's image and settings. A Durable Object lifecycle change, a new Workflow and a queue consumer's settings go out only through the plain `wrangler deploy`, as Ship what a release can't in [`Releasing.md`](Releasing.md) says. The Worker's binding types, `api/worker-configuration.d.ts`, are generated from the file and the installed Wrangler, and git ignores them. `npm install`, `npm run lint` and `npm run check` each regenerate them; after editing the file, run `npm run types --workspace api` for the editor to see the change sooner.
 
 ## Manual steps
 
