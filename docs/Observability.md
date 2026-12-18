@@ -34,7 +34,7 @@ Two gaps: a question over months cannot be answered from it, and the app's own f
 
 [Issues](https://developers.cloudflare.com/workers/observability/issues/) groups each Worker's uncaught exceptions, failed invocations, 5xx responses and `console.error` lines into issues, one per kind of failure. It is in beta.
 
-An issue posts to Discord the first time that failure happens, so a broken release posts once per kind of failure rather than once per request. In production it posts again when it comes back after a quiet day; on staging it does not. Each Worker's Issues tab, [production](https://dash.cloudflare.com/ed3ca575118099486baeb129959697c8/workers/services/view/production/production/issues?status=active) and [staging](https://dash.cloudflare.com/ed3ca575118099486baeb129959697c8/workers/services/view/staging/production/issues?status=active), counts every occurrence, with each one's request, logs and stack.
+An issue posts to Pushover the first time that failure happens, so a broken release posts once per kind of failure rather than once per request. In production it posts again when it comes back after a quiet day; on staging it does not. Each Worker's Issues tab, [production](https://dash.cloudflare.com/ed3ca575118099486baeb129959697c8/workers/services/view/production/production/issues?status=active) and [staging](https://dash.cloudflare.com/ed3ca575118099486baeb129959697c8/workers/services/view/staging/production/issues?status=active), counts every occurrence, with each one's request, logs and stack.
 
 ## Grafana uptime checks
 
