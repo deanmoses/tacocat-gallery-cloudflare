@@ -150,9 +150,9 @@ export async function throughBinding(
  * never enlarged.
  */
 export function resize({ size: { width, height }, crop }: ImageRequest): Resize {
-    return width !== null && height !== null
-        ? { width, height, fit: 'cover', ...(crop === null && { gravity: DEFAULT_FOCUS }) }
-        : { ...(width !== null && { width }), ...(height !== null && { height }), fit: 'scale-down' };
+    return width === null || height === null
+        ? { ...(width !== null && { width }), ...(height !== null && { height }), fit: 'scale-down' }
+        : { width, height, fit: 'cover', ...(crop === null && { gravity: DEFAULT_FOCUS }) };
 }
 
 /**
@@ -179,7 +179,7 @@ export function outputFormat(requested: string | null, size: ImageSize): OutputF
     if (asked !== undefined) {
         return asked;
     }
-    return size.width !== null && size.height !== null ? 'image/webp' : null;
+    return size.width === null || size.height === null ? null : 'image/webp';
 }
 
 /**

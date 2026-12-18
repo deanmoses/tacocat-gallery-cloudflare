@@ -171,9 +171,8 @@ class SearchStore {
     }
 
     #toThumbable(json: GalleryRecord): Thumbable {
-        if (isAlbumRecord(json)) return toAlbum(json);
-        // A match is shown away from its album, so it is captioned with the day it is from
-        return { ...toMedia(json), summary: albumTitle(parentPathOf(json.path)) };
+        // A media match is shown away from its album, so it is captioned with the day it is from
+        return isAlbumRecord(json) ? toAlbum(json) : { ...toMedia(json), summary: albumTitle(parentPathOf(json.path)) };
     }
 }
 export const searchStore: SearchStore = new SearchStore();

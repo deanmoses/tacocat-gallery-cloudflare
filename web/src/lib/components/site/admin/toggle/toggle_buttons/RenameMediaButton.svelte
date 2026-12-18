@@ -40,8 +40,7 @@
         const album = albumState.albums.get(albumPath);
         if (!album?.album) return undefined; // album not loaded, cannot check for collision
         const media = getMedia(album.album, newMediaPath);
-        if (media) return 'file already exists';
-        return undefined; // name is valid
+        return media ? 'file already exists' : undefined;
     }
 </script>
 

@@ -204,7 +204,7 @@ export function titleOf(name: string): string {
 }
 
 /** A caption from a static page, which is HTML as the page held it, with its runs of white space made one space. */
-function captionOf(caption: string | undefined): string | null {
-    const text = (caption ?? '').replaceAll(/\s+/gv, ' ').trim();
+function captionOf(caption = ''): string | null {
+    const text = caption.replaceAll(/\s+/gv, ' ').trim();
     return text === '' || text === '$comment' ? null : text;
 }

@@ -366,6 +366,9 @@ export default defineConfig(
             // to satisfy the interface. Naming a deprecated member to implement it is not using it. The rule matches
             // the whole type, and dump() is the only deprecated member D1Database has.
             '@typescript-eslint/no-deprecated': ['error', { allow: ['D1Database'] }],
+            // Cloudflare's types declare what the runtime hands out, such as D1Database and WorkflowInstance, as classes
+            // that code cannot construct, so a wrapper or a fake of one can only be an object of the same shape.
+            '@typescript-eslint/no-unsafe-class-instance-assignment': 'off',
         },
     },
     {

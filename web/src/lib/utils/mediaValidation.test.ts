@@ -57,7 +57,7 @@ describe('mediaValidation', () => {
         // handed, so the stub can name the URL after it and let FakeImage
         // decide the outcome from that name
         vi.spyOn(URL, 'createObjectURL').mockImplementation((file) => {
-            if (!(file instanceof File)) throw new Error('Expected a File');
+            if (!(file instanceof File)) throw new TypeError('Expected a File');
             const url = `blob:${file.name}`;
             createdUrls.push(url);
             return url;

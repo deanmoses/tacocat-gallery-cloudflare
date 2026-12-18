@@ -18,7 +18,7 @@ export const load = (({ params, url }): { returnPath: string; query: SearchQuery
 }) satisfies PageLoad;
 
 function toInt(value: string | null): number | undefined {
-    return value !== null && value !== '' ? Math.trunc(Number(value)) : undefined;
+    return value === null || value === '' ? undefined : Math.trunc(Number(value));
 }
 
 function toBool(value: string | null): boolean {
