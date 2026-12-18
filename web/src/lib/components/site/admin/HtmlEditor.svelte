@@ -55,13 +55,8 @@
                                     // User cancelled - do nothing
                                     return;
                                 }
-                                if (url === '') {
-                                    // User cleared the URL - remove the link
-                                    quillInstance.format('link', false);
-                                } else {
-                                    // Apply the (new or updated) link
-                                    quillInstance.format('link', url);
-                                }
+                                // Clearing the URL removes the link
+                                quillInstance.format('link', url === '' ? false : url);
                             } else {
                                 // No link and value is false - shouldn't normally happen
                                 quillInstance.format('link', false);

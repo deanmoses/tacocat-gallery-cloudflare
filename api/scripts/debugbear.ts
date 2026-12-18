@@ -82,8 +82,8 @@ interface Run {
 
 const apiKey = await readApiKey();
 
-const [command, ...options] = process.argv.slice(2);
-switch (command ?? '') {
+const [command = '', ...options] = process.argv.slice(2);
+switch (command) {
     case 'run': {
         await runAll();
         break;

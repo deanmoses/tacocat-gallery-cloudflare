@@ -250,11 +250,12 @@ describe('renaming a day album', () => {
     it('moves the album and everything in it, keeping every thumbnail, in one batch', async () => {
         const response = await write('POST', '/api/album-rename/1990/06-15/', { newName: '07-04' });
         const [cookie = ''] = (response.headers.get('set-cookie') ?? '').split(';', 1);
-        const [renamed, year, old] = await Promise.all([
-            parseExactly(await callAsAdmin('/api/album/1990/07-04/', { headers: { cookie } }), parseAlbum),
+        const [renamedResponse, year, old] = await Promise.all([
+            callAsAdmin('/api/album/1990/07-04/', { headers: { cookie } }),
             albumAsAdmin('/1990/'),
             call('/api/album/1990/06-15/'),
         ]);
+        const renamed = await parseExactly(renamedResponse, parseAlbum);
         await old.body?.cancel();
 
         expect(response.status).toBe(204);

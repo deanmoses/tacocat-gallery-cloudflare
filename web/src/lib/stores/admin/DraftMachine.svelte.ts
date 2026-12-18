@@ -202,31 +202,31 @@ class DraftMachine {
         if (!draft.path || !draft.content) {
             console.error(`Error saving [${draft.path}]: nothing to save!`);
             this.#saveError();
-        } else {
-            console.log(`Saving draft [${draft.path}]:`, draft.content);
-            this.#saveStart();
-            try {
-                const response = isMediaPath(draft.path)
-                    ? await callApi(API.updateMedia, draft.path, draft.content)
-                    : await callApi(API.updateAlbum, draft.path, draft.content);
-                if (!response.ok) {
-                    throw new Error(await failureMessage(response));
-                }
-            } catch (error) {
-                console.error(`Error saving [${draft.path}]: ${String(error)}`);
-                this.#saveError(error instanceof Error ? error.message : 'Error saving');
-                return;
-            }
-
-            this.#saveSuccess(draft);
-
-            // Clear the saved status after a while
-            console.log('DraftStore: before save clear timeout');
-            setTimeout(() => {
-                console.log('DraftStore: save clear timed out');
-                this.#clearSaveSuccess();
-            }, 4000);
+            return;
         }
+        console.log(`Saving draft [${draft.path}]:`, draft.content);
+        this.#saveStart();
+        try {
+            const response = isMediaPath(draft.path)
+                ? await callApi(API.updateMedia, draft.path, draft.content)
+                : await callApi(API.updateAlbum, draft.path, draft.content);
+            if (!response.ok) {
+                throw new Error(await failureMessage(response));
+            }
+        } catch (error) {
+            console.error(`Error saving [${draft.path}]: ${String(error)}`);
+            this.#saveError(error instanceof Error ? error.message : 'Error saving');
+            return;
+        }
+
+        this.#saveSuccess(draft);
+
+        // Clear the saved status after a while
+        console.log('DraftStore: before save clear timeout');
+        setTimeout(() => {
+            console.log('DraftStore: save clear timed out');
+            this.#clearSaveSuccess();
+        }, 4000);
     }
 }
 export const draftMachine = new DraftMachine();
