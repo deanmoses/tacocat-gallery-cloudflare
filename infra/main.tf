@@ -8,32 +8,42 @@ locals {
   }
 }
 
-# Archive crawlers, the Internet Archive's above all, are not among the AI bots Cloudflare blocks, and a page in an
-# archive is on the public web whatever its noindex says. The category is Cloudflare's list of verified archivers; the
-# user agents catch the Internet Archive's own crawlers when a request is not verified as theirs.
+# Cloudflare lets every bot it has verified through unless told otherwise, and its AI policies turn away only the AI
+# ones. A crawler reading the whole gallery has every image it asks for that nobody has yet made and billed, so the rule
+# blocks all of them, whatever Cloudflare files them under, but two categories: monitoring, which the uptime checks are
+# in, and search engines, which have to read a page to see its noindex.
+#
+# A page in an archive is on the public web whatever its noindex says, so the user agents catch the Internet Archive's
+# own crawlers when a request is not verified as theirs.
 #
 # The rule names the gallery's hostnames because a zone's rules apply to every hostname proxied in it, and whether to
-# keep archives off the rest of tacocat.com is not the gallery's to decide.
+# keep bots off the rest of tacocat.com is not the gallery's to decide.
 #
 # AI Crawl Control's per-crawler switches write their rule into this same ruleset, so one set in the dashboard shows
 # up here as a change to revert: block a crawler by adding it to the expression.
 locals {
-  archiver_block_hosts = {
+  bot_block_hosts = {
     tacocat = { zone_id = cloudflare_zone.tacocat.id, hosts = ["pix.tacocat.com", "staging-pix.tacocat.com", "album.tacocat.com", "staging-album.tacocat.com"] }
   }
+  allowed_bot_categories = ["Monitoring & Analytics", "Search Engine Crawler"]
 }
 
-resource "cloudflare_ruleset" "block_archivers" {
-  for_each = local.archiver_block_hosts
+resource "cloudflare_ruleset" "block_bots" {
+  for_each = local.bot_block_hosts
   zone_id  = each.value.zone_id
   name     = "default"
   kind     = "zone"
   phase    = "http_request_firewall_custom"
   rules = [{
-    description = "Block archive crawlers"
+    description = "Block bots"
     action      = "block"
-    expression  = "(http.host in {${join(" ", formatlist("\"%s\"", each.value.hosts))}}) and ((cf.verified_bot_category eq \"Archiver\") or (lower(http.user_agent) contains \"archive.org_bot\") or (lower(http.user_agent) contains \"ia_archiver\"))"
+    expression  = "(http.host in {${join(" ", formatlist("\"%s\"", each.value.hosts))}}) and ((cf.client.bot and not cf.verified_bot_category in {${join(" ", formatlist("\"%s\"", local.allowed_bot_categories))}}) or (lower(http.user_agent) contains \"archive.org_bot\") or (lower(http.user_agent) contains \"ia_archiver\"))"
   }]
+}
+
+moved {
+  from = cloudflare_ruleset.block_archivers
+  to   = cloudflare_ruleset.block_bots
 }
 
 module "environment" {
