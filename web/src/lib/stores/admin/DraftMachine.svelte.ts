@@ -108,7 +108,7 @@ class DraftMachine {
      * Throw away all draft edits; reset the store
      */
     cancel(): void {
-        console.log('canceling draft:', $state.snapshot(this.#draft));
+        console.log('canceling draft:', JSON.stringify(this.#draft));
         this.#draft = { ...initialState, content: {} };
     }
 
