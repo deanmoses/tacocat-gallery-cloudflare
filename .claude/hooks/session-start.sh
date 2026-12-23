@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Prepare a Claude Code on the web session: select the Node version .nvmrc pins, install dependencies, then the lint's
-# system tools, which the cloud image lacks and a developer's machine has.
+# Prepare a Claude Code session. On a developer's machine that is scripts/worktree-setup.sh, for a session that starts
+# in a new worktree. On the web it is the rest of this file: select the Node version .nvmrc pins, install dependencies,
+# then the lint's system tools, which the cloud image lacks and a developer's machine has.
 #
 # The Node version is the point. package.json sets engines.node to >=26.13.0 <27 and .npmrc makes that strict, so on
 # the older Node the cloud image ships `npm install` refuses to run at all. Forcing it through would do quiet damage:
@@ -37,10 +38,42 @@ step_done() {
     echo "[session-start] ${current_step} elapsed=$((SECONDS - step_t0))s"
 }
 
-# A developer on their own machine manages their own Node; this is only for the cloud image, whose default is the one
-# that cannot run the project.
+# A developer on their own machine manages their own Node; the rest of this is only for the cloud image, whose default
+# is the one that cannot run the project. What a session there may lack is a worktree's install, since the desktop app
+# starts each session in a new worktree: some seconds the first time, and nothing after.
+#
+# The worktree is where the session works, which Claude Code passes on stdin: for a session in a worktree it runs this
+# file from the main checkout, and CLAUDE_PROJECT_DIR names that. A worktree with no install is set up however the
+# session began. One whose install is older than the lockfile is installed again only as a session starts, since that
+# replaces node_modules, which a session resumed or compacted may have a test or a server running from.
 if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
-    echo "Not a remote session, leaving Node and dependencies alone."
+    if [ -t 0 ]; then
+        echo "Not started by Claude Code, which says on stdin where the session works: nothing to set up."
+        exit 0
+    fi
+    step_start "worktree-setup"
+    session=$(cat)
+    # The source, then the folder, a line each. Without them nothing is set up, and a session that says nothing of it
+    # goes on to test against the main checkout's packages.
+    if ! fields=$(node -e '
+        const { source, cwd } = JSON.parse(process.argv[1]);
+        if (typeof source !== "string" || typeof cwd !== "string") process.exit(1);
+        console.log(source + "\n" + cwd);' "$session" 2>/dev/null); then
+        echo "[session-start] cannot read where the session works, for want of node or of Claude Code's input:" \
+            "run scripts/worktree-setup.sh in the worktree" >&2
+        exit 1
+    fi
+    {
+        read -r session_source
+        read -r session_cwd
+    } <<<"$fields"
+    setup="$PWD/scripts/worktree-setup.sh"
+    if worktree=$(git -C "$session_cwd" rev-parse --show-toplevel 2>/dev/null); then
+        if [ "$session_source" = "startup" ] || [ ! -f "$worktree/node_modules/.package-lock.json" ]; then
+            (cd "$worktree" && "$setup" --if-new)
+        fi
+    fi
+    step_done
     exit 0
 fi
 

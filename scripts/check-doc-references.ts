@@ -12,7 +12,7 @@
 // Usage: node scripts/check-doc-references.ts
 
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { lstatSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import * as valibot from 'valibot';
@@ -225,9 +225,15 @@ for (const doc of docs) {
     }
 }
 
+/** Whether a path is a symbolic link, as a worktree's api/.dev.vars is, to the main checkout's. */
+function isLink(repoPath: string): boolean {
+    return lstatSync(path.join(ROOT, withoutSlash(repoPath)), { throwIfNoEntry: false })?.isSymbolicLink() ?? false;
+}
+
 /**
  * The paths git ignores, which are ones a machine makes, such as api/.dev.vars or web/build. Each is asked about as a
- * directory too, since a rule such as `playwright-report/` matches only a path ending in a slash.
+ * directory too, since a rule such as `playwright-report/` matches only a path ending in a slash; a link is not, since
+ * git refuses to look beyond one and fails the whole query.
  */
 function gitIgnored(paths: readonly string[]): Set<string> {
     if (paths.length === 0) {
@@ -237,7 +243,9 @@ function gitIgnored(paths: readonly string[]): Set<string> {
         const output = execFileSync('git', ['check-ignore', '--no-index', '--stdin'], {
             cwd: ROOT,
             encoding: 'utf8',
-            input: paths.flatMap((repoPath) => [repoPath, `${withoutSlash(repoPath)}/`]).join('\n'),
+            input: paths
+                .flatMap((repoPath) => (isLink(repoPath) ? [repoPath] : [repoPath, `${withoutSlash(repoPath)}/`]))
+                .join('\n'),
         });
         return new Set(output.split('\n').filter(Boolean).map(withoutSlash));
     } catch (error) {

@@ -18,6 +18,8 @@ npx wrangler auth activate tacocat .
 
 ## Getting started
 
+A git worktree of a checkout that is set up needs only `scripts/worktree-setup.sh` (Worktrees in `docs/Development.md`).
+
 ### Install
 
 ```bash

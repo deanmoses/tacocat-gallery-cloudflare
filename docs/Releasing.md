@@ -8,6 +8,13 @@ How a change reaches readers, what to do when the pipeline isn't enough, and how
 - What a hostname is running: Is production okay? in [`Observability.md`](Observability.md). The repository's Environments panel lists what is on each environment, every pull request shows when its commits reached them, and the Actions tab has each release's log.
 - The undo is the `wrangler rollback` command the release prints at its end, safe as long as the migrations were additive.
 
+## Staging is shared
+
+Staging is one Worker and one database, and every open pull request releases to it, so it runs whichever branch was pushed last, and `main` again after each merge. With more than one branch in flight:
+
+- **Before judging a change on staging, check that staging is running it:** `curl -s https://staging-pix.tacocat.com/api/health` answers with the tag of the commit it was built from, which should be the branch's newest. If it is another's, release this one again with Actions > Deploy > Run workflow on the branch, or `scripts/release.sh staging` from its worktree.
+- **One branch with a migration at a time.** Each push applies its branch's migrations to the one database and nothing takes them out again, so every other branch's Worker then runs on a schema `main` does not have. Before pushing a migration, see that no other open pull request holds one: `gh pr diff <number> --name-only` for each that `gh pr list` shows. Fix staging's database in `docs/Operations.md` puts it right afterwards.
+
 ## Runbooks
 
 ### Release by hand

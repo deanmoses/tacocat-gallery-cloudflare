@@ -15,6 +15,20 @@ What local development gets wrong, all of it the local Images binding or the pla
 
 `api/.dev.vars`, gitignored, holds what a developer's machine needs and nothing else reads: the Worker's three secrets and `UPLOAD_MODE=local` for `wrangler dev` (Getting started in `README.md`), `CLOUDFLARE_TERRAFORM_API_TOKEN` for `scripts/tofu.sh` and so for `scripts/secrets.sh`, `SESSION_SECRET_STAGING` and `SESSION_SECRET_PRODUCTION` for `scripts/secrets.sh staging` and `production`, and `DEBUGBEAR_API_KEY` for the browser runs.
 
+## Worktrees
+
+Each change is made in a git worktree of its own under `.claude/worktrees/`, so sessions working at once never share a working tree. The main checkout stays on `main` with no changes of its own: never switch its branch, stash or commit there, nor in any worktree but the session's own.
+
+**Keep the main checkout current** with `git pull --ff-only` after a merge, since every worktree leans on it. A session in a worktree runs Claude Code's hooks, and the scripts they call, as the main checkout has them. A worktree the desktop app made has its `core.hooksPath` set to the main checkout's `.husky/`, so a commit there runs the git hooks as the main checkout has them. And a new worktree copies the main checkout's local gallery.
+
+The desktop app makes a worktree for each session; a session that starts in the main checkout moves into one before changing anything (the `/branch` skill). `scripts/worktree-setup.sh` then gives it what git does not: its own `node_modules`, a link to the main checkout's `api/.dev.vars`, and a copy of its local database and buckets, migrated to the branch. The session hook, `.claude/hooks/session-start.sh`, runs it as a session starts in a worktree that lacks them, which takes about ten seconds while npm's cache has the packages.
+
+- **Until it has run, a worktree uses the main checkout's packages**, which Node finds in the parent folder, and with them the main checkout's `shared/`. Tests then run against code the branch does not hold, and say nothing of it.
+- **`api/.dev.vars` is one file for every checkout**, linked and never copied, so a secret rotated from any of them (`docs/Operations.md`) is the one the next upload sends.
+- **Every checkout serves on 8787 and 5173,** so one runs the dev server at a time, and the desktop app's preview likewise.
+- **`npm test` can run in several at once:** the e2e site takes a port from the checkout's path (`e2e/gallery.ts`).
+- **The desktop app removes a session's worktree when the session is archived.** What it leaves is the local branch, which `scripts/clean-branches.sh` deletes once its work has reached `main`. A hook runs it as a session starts; `--dry-run` says what it would delete.
+
 ## The code
 
 The layers, `shared/` and the endpoint table are The code in `docs/Architecture.md`. Things a fresh session would otherwise find out the hard way:
@@ -66,7 +80,7 @@ How the app's code is written, the stores, the album cache and the components, i
 
 ## Claude Code on the web
 
-A cloud session starts in a container that has only this repository, an older Node than `.nvmrc` pins and none of the lint's system tools, so `.claude/hooks/session-start.sh` prepares it: Node from `.nvmrc` through nvm, `npm install`, and the lint tools through `scripts/install-lint-tools.sh` plus shellcheck from apt. It runs only when `CLAUDE_CODE_REMOTE` is set, takes about a minute on a cold image, and its `[session-start]` lines in the session banner say how long each step took and which one failed if one did.
+A cloud session starts in a container that has only this repository, an older Node than `.nvmrc` pins and none of the lint's system tools, so `.claude/hooks/session-start.sh`, which on a developer's machine only sets up a new worktree, prepares it: Node from `.nvmrc` through nvm, `npm install`, and the lint tools through `scripts/install-lint-tools.sh` plus shellcheck from apt. That part runs only when `CLAUDE_CODE_REMOTE` is set, takes about a minute on a cold image, and its `[session-start]` lines in the session banner say how long each step took and which one failed if one did.
 
 What a session can reach is set in the cloud environment (the environment menu in the session's title bar, then Edit), not in the repo:
 

@@ -68,7 +68,7 @@ api/scripts/invite.sh <user> --env production
 
 prints a one-time invite link for that environment's Worker; `--env staging` for staging, `--local` for `npm run dev --workspace api`. The name has to be in the `user` table, which no screen edits: a migration seeds it (`api/migrations/*_seed_users.sql`), so adding a user is another migration, and every environment gets the same users. To check the whole flow without a browser, run `node api/scripts/passkey-selftest.ts "$(api/scripts/invite.sh moses --local)"` against `npm run dev --workspace api`.
 
-**To log everyone out**, or end a stolen session, rotate `SESSION_SECRET`: a session cannot be revoked on its own. Removing an admin means deleting their passkeys and rotating it. The secret is `SESSION_SECRET_<ENVIRONMENT>` in `api/.dev.vars`; replace it with `openssl rand -hex 32` and run `scripts/secrets.sh <environment>`, which uploads it with the R2 pair.
+**To log everyone out**, or end a stolen session, rotate `SESSION_SECRET`: a session cannot be revoked on its own. Removing an admin means deleting their passkeys and rotating it. The secret is `SESSION_SECRET_<ENVIRONMENT>` in `api/.dev.vars`, edited in the main checkout, since a worktree's is a link to that file and an editor that saves by renaming would leave the worktree a copy of its own; replace it with `openssl rand -hex 32` and run `scripts/secrets.sh <environment>`, which uploads it with the R2 pair.
 
 ## Rotate a signing token
 

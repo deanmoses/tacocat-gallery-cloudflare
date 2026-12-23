@@ -87,10 +87,11 @@ Each doc below is the one home of its subject; no other doc repeats it. Before c
 
 ## Working here
 
+- **Work in a worktree**, never in the main checkout, which stays on `main` and clean. The desktop app starts each session in one and the session hook sets it up; anywhere else, make one first (Worktrees in `docs/Development.md`).
 - **The pre-commit hook** runs the suites the staged files touch and takes about 40 seconds, so commit once, when the change is green.
 - **Local dev is not the edge.** Images are made by the local Images binding, which cannot decode HEIC and ignores EXIF orientation and the encoding options, so judge thumbnails, GIFs and phone photos on staging. Video needs Docker, and uploads complete only with `UPLOAD_MODE=local` (Local development in `docs/Development.md`).
 - **Staging is the default.** A Wrangler command without `--env production` touches staging, and so do the tests and `wrangler dev` (`docs/Operations.md`).
-- **Pushing deploys.** A push to a pull request branch releases it to staging and a merge releases production (`docs/Releasing.md`). So push when the branch is worth looking at on staging, never to park work, and say what went out; Is production okay? in `docs/Observability.md` says how to see what is running.
+- **Pushing deploys.** A push to a pull request branch releases it to staging and a merge releases production (`docs/Releasing.md`). So push when the branch is worth looking at on staging, never to park work, and say what went out. Other sessions push to the same staging, so check it runs your commit before judging anything there (Staging is shared in `docs/Releasing.md`); Is production okay? in `docs/Observability.md` says how to see what is running.
 - **Logs** are Workers Logs, a week of every request, through the Cloudflare API MCP (Workers Logs in `docs/Observability.md`).
 
 ## Rules
