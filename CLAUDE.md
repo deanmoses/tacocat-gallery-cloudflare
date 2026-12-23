@@ -110,5 +110,5 @@ The account is on Workers Paid ($5/month). Don't do anything likely to cost more
 
 ## Custom Skills
 
-Use this project's `/branch`, `/commit` and `/pr` skills via the Skill tool rather than running git or gh by hand.
+Use this project's `/branch`, `/commit` and `/pr` skills via the Skill tool rather than running git or gh by hand, and its `/bump` skill to update dependencies.
 
