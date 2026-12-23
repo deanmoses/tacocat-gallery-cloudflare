@@ -13,7 +13,7 @@ Everything routine lands in one pull request. Everything big or debatable become
 
 If the question was only what is outdated, do this step without making a branch, report it, and offer the rest.
 
-Run `git fetch origin` and branch from `origin/main` as `chore/bump-<yyyy-mm-dd>`, the name a later run finds this sweep by. Run the lookups in parallel.
+Run `git fetch origin` and branch from `origin/main` as `chore/bump-<yyyy-mm-dd>`, the name a later run finds this sweep by. If a `chore/bump-` pull request is still open, stop and ask Moses whether to merge it, or close it and start over, since two sweeps would conflict in the lockfile. Run the lookups in parallel.
 
 Skip any version published less than 7 days ago, unless it fixes a vulnerability that affects us. For npm that means **every `npm` or `npx` command that can fetch a package or change the lockfile carries `--min-release-age=7`**, through every step here, `npm dedupe`, `npm update` and `npm install <package>` included. One command without it can undo the cooldown, and a later one with it will not put that right.
 
@@ -63,7 +63,7 @@ Commit it to the main pull request when all of these hold:
 - It is clearly better: it deletes code, a workaround or a dependency, or it moves us to what the package's docs now recommend. A change a bump cannot work without passes this one automatically.
 - It touches 5 files or fewer, tests included and lockfiles and generated files not. A mechanical change may touch any number, if the whole diff is one repeated pattern.
 - Visitors and admins would not notice it.
-- Tests cover the code it touches, or you add one that does. If no test can, propose it.
+- Tests cover the behavior it touches, or you add one first (Test before you change, below). If no test can, propose it.
 - It is on neither list below.
 
 For example:
@@ -97,11 +97,29 @@ When a bump cannot work without a change on this list, hold the bump back and pr
 
 Don't adopt a feature just because it is new. If nothing here gets simpler, say nothing about it.
 
-## 4. Commit
+## 4. Test before you change
 
-1. **The plain bumps**, in one commit: every bump that needs no change to code or config. Passing tests is not enough to be here; the release notes must also show nothing that affects us.
-2. **Each bump that needs a change**, one commit each, with the change it needs. Packages that only work together share one.
-3. **Each feature adopted**, one commit each, after the bumps, with a body that says what got better.
+A test written after a change only shows that the new version agrees with itself. So when a bump or a feature touches behavior we rely on, its release notes say that behavior may differ, and our tests would not notice, write the test first:
+
+1. Write it against the old version, and see it pass.
+2. See that it can fail: break the code it covers for a moment, then put the code back.
+3. Commit it on its own, before the bump, so it stays if the bump is reverted.
+4. Make the change and run the same test unedited. If the test has to change to pass, behavior changed, so propose the bump.
+
+A change meant to alter behavior, such as one that fixes a bug, runs the other way: its test fails before the change and passes after.
+
+This is not for tools that check or format the code, such as ESLint and Prettier, since running them is the test. Nor is it for what a test here cannot judge, such as how a video looks or what a real phone does: propose those, with a before and after to compare.
+
+If you write a throwaway script to decide whether to trust a bump, keep the cases that matter as a test.
+
+## 5. Commit
+
+Before the first commit, run `npm run quality` with every plain bump in place. The pre-commit hook does not build the app or run the end-to-end tests, so only this catches a bump that breaks either.
+
+1. **The tests written first**, if any, on the old versions.
+2. **The plain bumps**, in one commit: every bump that needs no change to code or config. Passing tests is not enough to be here; the release notes must also show nothing that affects us.
+3. **Each bump that needs a change**, one commit each, with the change it needs. Packages that only work together share one.
+4. **Each feature adopted**, one commit each, after the bumps, with a body that says what got better.
 
 Every commit passes the pre-commit hook on its own, so any one can be reverted. The hook runs every unit test when `package-lock.json` is staged, so these commits are slower than most. Use the `/commit` skill.
 
@@ -116,18 +134,19 @@ How each kind moves:
 
     Finish the plain bumps with `npm audit fix --min-release-age=7`, in the same commit, never with `--force`. If it reports a fix blocked for being too new, and the vulnerability affects us, exempt that package alone with `--min-release-age-exclude`.
 
+- **Stepping one package back**: restore `package-lock.json` from `origin/main`, set the older version in `package.json`, and install again. Installing the older version over the new lockfile can leave two copies of the package, which `npm ls <package>` shows.
 - **An unmet peer dependency** holds a bump back. Never get past one with `--force`, `--legacy-peer-deps` or `overrides`.
 - **GitHub Actions**: the full commit id, with the version as its comment.
 - **Lint tools**: the version and checksum together. Tell Moses the `brew upgrade` that brings the local ones level.
-- **Providers**: `init -upgrade` takes the newest release of both providers whatever its age, so run it only when both are at least 7 days old. Run `scripts/tofu.sh init -upgrade`, then `scripts/tofu.sh plan`, and take the bump only if the plan is empty. Otherwise restore `infra/.terraform.lock.hcl` with git and hold the providers back. Hold them back too, and say so, when the AWS CLI is signed out or `api/.dev.vars` has no OpenTofu token.
-- **The transcoder's image**: build it in local Docker (the command is under Spending in `CLAUDE.md`) and, before committing, encode `api/fixtures/old-camera.avi` in it with the ffmpeg arguments `api/transcoder/server.ts` uses. Never test on a deployed instance.
+- **Providers**: `init -upgrade` takes the newest release of both providers whatever its age, so run it only when both are at least 7 days old. Run `scripts/tofu.sh init -upgrade`, then `scripts/tofu.sh plan`, and take the bump only if the plan is empty. Otherwise restore `infra/.terraform.lock.hcl` with git and hold the providers back. Hold them back too, and say so, when the AWS CLI is signed out or `api/.dev.vars` has no OpenTofu token. A git worktree has no `api/.dev.vars`, since git ignores it: never copy it in, and tell Moses the providers need a run from the main checkout.
+- **The transcoder's image**: build it in local Docker (the command is under Spending in `CLAUDE.md`) and, before committing, encode `api/fixtures/old-camera.avi` through the image's own server, so that the arguments are the real ones. It takes a POST of `{ src, mp4Put, posterPut }`, three URLs that a throwaway server on the Mac can answer, which the container reaches at `host.docker.internal`. If Docker is not running, hold the image back and say so. Never test on a deployed instance.
 - **`compatibility_date`**: list every flag that turns on by default between the two dates, and check each against our code.
 
 Update any doc that states something a bump changed.
 
-## 5. Check and open the pull request
+## 6. Check and open the pull request
 
-Run `npm run quality` once at the end, over the whole branch. If it fails, find the commit that broke it. Nothing is pushed yet, so rewrite that commit: with the fix, if it belongs under Take it, and otherwise without the package, which goes under Held back. Never push a branch that fails.
+If you committed anything after the plain bumps, run `npm run quality` again over the whole branch. If it fails, find the commit that broke it. Nothing is pushed yet, so rewrite that commit: note the ids of the ones after it, `git reset --hard` to the one before it, commit it again, then `git cherry-pick` the rest. Commit it with the fix, if that belongs under Take it, and otherwise without the package, which goes under Held back. Where the lockfile conflicts, keep the `package.json` changes and install again. Never push a branch that fails.
 
 Push once, since every push releases to staging, then use the `/pr` skill. The build fails if a bump brings in syntax iOS 15.6 cannot run, but it misses iterator helpers inside a dependency (The browser floor in `docs/Development.md`). After a major of Svelte, SvelteKit or Vite, ask Moses to open staging on a real old phone.
 
@@ -141,7 +160,7 @@ Title it `chore(deps): bump dependencies <yyyy-mm-dd>`. The description says:
 - **Proposed**: a task list of each change from the Propose list, most valuable first, with enough to resume from: the package and version, a link to the feature's docs, the files here it would change, and what gets better.
 - **Dependabot**: which of its open pull requests this one replaces, and which majors stay open.
 
-## 6. Build the proposals
+## 7. Build the proposals
 
 Stop after the main pull request. The proposals wait until it has merged, because they are the riskiest changes and only a pull request into `main` gets CI and a staging release.
 
