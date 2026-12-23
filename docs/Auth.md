@@ -15,5 +15,5 @@ The site is hidden from the internet. It stays out of search engines and AI trai
 
 - Every response says `noindex` and refuses AI training; the media routes also refuse being embedded by other sites.
 - `robots.txt` lets search engines in so they see the `noindex`; Cloudflare's zone settings add its list of AI crawlers to it and turn those crawlers away.
-- A firewall rule in `infra/main.tf` blocks every other bot on Cloudflare's verified list except uptime monitors, link preview bots included. A bot that passes for a browser gets through.
+- A firewall rule in `infra/main.tf` blocks the other bots Cloudflare has verified, except uptime monitors.
 - Two places answer requests, so the headers are set twice: `api/src/http/headers.ts` for the Worker and `web/static/_headers` for the app's files. A test holds the two copies together.

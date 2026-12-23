@@ -8,13 +8,9 @@ locals {
   }
 }
 
-# Cloudflare lets every bot it has verified through unless told otherwise, and its AI policies turn away only the AI
-# ones. A crawler reading the whole gallery has every image it asks for that nobody has yet made and billed, so the rule
-# blocks all of them, whatever Cloudflare files them under, but two categories: monitoring, which the uptime checks are
-# in, and search engines, which have to read a page to see its noindex.
-#
-# A page in an archive is on the public web whatever its noindex says, so the user agents catch the Internet Archive's
-# own crawlers when a request is not verified as theirs.
+# Cloudflare lets the bots it has verified through by default, and one crawling the gallery runs up image
+# transformations. Monitoring is allowed for the uptime checks, and search engines so that they see the noindex. The
+# user agents catch the Internet Archive's crawlers when Cloudflare has not verified them.
 #
 # The rule names the gallery's hostnames because a zone's rules apply to every hostname proxied in it, and whether to
 # keep bots off the rest of tacocat.com is not the gallery's to decide.
