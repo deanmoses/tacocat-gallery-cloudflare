@@ -43,4 +43,20 @@ describe('GET /api/health', () => {
             );
         },
     );
+
+    // Whether a throw that is no Error reaches the app's error handler is up to Hono, and its version 4 let one escape
+    // the Worker, with no log line of ours and no site headers on the answer.
+    it('fails the same way when what a binding throws is no Error, logging what it was', async () => {
+        vi.spyOn(env.ORIGINALS, 'head').mockRejectedValue('bucket unreachable');
+        const logged = vi.spyOn(console, 'error').mockReturnValue();
+
+        const response = await call('/api/health');
+
+        expect(response.status).toBe(500);
+        expect(response.headers.get('x-worker-colo')).not.toBeNull();
+        await expect(response.json()).resolves.toStrictEqual({ errorMessage: 'Server Error' });
+        expect(logged).toHaveBeenCalledWith(
+            expect.objectContaining({ event: 'server_exception', cause: 'bucket unreachable' }),
+        );
+    });
 });
