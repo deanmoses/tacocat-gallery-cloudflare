@@ -12,14 +12,14 @@ locals {
 # transformations. Monitoring is allowed for the uptime checks, and search engines so that they see the noindex. The
 # user agents catch the Internet Archive's crawlers when Cloudflare has not verified them.
 #
-# The rule names the gallery's hostnames because a zone's rules apply to every hostname proxied in it, and whether to
+# The rules name the gallery's hostnames because a zone's rules apply to every hostname proxied in it, and whether to
 # keep bots off the rest of tacocat.com is not the gallery's to decide.
 #
 # AI Crawl Control's per-crawler switches write their rule into this same ruleset, so one set in the dashboard shows
-# up here as a change to revert: block a crawler by adding it to the expression.
+# up here as a change to revert: block a crawler by adding it to the first rule.
 locals {
   bot_block_hosts = {
-    tacocat = { zone_id = cloudflare_zone.tacocat.id, hosts = ["pix.tacocat.com", "staging-pix.tacocat.com", "album.tacocat.com", "staging-album.tacocat.com"] }
+    tacocat = { zone_id = cloudflare_zone.tacocat.id, hosts = join(" ", formatlist("\"%s\"", ["pix.tacocat.com", "staging-pix.tacocat.com", "album.tacocat.com", "staging-album.tacocat.com"])) }
   }
   allowed_bot_categories = ["Monitoring & Analytics", "Search Engine Crawler"]
 }
@@ -30,16 +30,21 @@ resource "cloudflare_ruleset" "block_bots" {
   name     = "default"
   kind     = "zone"
   phase    = "http_request_firewall_custom"
-  rules = [{
-    description = "Block bots"
-    action      = "block"
-    expression  = "(http.host in {${join(" ", formatlist("\"%s\"", each.value.hosts))}}) and ((cf.client.bot and not cf.verified_bot_category in {${join(" ", formatlist("\"%s\"", local.allowed_bot_categories))}}) or (lower(http.user_agent) contains \"archive.org_bot\") or (lower(http.user_agent) contains \"ia_archiver\"))"
-  }]
-}
-
-moved {
-  from = cloudflare_ruleset.block_archivers
-  to   = cloudflare_ruleset.block_bots
+  rules = [
+    {
+      description = "Block bots"
+      action      = "block"
+      expression  = "(http.host in {${each.value.hosts}}) and ((cf.client.bot and not cf.verified_bot_category in {${join(" ", formatlist("\"%s\"", local.allowed_bot_categories))}}) or (lower(http.user_agent) contains \"archive.org_bot\") or (lower(http.user_agent) contains \"ia_archiver\"))"
+    },
+    {
+      # Chrome sends Sec-Fetch-Mode with every request it makes over HTTPS, so one without it is a scraper passing for
+      # Chrome. Safari before 16.4 sends none either, but does not claim to be Chrome. Verified bots are the rule above's
+      # to judge: Googlebot names Chrome in its user agent.
+      description = "Block scrapers posing as Chrome"
+      action      = "block"
+      expression  = "(http.host in {${each.value.hosts}}) and ssl and (http.user_agent contains \"Chrome/\") and not cf.client.bot and not any(lower(http.request.headers.names[*])[*] eq \"sec-fetch-mode\")"
+    },
+  ]
 }
 
 module "environment" {
