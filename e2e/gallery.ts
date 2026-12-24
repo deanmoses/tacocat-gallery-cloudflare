@@ -1,9 +1,21 @@
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import type { ItemWrite } from '@tacocat-gallery/shared';
 import { testVersionId } from '@tacocat-gallery/api/test/version-id';
 import { putItem } from './api.ts';
 
-export const E2E_PORT = 8790;
+/**
+ * A port of this checkout's own, from where it is on disk. Playwright reuses a server already answering on the port,
+ * so two checkouts sharing one would have the second's tests pass or fail on the first's build. The range starts above
+ * 10080, the one port near it that Chromium refuses to open.
+ */
+export const E2E_PORT =
+    11_000 +
+    (createHash('sha256')
+        .update(import.meta.dirname)
+        .digest()
+        .readUInt16BE() %
+        20_000);
 export const E2E_ORIGIN = `http://localhost:${E2E_PORT}`;
 
 /** Where the e2e site keeps D1 and R2, emptied each time its server starts. */

@@ -72,7 +72,7 @@ staged=$(git diff --cached --name-only --diff-filter=ACMR)
 # transcoder's server and fakes, which its tests start as processes rather than import.
 run_staged() {
     local workspace="$1" everything="$2" code_pattern="$3"
-    if echo "$staged" | grep -qE "$everything"; then
+    if grep -qE "$everything" <<<"$staged"; then
         echo "Staged changes affect every $workspace test; running them all."
         workspace_vitest "$workspace" run
         return

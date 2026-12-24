@@ -32,4 +32,4 @@ test/upload-queue-retries
 
 1. Determine the type based on what the work will accomplish
 2. Choose a short, descriptive slug (2-4 words, hyphenated)
-3. Create the branch: `git checkout -b type/short-description`
+3. In a worktree, rename the branch it was made on, which leaves nothing behind: `git branch -m type/short-description`. In the main checkout, never switch its branch: move the session into a new worktree with the `EnterWorktree` tool, run `scripts/worktree-setup.sh` there, and rename that worktree's branch the same way.

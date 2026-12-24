@@ -67,3 +67,4 @@ chore/pre-commit-hooks
 3. Summarize the changes in 1-2 sentences
 4. Create a test plan with verification steps
 5. Apply appropriate labels
+6. If the branch adds a file under `api/migrations/`, before pushing run `gh pr list` and `gh pr diff <number> --name-only` for each open pull request: when another holds a migration, stop and say so, since both would apply to the one staging database (Staging is shared in `docs/Releasing.md`)
