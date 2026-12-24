@@ -39,7 +39,7 @@
 {#if albumTags.length > 0}
     <div class="tag-rows">
         {#each albumTags as tag (tag)}
-            {@const withTag = names.filter((name) => has(name, tag)).length}
+            {const withTag = $derived(names.filter((name) => has(name, tag)).length)}
             <TagRow
                 coverage={tagCoverage(chosen.filter((name) => has(name, tag)).length, chosen.length)}
                 disabled={chosen.length === 0}

@@ -36,7 +36,7 @@
     }
 </script>
 
-<aside class:open aria-label="Tags">
+<aside class={{ open }} aria-label="Tags">
     <div class="panel-body">
         <TagList {albumTags} {names} {onselect} {selected} />
         <TagAddForm {disabled} {onadd} {vocabulary} />

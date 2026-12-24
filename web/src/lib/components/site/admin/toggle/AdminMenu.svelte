@@ -45,7 +45,7 @@
 
 <svelte:window onclick={onWindowClick} onkeydown={onWindowKeydown} />
 
-<div class="admin-menu" class:open>
+<div class={['admin-menu', { open }]}>
     <!-- Takes the tap that dismisses the list, so it does not also open the photo beneath it -->
     <div class="backdrop"></div>
     <div class="corner"></div>
