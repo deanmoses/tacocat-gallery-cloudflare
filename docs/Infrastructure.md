@@ -17,6 +17,8 @@ scripts/tofu.sh plan
 
 `scripts/tofu.sh` hands its arguments to `tofu` along with the account API token named `CLOUDFLARE_TERRAFORM_API_TOKEN` in `api/.dev.vars`, kept out of `CLOUDFLARE_API_TOKEN` because Wrangler would pick that up over the `tacocat` profile; it needs Account API Tokens Write as well as its resource permissions, since it makes the signing tokens. The AWS provider takes the AWS CLI's credentials, whichever profile or session `aws configure export-credentials` resolves, so the CLI has to be signed in to the gallery's AWS account.
 
+**The providers** are about a gigabyte, so the script and the lint's `tofu validate` keep them in one cache for every checkout on the machine, `~/.cache/opentofu/providers` (`scripts/tofu-cache.sh`), and `tofu init` links a worktree's from there. Only a version the cache lacks is downloaded, so the first init after a provider bump needs the network and the rest do not. OpenTofu never removes a version from the cache: delete the directory to shed old ones, and the next init fills it again.
+
 **Where the Cloudflare provider falls short:** R2 event notifications cannot be imported; importing a D1 database needs `ignore_changes` on its location hint; and when Cloudflare's API fails for one setting, every `plan` hangs on it, and `-target` on the resources that matter is the way through.
 
 ### The state

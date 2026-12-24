@@ -14,6 +14,8 @@
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+# shellcheck source=scripts/tofu-cache.sh
+. scripts/tofu-cache.sh
 
 account_id=$(grep -o 'account_id *= *"[0-9a-f]*"' infra/main.tf | head -1 | cut -d'"' -f2)
 token=$(grep '^CLOUDFLARE_TERRAFORM_API_TOKEN=' api/.dev.vars | head -1 | cut -d= -f2-)
