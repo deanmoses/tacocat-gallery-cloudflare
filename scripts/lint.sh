@@ -298,12 +298,14 @@ else
         check tofu -chdir=infra fmt -check -recursive
     fi
 
-    # validate needs the providers, which a fresh clone or a CI runner has not downloaded. -backend=false skips the
-    # state in R2, which neither has credentials for.
+    # validate needs the providers the lock file names, which a fresh clone or a CI runner has not downloaded, and
+    # which a checkout made before a provider bump holds at the old versions. -backend=false skips the state in R2,
+    # which neither has credentials for.
     echo -n "Lint: OpenTofu (tofu validate)... "
     if require tofu; then
-        if [ ! -d infra/.terraform ]; then
+        if [ ! -d infra/.terraform ] || [ infra/.terraform.lock.hcl -nt infra/.terraform ]; then
             tofu -chdir=infra init -backend=false -input=false >/dev/null 2>&1
+            touch infra/.terraform
         fi
         check tofu -chdir=infra validate -no-color
     fi

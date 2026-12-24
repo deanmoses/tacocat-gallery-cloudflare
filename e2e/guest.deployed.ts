@@ -5,7 +5,7 @@ import { type AlbumGalleryItem, type MediaRecord, parseAlbum } from '@tacocat-ga
 const SEARCH_TERMS = 'felix';
 // Videos are rare: most days hold only photos.
 const DAYS_TO_LOOK_THROUGH = 60;
-const IMAGES_TIMEOUT = 30_000;
+const LOAD_TIMEOUT = 30_000;
 // What a page's own fetch sends. The firewall refuses a request that names Chrome and has no Sec-Fetch-Mode, which is
 // how these would arrive otherwise.
 const AS_FETCH = { headers: { 'sec-fetch-mode': 'cors' } };
@@ -77,7 +77,7 @@ async function expectImagesLoaded(page: Page): Promise<void> {
                         broken: tried.filter((image) => image.naturalWidth === 0).map((image) => image.currentSrc),
                     };
                 }),
-            { timeout: IMAGES_TIMEOUT },
+            { timeout: LOAD_TIMEOUT },
         )
         .toStrictEqual({ shown: true, broken: [] });
 }
@@ -142,7 +142,7 @@ test.describe('a guest on the deployed site', () => {
                             const player = document.querySelector('video');
                             return player !== null && !player.paused && player.currentTime > 0;
                         }),
-                    { timeout: IMAGES_TIMEOUT },
+                    { timeout: LOAD_TIMEOUT },
                 )
                 .toBe(true);
         });
