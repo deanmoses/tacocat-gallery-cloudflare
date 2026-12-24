@@ -72,11 +72,13 @@ report() {
 # Full: tracked files plus new ones not yet added, so a file is linted before its first commit, less any deleted in
 # the working tree and not yet staged, which the index still lists.
 files() {
+    # .claude/rules/ holds symlinks to docs that are checked where they live, and Prettier refuses a symlink it is handed.
+    # They are filtered out here because an exclude pathspec stops ls-files matching `.github/workflows/*.yml`.
     if [ "$STAGED" = "1" ]; then
         git diff --cached --name-only --diff-filter=ACMR -- "$@"
     else
         comm -23 <(git ls-files --cached --others --exclude-standard -- "$@" | sort) <(git ls-files --deleted -- "$@" | sort)
-    fi
+    fi | grep -v '^\.claude/rules/'
 }
 
 # Runs a command over the files matched by the pathspecs after `--`. In a full run, a pathspec that matches nothing

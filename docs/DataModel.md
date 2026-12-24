@@ -1,3 +1,10 @@
+---
+paths:
+    - 'api/src/db/**'
+    - 'api/migrations/**'
+    - 'api/src/gallery/**'
+---
+
 # The data model
 
 The gallery's tree, the rows that hold it, the rules the database enforces, how an album is read and written, and search. `api/src/db/schema.ts` is the schema, in Drizzle; `shared/src/paths.ts` is the path grammar; `api/src/gallery/` holds the reads, writes and search.
