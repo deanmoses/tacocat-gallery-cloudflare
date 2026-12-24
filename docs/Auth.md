@@ -1,3 +1,10 @@
+---
+paths:
+    - 'api/src/auth/**'
+    - 'api/src/http/headers.ts'
+    - 'web/static/_headers'
+---
+
 # Authentication and crawlers
 
 ## Passkeys and sessions

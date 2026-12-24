@@ -85,6 +85,12 @@ Each doc below is the one home of its subject; no other doc repeats it. Before c
 - **Branches, commits, pull requests**: `CONTRIBUTING.md`.
 - **The AWS gallery this one was derived from**: `docs/plans/migration_from_aws/AwsArch.md`.
 
+START_CLAUDE
+
+The docs linked from `.claude/rules/` also load by themselves, once a file their `paths:` frontmatter names is read. That is too late for planning, so still read the page first unless it is already in context, and when a subsystem's files move, move its `paths:` with them.
+
+END_CLAUDE
+
 ## Working here
 
 - **Work in a worktree**, never in the main checkout, which stays on `main` and clean. The desktop app starts each session in one and the session hook sets it up; anywhere else, make one first (Worktrees in `docs/Development.md`).

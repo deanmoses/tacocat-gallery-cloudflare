@@ -1,3 +1,10 @@
+---
+paths:
+    - 'api/src/gallery/{presign,upload,pipeline,errors}.ts'
+    - 'api/src/routes/{presigned,upload,uploaded}.ts'
+    - 'api/src/index.ts'
+---
+
 # Uploads
 
 How a file dropped on an album becomes a media item. Presign is `api/src/gallery/presign.ts`, the pipeline `api/src/gallery/upload.ts`.
@@ -6,32 +13,12 @@ How a file dropped on an album becomes a media item. Presign is `api/src/gallery
 
 An admin drops `Felix.HEIC` on `/2001/06-15/`, which the app names `felix`:
 
-```text
-app                        Worker                          R2 / Queue / Workflow
- | POST /api/presigned/2001/06-15/                               |
- |   [{ path: "/2001/06-15/felix", extension: "heic" }]          |
- |----------------------------->  check the album, the name and  |
- |                                the type, mint a version id,   |
- |  { url, contentType,           insert an upload row           |
- |    versionId }                                                |
- |<-----------------------------                                 |
- | PUT the file to url, as contentType ------------------------> | originals/<versionId>
- | POST /api/uploaded/<versionId>                                |
- |----------------------------->  start instance                 |
- |  202                           named <versionId> -----------> | Workflow:
- |                                                               |  1. read the photo's facts,
- |                                                               |     or transcode the video
- |                                                               |  2. write the item
- |                                                               |  3. make the detail image
- | poll the album until it holds <versionId>                     |
-```
-
-1. **Presign** checks the album exists, the name is one the gallery takes, nothing is already there, and the file's extension is one the gallery takes, then mints the version id, records it in `upload` with the album's id, and answers with a presigned PUT to the original's own key, `originals/<versionId>`, signed with the content type the extension gives.
-2. **The browser PUTs** the file straight to R2, as that content type, which R2 stores on the original; a PUT claiming any other type fails its signature. Once the PUT succeeds, the app tells the Worker with `POST /api/uploaded/<versionId>`, and the Worker starts a Workflow instance named by the version id, once it has found the original there. R2 also announces the original on the queue, and the consumer starts the same instance: that is the backstop for an app that never said, as from a tab closed after the PUT, and whichever comes second finds the instance and starts nothing.
+1. **Presign**, `POST /api/presigned/2001/06-15/` with `[{ path: "/2001/06-15/felix", extension: "heic" }]`, checks the album exists, the name is one the gallery takes, nothing is already there, and the file's extension is one the gallery takes, then mints the version id, records it in `upload` with the album's id, and answers `{ url, contentType, versionId }`: a presigned PUT to the original's own key, `originals/<versionId>`, signed with the content type the extension gives.
+2. **The browser PUTs** the file straight to R2, as that content type, which R2 stores on the original; a PUT claiming any other type fails its signature. Once the PUT succeeds, the app tells the Worker with `POST /api/uploaded/<versionId>`, and the Worker starts a Workflow instance named by the version id, once it has found the original there, and answers 202. R2 also announces the original on the queue, and the consumer starts the same instance: that is the backstop for an app that never said, as from a tab closed after the PUT, and whichever comes second finds the instance and starts nothing.
 3. **The pipeline** looks up the upload row and reads the original where it is. A photo's size, caption and keywords come from its first 256 KB for a JPEG whose headers fit there and from the whole file otherwise. A HEIC's or AVIF's size is its primary image's `ispe` turned by its `irot`, never its EXIF size; an original stored as a video is transcoded, and its size and duration are the transcoder's.
 4. **One batch** inserts the item into the album and marks the upload complete; the first photo in a day becomes its thumbnail.
 5. **The media page's image is made**, from the photo or the video's poster, so the admin's first look at the upload does not wait for it. It is tried once, and a failure is only logged: the image's first reader makes it then, as each thumbnail's does.
-6. **The app** sees the new version in the album and shows it.
+6. **The app** polls the album until it holds the new version, and shows it.
 
 ## Replacing
 
