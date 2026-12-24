@@ -6,8 +6,14 @@
     "name": "staging",
     "account_id": "ed3ca575118099486baeb129959697c8",
     "main": "src/index.ts",
-    "compatibility_date": "2026-09-01",
-    "compatibility_flags": ["nodejs_compat"],
+    // No later than the date the installed workerd supports (`compatibilityDate` in its package), or the tests and
+    // `wrangler dev` run an older date than the one deployed.
+    "compatibility_date": "2026-12-10",
+    // The second opts out of what 2026-10-01 turned on: the transcoder's pending container.monitor() would hold its
+    // Durable Object in memory for up to 15 minutes from the instance's start. The Container class stops an instance
+    // from its own alarm, 10 s after the last request, so that changes nothing while the alarm works; but when it does
+    // not, what stops a $0.40-an-hour instance is the platform, once the Durable Object has left memory.
+    "compatibility_flags": ["nodejs_compat", "durable_object_io_tasks_do_not_prevent_eviction"],
     // Issues groups exceptions, 5xx responses and console.error lines; its automations, which alert, are set in the
     // dashboard. A deploy without `issues` here turns it off.
     "observability": { "enabled": true, "issues": { "enabled": true } },
