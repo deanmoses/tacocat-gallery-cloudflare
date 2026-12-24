@@ -57,7 +57,7 @@ run git worktree prune
 checked_out="$(git worktree list --porcelain | sed -n 's|^branch refs/heads/||p')"
 git for-each-ref --format='%(refname:lstrip=2)' refs/heads | while IFS= read -r branch; do
     [ "$branch" = main ] && continue
-    printf '%s\n' "$checked_out" | grep -qxF "$branch" && continue
+    grep -qxF "$branch" <<<"$checked_out" && continue
     if landed "refs/heads/$branch"; then
         echo "clean-branches: deleting $branch, which has reached main"
         run git branch --quiet -D "$branch"
