@@ -1,6 +1,7 @@
-# Weekly dependency updates, grouped so a week's bumps arrive as a few pull requests rather than a dozen. Each pull
-# request runs CI like any other and merges the same way. The /bump skill, .claude/skills/bump/SKILL.md, updates what is
-# outside Dependabot's reach, such as the versions in scripts/install-lint-tools.sh.
+# Weekly dependency updates. Each pull request runs CI and releases itself to staging like any other. A scheduled Claude
+# session then reads each package's release notes against the code, merges what is safe and fixes what is red: the
+# /bump skill, .claude/skills/bump/SKILL.md, which also updates what Dependabot cannot see, such as the versions in
+# scripts/install-lint-tools.sh.
 version: 2
 updates:
     - package-ecosystem: npm
@@ -12,13 +13,50 @@ updates:
       # never lands here.
       cooldown:
           default-days: 7
+      # Minor and patch updates only: a major comes alone, since each is its own migration to review. A package joins
+      # the first group that names it. The groups are small so that one failing package holds back only its own.
       groups:
-          # Majors come one per pull request, since each is its own migration to review.
-          minor-and-patch:
+          # Judged by running them, and a failure here stops nothing a visitor runs.
+          tooling:
               update-types: [minor, patch]
+              patterns:
+                  - eslint*
+                  - '@eslint/*'
+                  - '@eslint-community/*'
+                  - '@vitest/eslint-plugin'
+                  - typescript-eslint
+                  - stylelint*
+                  - postcss-html
+                  - prettier*
+                  - knip
+                  - svelte-check
+                  - markdownlint-cli2
+                  - markdown-it
+                  - husky
+                  - lint-staged
+                  - globals
+                  - jiti
+          # Families whose packages only work at matching versions.
+          svelte:
+              update-types: [minor, patch]
+              patterns: [svelte, '@sveltejs/*']
+          cloudflare:
+              update-types: [minor, patch]
+              patterns: [wrangler, '@cloudflare/*']
+          vitest:
+              update-types: [minor, patch]
+              patterns: [vitest, '@vitest/*']
+          playwright:
+              update-types: [minor, patch]
+              patterns: [playwright, '@playwright/test']
+          # The rest, apart from the packages that shape the app, which each get a pull request of their own.
+          other:
+              update-types: [minor, patch]
+              patterns: ['*']
+              exclude-patterns: [vite, hono, 'drizzle-*', valibot, '@simplewebauthn/*', typescript]
       commit-message:
           prefix: chore(deps)
-      open-pull-requests-limit: 5
+      open-pull-requests-limit: 10
 
     - package-ecosystem: github-actions
       # The root covers only .github/workflows, so a composite action's own directory is listed beside it.
