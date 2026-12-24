@@ -298,16 +298,20 @@ else
         check tofu -chdir=infra fmt -check -recursive
     fi
 
-    # validate needs the providers the lock file names, which a fresh clone or a CI runner has not downloaded, and
-    # which a checkout made before a provider bump holds at the old versions. -backend=false skips the state in R2,
-    # which neither has credentials for.
+    # validate needs the providers the lock file names, which a fresh checkout lacks and one made before a provider
+    # bump holds at the old versions. init runs every time, since it takes half a second when they are in place and
+    # is what notices when they are not; it reaches the network only for a version the shared cache lacks.
+    # -backend=false skips the state in R2, which a fresh clone or a CI runner has no credentials for.
     echo -n "Lint: OpenTofu (tofu validate)... "
     if require tofu; then
-        if [ ! -d infra/.terraform ] || [ infra/.terraform.lock.hcl -nt infra/.terraform ]; then
-            # Marked fresh only when the download worked, so one that failed is tried again by the next run.
-            tofu -chdir=infra init -backend=false -input=false >/dev/null 2>&1 && touch infra/.terraform
+        # shellcheck source=scripts/tofu-cache.sh
+        . scripts/tofu-cache.sh
+        if init_output=$(tofu -chdir=infra init -backend=false -input=false -no-color 2>&1); then
+            check tofu -chdir=infra validate -no-color
+        else
+            report 1 "tofu init could not install the providers, so validate did not run:
+$init_output"
         fi
-        check tofu -chdir=infra validate -no-color
     fi
 fi
 
