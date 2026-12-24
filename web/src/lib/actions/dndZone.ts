@@ -1,8 +1,11 @@
 import { type Attachment, fromAction } from 'svelte/attachments';
 import { type DndEvent, type Item, type Options, dndzone } from 'svelte-dnd-action';
 
+/** Whether an event carries a list of items, as the library's two do. What the items are is the zone's own word. */
 function isDrag<T extends Item>(event: Event): event is CustomEvent<DndEvent<T>> {
-    return event instanceof CustomEvent;
+    if (!(event instanceof CustomEvent)) return false;
+    const detail: unknown = event.detail;
+    return typeof detail === 'object' && detail !== null && 'items' in detail && Array.isArray(detail.items);
 }
 
 /**

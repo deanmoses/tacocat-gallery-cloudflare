@@ -17,7 +17,7 @@ export interface SelectableOptions {
     onrectangle: (rectangle: Rect | undefined) => void;
 }
 
-/** What Svelte's `fromAction` drives: the options as they change, and the end */
+/** Takes the options each time they change, and stops listening at the end */
 interface Selectable {
     update: (next: SelectableOptions) => void;
     destroy: () => void;

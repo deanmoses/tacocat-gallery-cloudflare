@@ -4,7 +4,6 @@
   WYSIWYG editor for HTML content
 -->
 <script lang="ts">
-    import { fromAction } from 'svelte/attachments';
     import Quill from 'quill';
     import { QuillLink } from './QuillLink';
 
@@ -29,7 +28,8 @@
         // Prevent Quill from adding target="_blank" and rel="noopener noreferrer" to links
         Quill.register(QuillLink);
 
-        quill = new Quill(editorElement, {
+        // Held in a constant until it is set up: reading `quill` here would make this run again when it is assigned.
+        const editor = new Quill(editorElement, {
             // This theme pops up the toolbar when text is selected, rather than displaying it permanently
             theme: 'bubble',
             modules: {
@@ -70,13 +70,14 @@
             formats: ['header', 'bold', 'italic', 'underline', 'strike', 'list', 'link'],
         });
 
-        quill.on('text-change', () => {
-            if (quill && onChange) {
+        editor.on('text-change', () => {
+            if (onChange) {
                 // TODO: remove the replaceAll() workaround once Quill fixes this bug: https://github.com/slab/quill/issues/4509
-                //onChange(quill.getSemanticHTML());
-                onChange(quill.getSemanticHTML().replaceAll(/&nbsp;(?!&nbsp;)/gv, ' '));
+                //onChange(editor.getSemanticHTML());
+                onChange(editor.getSemanticHTML().replaceAll(/&nbsp;(?!&nbsp;)/gv, ' '));
             }
         });
+        quill = editor;
     }
 
     // Use Svelte's $effect to ensure that when a new value is passed
@@ -93,11 +94,7 @@
     });
 </script>
 
-<!--
-  Through fromAction, which runs it untracked: it writes and then reads `quill`, so as a plain attachment it would
-  run again on its own write, without end.
--->
-<div {@attach fromAction(createEditorOnMount)}></div>
+<div {@attach createEditorOnMount}></div>
 
 <style>
     @import url('https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.bubble.css');
