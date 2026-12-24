@@ -196,6 +196,27 @@ describe('admin-only endpoints', () => {
         },
     );
 
+    // The guard is a wildcard route, and which odd paths a wildcard matches is up to Hono's routers and can change
+    // between its versions. A path the guard misses but a route takes would be a write by anyone.
+    describe.each(['', '/'])('a write to an oddly written path after "%s"', (lead) => {
+        const writes = adminOnly.filter(([, endpoint]) => endpoint.method !== 'GET');
+
+        it.each(writes)('is refused to a guest by %s', async (_name, endpoint) => {
+            const base = 'prefix' in endpoint ? endpoint.prefix : endpoint.path;
+            const statuses = await Promise.all(
+                ['', '/', '//', '//2001/', '/%2F', '/%2e%2e/x', '/..%2fapi', '/*', '/2001/a*b', '.json'].map(
+                    async (odd) => {
+                        const url = `${ORIGIN}${lead}${base}${odd}`;
+                        const response = await call(url, { method: endpoint.method, body: '{}' });
+                        return [odd, response.status];
+                    },
+                ),
+            );
+
+            expect(statuses.filter(([, status]) => status !== 401)).toStrictEqual([]);
+        });
+    });
+
     it('refuses a write from a page whose origin the browser hides, which is no script', async () => {
         const response = await callAsAdmin('/api/album/2001/', {
             method: 'PUT',
