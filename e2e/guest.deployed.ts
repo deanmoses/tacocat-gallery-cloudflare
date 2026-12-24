@@ -5,7 +5,7 @@ import { type AlbumGalleryItem, type MediaRecord, parseAlbum } from '@tacocat-ga
 const SEARCH_TERMS = 'felix';
 // Videos are rare: most days hold only photos.
 const DAYS_TO_LOOK_THROUGH = 60;
-const IMAGES_TIMEOUT = 30_000;
+const LOAD_TIMEOUT = 30_000;
 // What a page's own fetch sends. The firewall refuses a request that names Chrome and has no Sec-Fetch-Mode, which is
 // how these would arrive otherwise.
 const AS_FETCH = { headers: { 'sec-fetch-mode': 'cors' } };
@@ -65,21 +65,32 @@ async function findDestinations(request: APIRequestContext): Promise<Destination
     throw new Error(`no day with a photo, or no video, in the newest ${looked} days`);
 }
 
-/** Passes once the page shows an image and none it tried to load has failed. */
+/**
+ * Passes once every image the page has asked for has arrived. An image still on its way counts as not there yet, since
+ * one that fails after the check has moved on to the next page is never seen to fail.
+ */
 async function expectImagesLoaded(page: Page): Promise<void> {
     await expect
         .poll(
             async () =>
                 page.evaluate(() => {
-                    const tried = [...document.images].filter((image) => image.complete && image.currentSrc !== '');
+                    // A lazy image below the screen has not been asked for, and never will be until someone scrolls.
+                    const asked = [...document.images].filter(
+                        (image) =>
+                            image.src !== '' &&
+                            (image.loading !== 'lazy' || image.getBoundingClientRect().top < window.innerHeight),
+                    );
                     return {
-                        shown: tried.some((image) => image.naturalWidth > 0),
-                        broken: tried.filter((image) => image.naturalWidth === 0).map((image) => image.currentSrc),
+                        shown: asked.some((image) => image.naturalWidth > 0),
+                        waiting: asked.filter((image) => !image.complete).length,
+                        broken: asked
+                            .filter((image) => image.complete && image.naturalWidth === 0)
+                            .map((image) => image.src),
                     };
                 }),
-            { timeout: IMAGES_TIMEOUT },
+            { timeout: LOAD_TIMEOUT },
         )
-        .toStrictEqual({ shown: true, broken: [] });
+        .toStrictEqual({ shown: true, waiting: 0, broken: [] });
 }
 
 test.describe('a guest on the deployed site', () => {
@@ -142,7 +153,7 @@ test.describe('a guest on the deployed site', () => {
                             const player = document.querySelector('video');
                             return player !== null && !player.paused && player.currentTime > 0;
                         }),
-                    { timeout: IMAGES_TIMEOUT },
+                    { timeout: LOAD_TIMEOUT },
                 )
                 .toBe(true);
         });

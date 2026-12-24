@@ -93,7 +93,7 @@ D1 bills by rows read, not rows returned, and an FTS trigger that scanned the wh
 
 ## The deployed site
 
-`e2e/guest.deployed.ts` is the one test that runs against a released site rather than this machine: a guest opens the home page, a year, a day, a photo, a video and a search, every image the pages try to load arrives, the video plays, nothing is logged to the console as an error, and a write is refused. It finds its albums through the site's own API, so it names none. The Deploy workflow runs it after each staging release; by hand it is `SITE_ORIGIN=https://staging-pix.tacocat.com npm run test:deployed`, with `SITE_TAG` set to a short commit id to also require that the site is running that commit.
+`e2e/guest.deployed.ts` is the one test that runs against a released site rather than this machine: a guest opens the home page, a year, a day, a photo, a video and a search, each page is waited on until every image it asked for has arrived, the video plays, nothing is logged to the console as an error, and a write is refused. It finds its albums through the site's own API, so it names none. The Deploy workflow runs it after each staging release; by hand it is `SITE_ORIGIN=https://staging-pix.tacocat.com npm run test:deployed`, with `SITE_TAG` set to a short commit id to also require that the site is running that commit.
 
 - It has its own config, `e2e/deployed.config.ts`, and its file name keeps it out of `npm run test:e2e`.
 - Its API calls send `Sec-Fetch-Mode`, as a page's `fetch` does, since the firewall refuses a request that names Chrome without it (`infra/main.tf`).
