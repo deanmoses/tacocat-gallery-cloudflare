@@ -2,7 +2,8 @@
 # Installs the system tools scripts/lint.sh needs, for a Linux amd64 CI runner: each a release binary pinned to the
 # version Homebrew has locally and checked against the checksum published with the release, so a compromised upstream
 # cannot put a different binary into the job that gates merges. shellcheck is already on GitHub's Ubuntu runners.
-# Dependabot does not see these versions; when `brew upgrade` moves one, move it here too.
+# Dependabot does not see these versions. When `brew upgrade` moves one, move it here too, and when one moves here first,
+# `brew upgrade` it locally.
 #
 # Usage: scripts/install-lint-tools.sh [directory on PATH, default /usr/local/bin]
 
@@ -12,10 +13,10 @@ ACTIONLINT_VERSION=1.7.12
 ACTIONLINT_SHA256=8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8
 GITLEAKS_VERSION=8.30.1
 GITLEAKS_SHA256=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-HADOLINT_VERSION=2.15.1
-HADOLINT_SHA256=c7187db94eeeeca956519a6af171adc31453941a1e777961f6e680f697c8c507
-SHFMT_VERSION=3.14.1
-SHFMT_SHA256=76e77641faa025814b77f153b29796b8e6fa2fca03e0c76a691608b86c7ea7bf
+HADOLINT_VERSION=2.16.1
+HADOLINT_SHA256=a61d39d96e6567f80066a978f37374116392ebae7024f1e09130eb1c96402244
+SHFMT_VERSION=3.15.0
+SHFMT_SHA256=f2492d84c0608cccadabf7b1f94f0b669352f17c5d19ecac5f1418b6835f5e41
 TOFU_VERSION=1.13.11
 TOFU_SHA256=3bbd03884e96daa05e11c94ae3d785ba4506d945993c636868eb9b847e3298ba
 
