@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import type { Snippet } from 'svelte';
-    import { portal } from '#lib/actions/portal.ts';
+    import { portal } from '#lib/attachments/portal.ts';
 
     interface Props {
         title?: string | undefined;
