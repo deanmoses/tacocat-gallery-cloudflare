@@ -17,7 +17,7 @@ scripts/tofu.sh plan
 
 `scripts/tofu.sh` hands its arguments to `tofu` along with the account API token named `CLOUDFLARE_TERRAFORM_API_TOKEN` in `api/.dev.vars`, kept out of `CLOUDFLARE_API_TOKEN` because Wrangler would pick that up over the `tacocat` profile; it needs Account API Tokens Write as well as its resource permissions, since it makes the signing tokens. The AWS provider takes the AWS CLI's credentials, whichever profile or session `aws configure export-credentials` resolves, so the CLI has to be signed in to the gallery's AWS account.
 
-**Where the Cloudflare provider falls short:** it cannot set the zone's per-category AI crawler policies or the bot preference sync, which were set through the API and the dashboard; R2 custom domains and event notifications cannot be imported; importing a D1 database needs `ignore_changes` on its location hint; and when Cloudflare's API fails for one setting, every `plan` hangs on it, and `-target` on the resources that matter is the way through.
+**Where the Cloudflare provider falls short:** R2 event notifications cannot be imported; importing a D1 database needs `ignore_changes` on its location hint; and when Cloudflare's API fails for one setting, every `plan` hangs on it, and `-target` on the resources that matter is the way through.
 
 ### The state
 
@@ -61,7 +61,6 @@ These cannot be configured via code:
 
 - **The account API token OpenTofu runs as**, `CLOUDFLARE_TERRAFORM_API_TOKEN` in `api/.dev.vars`, made in the dashboard with Account API Tokens Write and its resource permissions ([OpenTofu](#opentofu)).
 - **The deploy token and Dependabot's**, made in the dashboard and stored as the repository's secrets (The deploy tokens in [`Releasing.md`](Releasing.md)).
-- **Zone settings the provider cannot set**, the per-category AI crawler policies and the bot preference sync, set through the API and the dashboard ([OpenTofu](#opentofu)).
 - **Image Transformations left off on both zones**, since enabling them would open `/cdn-cgi/image/` URLs to anyone ([`Media.md`](Media.md)).
 - **The nameservers at GoDaddy**, pointed at the zone's ([The zone](#the-zone)).
 - **The AWS CLI signed in** to the gallery's AWS account, for the backup bucket's provider ([OpenTofu](#opentofu)).

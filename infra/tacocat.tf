@@ -51,19 +51,18 @@ resource "cloudflare_tiered_cache" "tacocat" {
   value   = "on"
 }
 
-# The per-category AI policies (ai_training, ai_search, ai_user: all "block") were set through the API, and the bot
-# preference sync, which puts them at the top of robots.txt, in the dashboard: the provider sets neither. The
-# categories replace the single ai_bots_protection switch, which a request setting them turns off, so it is left unset.
+# The bot preference sync puts the three AI policies at the top of robots.txt. They replace the single
+# ai_bots_protection switch, which Cloudflare turns off on any write that sends ai_training, so declaring it too would
+# show a diff after every apply.
 resource "cloudflare_bot_management" "tacocat" {
   zone_id                     = cloudflare_zone.tacocat.id
+  ai_training                 = "block"
+  aisearch                    = "block"
+  ai_user                     = "block"
   bot_preference_sync_enabled = true
   cf_robots_variant           = "policy_only"
   # Bot Fight Mode would challenge the Globalping probes the latency measurements depend on.
   fight_mode = false
-  lifecycle {
-    # Provider v5.25.0 does not read these two back, so they would show a diff on every plan.
-    ignore_changes = [bot_preference_sync_enabled, cf_robots_variant]
-  }
 }
 
 locals {
