@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import { flip } from 'svelte/animate';
-    import { type DndEvent, dndzone } from 'svelte-dnd-action';
+    import { dndZone } from '#lib/attachments/dndZone.ts';
     import { mediaKey } from '@tacocat-gallery/shared';
     import DayAlbumPageLayout from './DayAlbumPageLayout.svelte';
     import EditControlsLayout from '#lib/components/site/admin/edit_controls/EditControlsLayout.svelte';
@@ -46,8 +46,8 @@
         };
     });
 
-    function onDrag(event: CustomEvent<DndEvent<Item>>): void {
-        items = event.detail.items;
+    function onDrag(dragged: Item[]): void {
+        items = dragged;
     }
 
     function onCancel(): void {
@@ -91,10 +91,11 @@
     {#snippet thumbnails()}
         <div
             class="grid"
+            {@attach dndZone(
+                () => ({ items, flipDurationMs: FLIP_DURATION_MS, delayTouchStart: true, dragDisabled: saving }),
+                onDrag,
+            )}
             aria-label="Photos in album order"
-            onconsider={onDrag}
-            onfinalize={onDrag}
-            use:dndzone={{ items, flipDurationMs: FLIP_DURATION_MS, delayTouchStart: true, dragDisabled: saving }}
         >
             {#each items as item (item.id)}
                 <div class="item" aria-label={item.media.title} animate:flip={{ duration: FLIP_DURATION_MS }}>

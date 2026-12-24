@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import TagThumbnail from './TagThumbnail.svelte';
-    import { selectable } from '#lib/actions/selectable.ts';
+    import { selectable } from '#lib/attachments/selectable.ts';
     import type { Media } from '#lib/models/GalleryItemInterfaces.ts';
     import { tagEditMachine } from '#lib/stores/admin/TagEditMachine.svelte.ts';
     import type { Rect } from '#lib/utils/selectionMaths.ts';
@@ -36,11 +36,11 @@
 
 <div
     class="grid"
+    {@attach selectable(() => ({ selected: selectedIndexes, onselect: onselectIndexes, onrectangle }))}
     aria-label="Photos to tag"
     aria-multiselectable="true"
     role="listbox"
     tabindex="-1"
-    use:selectable={{ selected: selectedIndexes, onselect: onselectIndexes, onrectangle }}
 >
     {#each mediaItems as { name, media }, index (media.path)}
         <TagThumbnail {index} {media} selected={selected.has(name)} tags={tagEditMachine.tags.get(name)} />

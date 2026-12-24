@@ -14,7 +14,7 @@ Two roles, never mixed:
 
 ## 1. List
 
-Every open pull request by Dependabot, with its checks and the packages and versions it moves. A cloud session has no `gh`; use the GitHub tools.
+Every open pull request by Dependabot, with its checks and the packages and versions it moves. In a cloud session only `gh api` works (Claude Code on the web in `docs/Development.md`): the list is `pulls?state=open`, and a pull request's checks are `commits/<its head sha>/check-runs`.
 
 ## 2. Read, one package per reader
 

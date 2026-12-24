@@ -74,12 +74,12 @@
             <input
                 bind:this={searchInput}
                 name="searchTerms"
+                {@attach autofocus}
                 autocapitalize="off"
                 oninput={onInput}
                 placeholder="search"
                 type="text"
                 value={searchTerms}
-                use:autofocus
             />
             <button {disabled} type="submit"> Search </button>
         </form>

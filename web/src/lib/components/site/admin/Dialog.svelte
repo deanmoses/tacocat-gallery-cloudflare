@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import type { Snippet } from 'svelte';
-    import { portal } from '#lib/actions/portal.ts';
+    import { portal } from '#lib/attachments/portal.ts';
 
     interface Props {
         title?: string | undefined;
@@ -48,7 +48,7 @@
     }
 </script>
 
-<div use:portal>
+<div {@attach portal}>
     <!-- Keys are heard on the dialog, so that they reach the handler while the title has focus -->
     <dialog
         bind:this={dialog}
