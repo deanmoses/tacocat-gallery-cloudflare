@@ -4,7 +4,6 @@
   The tag editor's grid of an album's media items, which are selected by clicking, tapping and dragging across them
 -->
 <script lang="ts">
-    import { fromAction } from 'svelte/attachments';
     import TagThumbnail from './TagThumbnail.svelte';
     import { selectable } from '#lib/attachments/selectable.ts';
     import type { Media } from '#lib/models/GalleryItemInterfaces.ts';
@@ -37,7 +36,7 @@
 
 <div
     class="grid"
-    {@attach fromAction(selectable, () => ({ selected: selectedIndexes, onselect: onselectIndexes, onrectangle }))}
+    {@attach selectable(() => ({ selected: selectedIndexes, onselect: onselectIndexes, onrectangle }))}
     aria-label="Photos to tag"
     aria-multiselectable="true"
     role="listbox"
