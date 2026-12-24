@@ -732,8 +732,6 @@ export default defineConfig(
             // Deprecated in favour of no-navigation-without-resolve, which is on. resolve() already applies the base path,
             // and this rule cannot see that, so the two cannot both pass.
             'svelte/no-navigation-without-base': 'off',
-            // {@const} is how a value derived inside an {#each} block gets a name; the rule is the preset's taste, not a check.
-            'svelte/no-at-const-tags': 'off',
             // The app has no base path, so resolve() would add nothing to hrefs that are gallery paths built by the
             // models, and the same goes for goto().
             'svelte/no-navigation-without-resolve': 'off',

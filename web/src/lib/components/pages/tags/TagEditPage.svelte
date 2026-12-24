@@ -113,7 +113,7 @@
         onuntagged={selectUntagged}
         {sheetOpen}
     />
-    <div class="body" class:sheet-open={sheetOpen}>
+    <div class={['body', { 'sheet-open': sheetOpen }]}>
         <div class="media-items">
             <TagGrid {mediaItems} {onselect} {selected} />
         </div>
@@ -121,7 +121,7 @@
         <div class="sheet-bar">
             <button aria-expanded={sheetOpen} onclick={toggleSheet} type="button">
                 {sheetOpen ? 'Close Tags' : 'Tags'}
-                <span class="caret" class:open={sheetOpen} aria-hidden="true">▾</span>
+                <span class={['caret', { open: sheetOpen }]} aria-hidden="true">▾</span>
             </button>
         </div>
     </div>
