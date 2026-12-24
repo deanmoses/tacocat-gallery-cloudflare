@@ -1,3 +1,11 @@
+---
+paths:
+    - 'api/src/media/**'
+    - 'api/src/routes/{images,media,video}.ts'
+    - 'api/transcoder/**'
+    - 'shared/src/urls.ts'
+---
+
 # Serving images and video
 
 How a thumbnail, a photo, an original or a video reaches the browser, and the transcoder. The routes are `api/src/routes/`, the image making `api/src/media/`, and every URL is spelled by `shared/src/urls.ts`.

@@ -1,3 +1,8 @@
+---
+paths:
+    - 'api/src/storage/**'
+---
+
 # Storage
 
 Where the media files live and how they are keyed. `api/src/storage/keys.ts` builds every key.

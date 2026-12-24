@@ -9,10 +9,14 @@
 // git ignores, such as api/.dev.vars, counts as present, since a doc rightly names files a machine makes. Words
 // holding a placeholder or a glob are skipped.
 //
+// A doc linked from .claude/rules/ loads into a session when a file one of its `paths:` globs matches is read, so each
+// of those globs must still match a file: one a rename left behind turns its rule off without a word. A rule whose
+// doc is gone, or whose frontmatter lists no globs, fails too.
+//
 // Usage: node scripts/check-doc-references.ts
 
 import { execFileSync } from 'node:child_process';
-import { lstatSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import MarkdownIt from 'markdown-it';
 import * as valibot from 'valibot';
@@ -194,7 +198,12 @@ function linkPath(href: string): string | undefined {
     return target === '' || target.includes(':') ? undefined : target;
 }
 
-const docs = [...files].filter((file) => file.endsWith('.md') && !file.startsWith('docs/plans/')).toSorted();
+const RULES = '.claude/rules/';
+
+// A rule is a link to a doc that is read where it lives, and its relative links resolve from there.
+const docs = [...files]
+    .filter((file) => file.endsWith('.md') && !file.startsWith('docs/plans/') && !file.startsWith(RULES))
+    .toSorted();
 for (const doc of docs) {
     for (const token of markdown.parse(readFileSync(path.join(ROOT, doc), 'utf8'), {})) {
         // A block's map is its first and last line, counted from 0. Paragraphs and list items are never wrapped here,
@@ -221,6 +230,47 @@ for (const doc of docs) {
                     }
                 }
             }
+        }
+    }
+}
+
+/** The globs in the `paths:` list of a rule's frontmatter, each with the line it is on. */
+function rulePaths(text: string): { glob: string; line: number }[] {
+    const lines = text.split('\n');
+    if (lines[0] !== '---') {
+        return [];
+    }
+    const end = lines.indexOf('---', 1);
+    const start = lines.indexOf('paths:');
+    const globs: { glob: string; line: number }[] = [];
+    if (start === -1) {
+        return globs;
+    }
+    for (let index = start + 1; index < end; index++) {
+        const entry = (lines[index] ?? '').trim();
+        if (!entry.startsWith('- ')) {
+            break;
+        }
+        const glob = entry.slice(2).trim();
+        const quoted = ["'", '"'].some((quote) => glob.length > 1 && glob.startsWith(quote) && glob.endsWith(quote));
+        globs.push({ glob: quoted ? glob.slice(1, -1) : glob, line: index + 1 });
+    }
+    return globs;
+}
+
+for (const rule of [...files].filter((file) => file.startsWith(RULES)).toSorted()) {
+    if (!existsSync(path.join(ROOT, rule))) {
+        problems.push(`${rule}: links to a doc that does not exist`);
+        continue;
+    }
+    const globs = rulePaths(readFileSync(path.join(ROOT, rule), 'utf8'));
+    if (globs.length === 0) {
+        // Without one a rule loads into every session, which is what CLAUDE.md is for.
+        problems.push(`${rule}: has no paths: list in its frontmatter, one glob to a line`);
+    }
+    for (const { glob, line } of globs) {
+        if ([...files].every((file) => !path.posix.matchesGlob(file, glob))) {
+            problems.push(`${rule}:${String(line)}: paths entry ${glob} matches no file`);
         }
     }
 }
