@@ -1,17 +1,12 @@
-import type { ActionReturn } from 'svelte/action';
+import type { Attachment } from 'svelte/attachments';
 
 /**
- * Svelte action that moves an element to be a direct child of <body>.
+ * Moves an element to be a direct child of <body>, and removes it when its component goes.
  * Useful for dialogs/modals that need to escape parent CSS like display:none.
  */
-export function portal(node: HTMLElement): ActionReturn {
-    // Move this element from where it is in the DOM to be a child of <body>
+export const portal: Attachment<HTMLElement> = (node) => {
     document.body.append(node);
-
-    return {
-        destroy(): void {
-            // When the Svelte component is destroyed, clean up the DOM node
-            node.remove();
-        },
+    return () => {
+        node.remove();
     };
-}
+};
