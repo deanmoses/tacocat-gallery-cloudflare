@@ -84,6 +84,8 @@ The release is blue/green on Workers' versions and deployments:
 5. Switch it to 100%, check again, and roll back if that fails.
 6. Apply the config's triggers, the crons and the custom domain, with `wrangler triggers deploy`, since a version release leaves those as they were.
 
+After a staging release, the same job opens the site in a browser as a guest (The deployed site in [`Testing.md`](Testing.md)), which is what shows that the app's JavaScript runs and the edge makes its images; a failure there ends the job red with the release in place, since staging has no readers to protect.
+
 Traffic is never split between versions, since a split would serve one version's `index.html` with the other's files. A failed check leaves the previous version serving and the run red. If the migrations break the previous version, the release goes on to the new one, which was written for the new schema, but the run ends red and nothing rolls back to the broken version. The release keeps the app's file names when the app has not changed, by naming the build from a hash of its inputs, so a release that touches only the Worker leaves every cached chunk valid.
 
 ### The transcoder's image

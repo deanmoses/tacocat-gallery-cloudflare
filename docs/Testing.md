@@ -91,6 +91,14 @@ D1 bills by rows read, not rows returned, and an FTS trigger that scanned the wh
 - The passkey journey in `e2e/passkeys.e2e.ts` signs in the real way, with Chromium's virtual authenticator standing in for Face ID or a password manager, and an invite `mintInvite` in `e2e/support.ts` writes into the running site's database for each attempt, since an attempt uses its invite up. The e2e Worker keeps the browser's origin, as `--local-upstream` does under `npm run dev --workspace api`, since a passkey is bound to it.
 - A failure keeps a trace and a screenshot under `e2e/test-results/`. `npx playwright show-report e2e/playwright-report` opens the HTML report, trace included.
 
+## The deployed site
+
+`e2e/guest.deployed.ts` is the one test that runs against a released site rather than this machine: a guest opens the home page, a year, a day, a photo, a video and a search, every image the pages try to load arrives, the video plays, nothing is logged to the console as an error, and a write is refused. It finds its albums through the site's own API, so it names none. The Deploy workflow runs it after each staging release; by hand it is `SITE_ORIGIN=https://staging-pix.tacocat.com npm run test:deployed`, with `SITE_TAG` set to a short commit id to also require that the site is running that commit.
+
+- It has its own config, `e2e/deployed.config.ts`, and its file name keeps it out of `npm run test:e2e`.
+- Its API calls send `Sec-Fetch-Mode`, as a page's `fetch` does, since the firewall refuses a request that names Chrome without it (`infra/main.tf`).
+- It only reads, so it is safe against production too.
+
 ## Coverage
 
 `npm run test:coverage` from the root runs the api and web tests with Istanbul coverage and lists each file with something uncovered; `coverage/index.html` in each workspace has the detail. It is for finding what no test reaches, not a gate, so there are no thresholds. It is Istanbul because V8 coverage does not work inside workerd. The api numbers count only the tests that run inside workerd, since the stack tests reach the Worker in a separate process, and e2e tests count toward neither.

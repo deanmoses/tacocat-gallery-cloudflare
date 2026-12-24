@@ -55,6 +55,24 @@ jobs:
               env:
                   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
               run: scripts/release.sh staging
+            # The release's own checks never run the app's JavaScript or load an image from the edge. Still inside this
+            # job, so that no other branch's release can replace this one before the check has looked at it.
+            - name: Check the released site as a guest
+              env:
+                  SITE_ORIGIN: https://staging-pix.tacocat.com
+              run: |
+                  npx playwright install chromium
+                  SITE_TAG=$(git rev-parse --short=7 HEAD) npm run test:deployed
+            - name: Upload the check's report
+              if: ${{ failure() }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+              with:
+                  name: deployed-check-report
+                  path: |
+                      playwright-report/
+                      e2e/playwright-report/
+                  if-no-files-found: ignore
+                  retention-days: 7
 
     production:
         if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.environment == 'production')
