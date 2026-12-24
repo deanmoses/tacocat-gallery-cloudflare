@@ -40,7 +40,7 @@ One sentence describing the overall change.
 
 ## Labels
 
-Apply all labels that fit. Use `gh pr create --label <label>` or `gh pr edit --add-label <label>`, or the GitHub tools where `gh` is not installed, as in a Claude Code on the web session. Only use these labels:
+Apply all labels that fit. Use `gh pr create --label <label>` or `gh pr edit --add-label <label>`, or `gh api` in a Claude Code on the web session, where only REST works (Claude Code on the web in `docs/Development.md`): `POST pulls` to create, then `POST issues/<number>/labels`. Only use these labels:
 
 - `enhancement` - User-facing features or improvements (must change production code behavior)
 - `refactor` - Production code changes that don't alter behavior
@@ -67,4 +67,4 @@ chore/pre-commit-hooks
 3. Summarize the changes in 1-2 sentences
 4. Create a test plan with verification steps
 5. Apply appropriate labels
-6. If the branch adds a file under `api/migrations/`, before pushing run `gh pr list` and `gh pr diff <number> --name-only` for each open pull request: when another holds a migration, stop and say so, since both would apply to the one staging database (Staging is shared in `docs/Releasing.md`)
+6. If the branch adds a file under `api/migrations/`, before pushing run `gh pr list` and `gh pr diff <number> --name-only` for each open pull request (`gh api` on `pulls?state=open` and `pulls/<number>/files` in a cloud session): when another holds a migration, stop and say so, since both would apply to the one staging database (Staging is shared in `docs/Releasing.md`)
