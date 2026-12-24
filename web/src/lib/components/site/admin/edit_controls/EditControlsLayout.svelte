@@ -24,7 +24,7 @@
     <!-- Holds the place of the bar while it is pinned, which takes it out of the page -->
     <div style:height="{barHeight}px" class="spacer"></div>
 {/if}
-<div class="editing-controls-container" class:pin-on-phone={pinOnPhone} bind:offsetHeight={barHeight}>
+<div class={['editing-controls-container', { 'pin-on-phone': pinOnPhone }]} bind:offsetHeight={barHeight}>
     <div class="editing-controls">
         <div class="left">
             {@render leftControls?.()}

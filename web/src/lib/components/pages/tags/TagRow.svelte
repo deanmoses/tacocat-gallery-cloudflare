@@ -44,9 +44,9 @@
 </script>
 
 <div class="tag-row">
-    <label class:disabled>
+    <label class={{ disabled }}>
         <input
-            class:unselected={disabled}
+            class={{ unselected: disabled }}
             checked={coverage === 'all'}
             {disabled}
             indeterminate={coverage === 'some'}

@@ -72,7 +72,7 @@
             <span class="result-count">({results.total} results)</span>
         {/if}
     </section>
-    <section class:no-results={noResults}>
+    <section class={{ 'no-results': noResults }}>
         <h2 style:display="none">Search Results</h2>
         <Thumbnails>
             {#if noResults}

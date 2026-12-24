@@ -24,7 +24,7 @@
     let { count, backHref, sheetOpen, onback, onall, onnone, onuntagged }: Props = $props();
 </script>
 
-<div class:sheet-open={sheetOpen}>
+<div class={{ 'sheet-open': sheetOpen }}>
     <EditControlsLayout>
         {#snippet leftControls()}
             <a class="back" href={backHref} onclick={onback}><ReturnIcon title="Back to the album" /></a>
