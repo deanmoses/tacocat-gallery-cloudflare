@@ -23,7 +23,7 @@
     const menu = adminMenuContext();
 </script>
 
-<button class:as-list={menu.asList} class:danger {disabled} {onclick} {title} type="button">
+<button class={{ 'as-list': menu.asList, danger }} {disabled} {onclick} {title} type="button">
     <span class="icon">{@render icon?.()}</span>{@render children?.()}
 </button>
 

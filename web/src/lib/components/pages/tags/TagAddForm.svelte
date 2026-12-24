@@ -35,7 +35,7 @@
 </script>
 
 <form {onsubmit}>
-    <label class:dimmed={disabled} for="tag-input">Add tags to selected</label>
+    <label class={{ dimmed: disabled }} for="tag-input">Add tags to selected</label>
     <div class="field">
         <input
             bind:this={field}
