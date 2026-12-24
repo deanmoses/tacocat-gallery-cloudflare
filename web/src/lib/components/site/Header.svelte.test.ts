@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { page } from 'vitest/browser';
 import { render } from '#lib/test-support/render.svelte.ts';
 import { holdUntilContextMenu, pressDown } from '#lib/test-support/press.ts';
-import { LONG_PRESS_MS } from '#lib/utils/longPress.ts';
+import { LONG_PRESS_MS } from '#lib/attachments/longPress.ts';
 import Header from './Header.svelte';
 
 const children = createRawSnippet(() => ({ render: () => '<span>2001</span>' }));

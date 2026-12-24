@@ -6,7 +6,7 @@
 <script lang="ts">
     import { fromAction } from 'svelte/attachments';
     import TagThumbnail from './TagThumbnail.svelte';
-    import { selectable } from '#lib/actions/selectable.ts';
+    import { selectable } from '#lib/attachments/selectable.ts';
     import type { Media } from '#lib/models/GalleryItemInterfaces.ts';
     import { tagEditMachine } from '#lib/stores/admin/TagEditMachine.svelte.ts';
     import type { Rect } from '#lib/utils/selectionMaths.ts';

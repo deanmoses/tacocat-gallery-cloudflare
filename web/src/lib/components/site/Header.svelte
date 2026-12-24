@@ -8,7 +8,7 @@
     import { page } from '$app/state';
     import { siteTitle } from '#lib/utils/config.ts';
     import { shareHost } from '#lib/utils/shareLinks.ts';
-    import { longPress } from '#lib/utils/longPress.ts';
+    import { longPress } from '#lib/attachments/longPress.ts';
     import type { Snippet } from 'svelte';
 
     interface Props {
