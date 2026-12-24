@@ -61,7 +61,6 @@ These cannot be configured via code:
 
 - **The account API token OpenTofu runs as**, `CLOUDFLARE_TERRAFORM_API_TOKEN` in `api/.dev.vars`, made in the dashboard with Account API Tokens Write and its resource permissions ([OpenTofu](#opentofu)).
 - **The deploy token and Dependabot's**, made in the dashboard and stored as the repository's secrets (The deploy tokens in [`Releasing.md`](Releasing.md)).
-- **The zone's per-category AI crawler policies**, set through the API and not declared in `infra/`.
 - **Image Transformations left off on both zones**, since enabling them would open `/cdn-cgi/image/` URLs to anyone ([`Media.md`](Media.md)).
 - **The nameservers at GoDaddy**, pointed at the zone's ([The zone](#the-zone)).
 - **The AWS CLI signed in** to the gallery's AWS account, for the backup bucket's provider ([OpenTofu](#opentofu)).
