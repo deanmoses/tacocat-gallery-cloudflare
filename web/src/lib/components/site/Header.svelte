@@ -40,8 +40,8 @@
     }: Props = $props();
 </script>
 
-<header class:bottom-border={!hideBottomBorder} class:hidden-sm={hideWhenSmall}>
-    <h1 class:long-press={onlongpress !== undefined} {@attach onlongpress && longPress(onlongpress)}>
+<header class={{ 'bottom-border': !hideBottomBorder, 'hidden-sm': hideWhenSmall }}>
+    <h1 class={{ 'long-press': onlongpress !== undefined }} {@attach onlongpress && longPress(onlongpress)}>
         {@render children?.()}
     </h1>
 

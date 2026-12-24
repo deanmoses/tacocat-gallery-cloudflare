@@ -21,7 +21,7 @@
     let info = $derived(media.thumbnailUrlInfo);
 </script>
 
-<div class="thumb" class:selected aria-label={media.title} aria-selected={selected} data-index={index} role="option">
+<div class={['thumb', { selected }]} aria-label={media.title} aria-selected={selected} data-index={index} role="option">
     {#if info}
         <img
             alt=""
