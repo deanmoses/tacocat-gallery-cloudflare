@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
     import { flip } from 'svelte/animate';
-    import { dndZone } from '#lib/actions/dndZone.ts';
+    import { dndZone } from '#lib/attachments/dndZone.ts';
     import { mediaKey } from '@tacocat-gallery/shared';
     import DayAlbumPageLayout from './DayAlbumPageLayout.svelte';
     import EditControlsLayout from '#lib/components/site/admin/edit_controls/EditControlsLayout.svelte';
