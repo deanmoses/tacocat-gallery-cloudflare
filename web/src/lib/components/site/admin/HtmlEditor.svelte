@@ -4,6 +4,7 @@
   WYSIWYG editor for HTML content
 -->
 <script lang="ts">
+    import { fromAction } from 'svelte/attachments';
     import Quill from 'quill';
     import { QuillLink } from './QuillLink';
 
@@ -92,7 +93,11 @@
     });
 </script>
 
-<div use:createEditorOnMount></div>
+<!--
+  Through fromAction, which runs it untracked: it writes and then reads `quill`, so as a plain attachment it would
+  run again on its own write, without end.
+-->
+<div {@attach fromAction(createEditorOnMount)}></div>
 
 <style>
     @import url('https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.bubble.css');

@@ -1,4 +1,3 @@
-import type { ActionReturn } from 'svelte/action';
 import {
     type Rect,
     type Selection,
@@ -16,6 +15,12 @@ export interface SelectableOptions {
     onselect: (selected: Set<number>) => void;
     /** The rectangle being dragged, in the node's scrolled content, or undefined when none is */
     onrectangle: (rectangle: Rect | undefined) => void;
+}
+
+/** What Svelte's `fromAction` drives: the options as they change, and the end */
+interface Selectable {
+    update: (next: SelectableOptions) => void;
+    destroy: () => void;
 }
 
 /** A pointer has to travel this far before a press becomes a drag, in pixels */
@@ -45,7 +50,7 @@ type Drag =
  * dragged rectangle. With a finger, a tap toggles an item, a press held then dragged selects or deselects a run, and a
  * plain swipe scrolls. Either drag scrolls the element when held near its top or bottom.
  */
-export function selectable(node: HTMLElement, initial: SelectableOptions): ActionReturn<SelectableOptions> {
+export function selectable(node: HTMLElement, initial: SelectableOptions): Selectable {
     let options = initial;
     let anchor: number | undefined;
     let drag: Drag | undefined;

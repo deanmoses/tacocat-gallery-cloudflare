@@ -48,7 +48,7 @@
     }
 </script>
 
-<div use:portal>
+<div {@attach portal}>
     <!-- Keys are heard on the dialog, so that they reach the handler while the title has focus -->
     <dialog
         bind:this={dialog}

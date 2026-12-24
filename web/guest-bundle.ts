@@ -33,6 +33,7 @@ export const ADMIN_MODULES = [
     'web/src/lib/components/pages/album/day/DayAlbumReorderPage.svelte',
     'web/src/lib/components/pages/media/MediaEditPage.svelte',
     'web/src/lib/components/site/admin/',
+    'web/src/lib/actions/dndZone.ts',
     'web/src/lib/actions/selectable.ts',
     'web/src/lib/utils/selectionMaths.ts',
     'web/src/lib/utils/tagInput.ts',
