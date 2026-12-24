@@ -304,8 +304,8 @@ else
     echo -n "Lint: OpenTofu (tofu validate)... "
     if require tofu; then
         if [ ! -d infra/.terraform ] || [ infra/.terraform.lock.hcl -nt infra/.terraform ]; then
-            tofu -chdir=infra init -backend=false -input=false >/dev/null 2>&1
-            touch infra/.terraform
+            # Marked fresh only when the download worked, so one that failed is tried again by the next run.
+            tofu -chdir=infra init -backend=false -input=false >/dev/null 2>&1 && touch infra/.terraform
         fi
         check tofu -chdir=infra validate -no-color
     fi
