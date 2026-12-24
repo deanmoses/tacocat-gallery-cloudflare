@@ -14,7 +14,7 @@ Two roles, never mixed:
 
 ## 1. List
 
-Every open pull request by Dependabot, with its checks and the packages and versions it moves. A cloud session reaches GitHub through `gh api`, the REST interface, alone: `gh pr`, `gh issue` and GraphQL are refused there, and it has no other GitHub tool. So list with `gh api 'repos/{owner}/{repo}/pulls?state=open'`, read checks from `commits/<sha>/check-runs`, and merge, comment and open issues with the matching REST calls.
+Every open pull request by Dependabot, with its checks and the packages and versions it moves. A cloud session has no `gh`; use the GitHub tools.
 
 ## 2. Read, one package per reader
 
