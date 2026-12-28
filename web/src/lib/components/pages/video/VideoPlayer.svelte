@@ -55,7 +55,7 @@
 {#key video.path}
     <div style:aspect-ratio="{video.detailWidth} / {video.detailHeight}" class="video-container">
         {#if isPlaying}
-            <!-- svelte-ignore a11y_media_has_caption -->
+            <!-- svelte-ignore a11y_media_has_caption, a11y_autoplay -->
             <video bind:this={videoElement} autoplay controls onended={handleEnded} src={videoUrl}>
                 Your browser does not support video playback.
             </video>
