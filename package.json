@@ -32,7 +32,7 @@
         "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
         "@eslint/js": "^10.0.1",
         "@eslint/json": "^2.1.2",
-        "@playwright/test": "1.66.0",
+        "@playwright/test": "1.66.1",
         "@tacocat-gallery/api": "*",
         "@tacocat-gallery/shared": "*",
         "@types/node": "^26.6.12",
